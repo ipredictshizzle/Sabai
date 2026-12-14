@@ -642,6 +642,9 @@ export default function App() {
           plans={upcoming.filter((p) => p.place_id === place.id)}
           onOpenPlan={showPlan}
           onMakePlan={makePlan}
+          userId={userId}
+          onNeedSignIn={needSignIn}
+          onOpenProfile={setProfileId}
         />
       )}
     </div>

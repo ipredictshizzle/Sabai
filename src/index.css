@@ -4119,3 +4119,166 @@ span.hero__crumb {
   font-size: 12px;
   color: var(--muted);
 }
+
+/* ⭐ Reviews */
+.stars {
+  display: inline-flex;
+  letter-spacing: 1px;
+  color: #d9dce6;
+  line-height: 1;
+}
+.stars .is-on {
+  color: #ffb400;
+}
+.stars .is-half {
+  background: linear-gradient(90deg, #ffb400 50%, #d9dce6 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.rv {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #f5f6f9;
+}
+.rv__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rv__avg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rv__avg b {
+  font-size: 18px;
+}
+.rv__avg small,
+.rv__empty {
+  color: var(--muted);
+}
+.rv__empty {
+  margin: 0;
+  font-size: 13px;
+}
+.rv__cta {
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.rv__pick {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rv__pick button {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  font-size: 32px;
+  line-height: 1;
+  color: #d9dce6;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.rv__pick button.is-on,
+.rv__pick--quick button:hover,
+.rv__pick--quick button:hover ~ button {
+  color: #ffb400;
+}
+.rv__pick--quick:hover button {
+  color: #ffb400;
+}
+.rv__pick--quick button:hover ~ button {
+  color: #d9dce6;
+}
+.rv__pick button:active {
+  transform: scale(1.2);
+}
+.rv__word {
+  margin-left: 8px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.rv__form {
+  display: grid;
+  gap: 8px;
+}
+.rv__form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1.5px solid #e2e5ee;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.rv__btns {
+  display: flex;
+  gap: 8px;
+}
+.rv__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.rv__item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+.rv__item--mine {
+  border: 1.5px solid #ffd27a;
+}
+.rv__item p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.rv__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.rv__who .avatar {
+  margin: 0;
+}
+.rv__who small {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--muted);
+}
+.rv__mine-btns {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+.place-row__stars {
+  color: #b77900;
+  font-weight: 800;
+}
+.place-row__stars small {
+  font-weight: 500;
+  color: var(--muted);
+}

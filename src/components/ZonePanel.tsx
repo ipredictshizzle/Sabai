@@ -7,6 +7,7 @@ import PhotoStrip from './PhotoStrip';
 import TelegramCard from './TelegramCard';
 import { PlanRow } from './PlansSheet';
 import type { Plan } from '../lib/plans';
+import { fetchRatings, starsText, type RatingSummary } from '../lib/reviews';
 
 export type ListState =
   | { status: 'loading' }
@@ -168,6 +169,20 @@ function PlaceList({ list, zone, category, onSelectPlace }: { list: ListState; z
   if (list.status === 'clinics-not-set-up' || (list.status === 'ready' && !list.places.length && category === 'medical-cannabis'))
     return <p className="empty">No licensed cannabis shops listed in this area yet.</p>;
   if (!list.places.length) return <p className="empty">Nothing listed here yet.</p>;
+  return <ReadyList places={list.places} zone={zone} onSelectPlace={onSelectPlace} />;
+}
+
+function ReadyList({ places, zone, onSelectPlace }: { places: Place[]; zone: Zone; onSelectPlace: (p: Place) => void }) {
+  const [ratings, setRatings] = useState<Map<string, RatingSummary>>(new Map());
+  const key = places.map((p) => p.id).join(',');
+  useEffect(() => {
+    let live = true;
+    fetchRatings(key.split(',')).then((r) => live && setRatings(r));
+    return () => {
+      live = false;
+    };
+  }, [key]);
+  const list = { places };
 
   return (
     <>
@@ -187,6 +202,11 @@ function PlaceList({ list, zone, category, onSelectPlace }: { list: ListState; z
                 <span className="place-row__text">
                   <span className="place-row__name">{p.name}</span>
                   <span className="place-row__meta">
+                    {ratings.get(p.id) && (
+                      <span className="place-row__stars">
+                        ★ {starsText(ratings.get(p.id)!.avg)} <small>({ratings.get(p.id)!.count})</small>
+                      </span>
+                    )}
                     {p.kind && <span className="place-row__kind">{p.kind}</span>}
                     {st && <span className={st.open ? 'is-open' : 'is-closed'}>{st.open ? 'Open' : 'Closed'}</span>}
                     {p.source !== 'mapbox' && <span className="tag tag--green">{p.licence ? 'DTAM licensed' : 'Sabai pick'}</span>}

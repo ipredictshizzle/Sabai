@@ -8,6 +8,7 @@ import PhotoStrip from './PhotoStrip';
 import TelegramCard from './TelegramCard';
 import { PlanRow } from './PlansSheet';
 import type { Plan } from '../lib/plans';
+import Reviews from './Reviews';
 
 interface Props {
   place: Place;
@@ -16,11 +17,14 @@ interface Props {
   plans: Plan[];
   onOpenPlan: (p: Plan) => void;
   onMakePlan: () => void;
+  userId: string | null;
+  onNeedSignIn: (reason: string) => void;
+  onOpenProfile: (id: string) => void;
 }
 
 const prettyUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, onMakePlan }: Props) {
+export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, onMakePlan, userId, onNeedSignIn, onOpenProfile }: Props) {
   const [routeState, setRouteState] = useState<{ status: 'idle' | 'loading' } | { status: 'done'; route: Route } | { status: 'error'; message: string }>({
     status: 'idle',
   });
@@ -170,10 +174,7 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
           <span aria-hidden>↗</span>
         </a>
 
-        <div className="reviews">
-          <strong>⭐ Sabai reviews</strong>
-          <span>Reviews open when sign-in arrives. Be the first to rate {place.name}.</span>
-        </div>
+        <Reviews place={place} userId={userId} onNeedSignIn={onNeedSignIn} onOpenProfile={onOpenProfile} />
         <div className="section">
           <TelegramCard compact title="Been here? Tell us on Telegram" />
         </div>
