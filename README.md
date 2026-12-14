@@ -32,7 +32,8 @@ npm run dev                   # http://localhost:5173
 
 ### Phase 0–1
 
-- 3D globe map of Thailand (Mapbox Standard style, 3D terrain and buildings): zoom, rotate, tilt
+- Globe start page: a slowly spinning 3D globe with flag pins and quick facts per country (most visited, must-see, best time, money, language). Thailand is live and highlighted; the rest of the world is greyed out as "Coming soon". Edit `src/data/countries.ts` to change countries or facts.
+- "Explore Thailand" flies smoothly into the 3D map of Thailand (Mapbox Standard style, 3D terrain and buildings): zoom, rotate, tilt
 - Featured regions highlighted; hover or tap shows a card with rotating landmark photos
 - Phuket: "Do you want to visit Phuket?" → camera flies in
 - Other regions show "Coming soon"
@@ -44,6 +45,7 @@ npm run dev                   # http://localhost:5173
 ## Project layout
 
 - `src/components/SabaiMap.tsx`: the map, layers, pins and camera moves
+- `src/components/CountryCard.tsx`: country quick-facts card and the country tiles on the globe
 - `src/components/RegionCard.tsx`: region card ("Visit Phuket?" / "Coming soon")
 - `src/components/ZonePanel.tsx`: Phuket zone preview
 - `src/data/regions.ts`: regions, cameras, photo sources
