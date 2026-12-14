@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Flag from './components/Flag';
 import SabaiMap, { thaiLight, type LightPreset, type MapPoi, type SabaiMapHandle, type View } from './components/SabaiMap';
 import PlansSheet from './components/PlansSheet';
 import PlanForm from './components/PlanForm';
@@ -424,7 +425,7 @@ export default function App() {
           {view === 'phuket' ? (
             <>
               <button className="crumb-btn" onClick={backToThailand}>
-                ← 🇹🇭 Thailand
+                ← <Flag emoji="🇹🇭" size={13} /> Thailand
               </button>
               <span className="crumb-current">Phuket</span>
             </>
@@ -433,7 +434,7 @@ export default function App() {
               <button className="crumb-btn" onClick={backToWorld}>
                 ← 🌍 World
               </button>
-              <span className="crumb-current">🇹🇭 Thailand</span>
+              <span className="crumb-current"><Flag emoji="🇹🇭" size={13} /> Thailand</span>
             </>
           ) : (
             <span className="crumb-current">🌍 World</span>

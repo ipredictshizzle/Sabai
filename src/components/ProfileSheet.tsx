@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Flag from './Flag';
 import type { Profile } from '../lib/auth';
 import { fetchProfile, fetchProfilePlans, hereLabel, profileUrl, updateProfile, uploadAvatar, type FullProfile, type ProfilePlan } from '../lib/profiles';
 import { answerRequest, blockUser, cleanUsername, myFriendCode, prettyCode, relationTo, removeFriend, sendFriendRequest, unblockUser } from '../lib/social';
@@ -110,7 +111,7 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
               <div className="profile__chips">
                 {profile.home_country && (
                   <span className="chip-soft">
-                    {originFlag(profile.home_country)} From {profile.home_country}
+                    <Flag emoji={originFlag(profile.home_country)} size={14} /> From {profile.home_country}
                   </span>
                 )}
                 {hereLabel(profile.here_until) && <span className="chip-soft chip-soft--sun">🏝️ {hereLabel(profile.here_until)}</span>}

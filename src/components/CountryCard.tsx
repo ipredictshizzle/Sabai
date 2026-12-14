@@ -1,4 +1,5 @@
 import type { Country } from '../data/countries';
+import Flag from './Flag';
 import { COUNTRIES } from '../data/countries';
 import { useEffect, useState } from 'react';
 import { TELEGRAM_URL } from '../config/contact';
@@ -21,7 +22,7 @@ export default function CountryCard({ country: c, onEnter, onClose }: { country:
         ×
       </button>
       <div className={`country-card__hero ${c.live ? 'country-card__hero--live' : ''}`}>
-        <span className="country-card__flag">{c.flag}</span>
+        <Flag emoji={c.flag} size={34} className="country-card__flag" />
         <span className={`country-card__status ${c.live ? 'is-live' : ''}`}>{c.live ? '● Live on Sabai' : 'Coming soon'}</span>
         <h2>{c.name}</h2>
         <p>{c.knownFor}</p>
@@ -98,7 +99,7 @@ export function WorldDeck({ onOpen }: { onOpen: (c: Country) => void }) {
       <div className="deck__cards" role="list" aria-label="Countries">
         {COUNTRIES.map((c) => (
           <button key={c.id} role="listitem" className={`country-tile ${c.live ? 'country-tile--live' : ''}`} onClick={() => onOpen(c)}>
-            <span className="country-tile__flag">{c.flag}</span>
+            <Flag emoji={c.flag} size={22} className="country-tile__flag" />
             <span className="country-tile__text">
               <strong>{c.name}</strong>
               <small>{c.live ? '● Live now' : 'Coming soon'}</small>

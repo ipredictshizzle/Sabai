@@ -7,6 +7,8 @@ export interface Country {
   flag: string;
   /** Where the label sits [lng, lat]. */
   at: [number, number];
+  /** Which side of the point the globe pin sits on (default: centred), to stop neighbours overlapping. */
+  pinAnchor?: 'left' | 'right' | 'top' | 'bottom';
   tier: 1 | 2 | 3;
   live?: boolean;
   topPlaces: string[];
@@ -27,7 +29,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Street food, islands, Muay Thai, temples and nightlife',
   },
   {
-    id: 'uk', name: 'United Kingdom', flag: '🇬🇧', at: [-2.0, 53.5], tier: 1,
+    id: 'uk', name: 'United Kingdom', flag: '🇬🇧', at: [-2.0, 53.5], tier: 1, pinAnchor: 'right',
     topPlaces: ['London', 'Edinburgh', 'Manchester', 'Liverpool', 'Bath'],
     mustSee: ['Big Ben & Westminster', 'Tower of London', 'Stonehenge', 'Edinburgh Castle'],
     bestTime: 'May – September', money: 'Pound sterling (£)', language: 'English',
@@ -174,7 +176,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Beer halls, Christmas markets, castles and techno',
   },
   {
-    id: 'poland', name: 'Poland', flag: '🇵🇱', at: [19.4, 52.1], tier: 1,
+    id: 'poland', name: 'Poland', flag: '🇵🇱', at: [19.4, 52.1], tier: 1, pinAnchor: 'left',
     topPlaces: ['Warszawa', 'Gdańsk', 'Kraków', 'Wrocław', 'Zakopane'],
     mustSee: ['Warszawa Old Town & Royal Castle', 'Gdańsk’s Long Market & the Baltic coast', 'Kraków’s Wawel Castle', 'Wieliczka Salt Mine'],
     bestTime: 'May – September (Christmas markets in December)',

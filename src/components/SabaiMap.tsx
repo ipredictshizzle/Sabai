@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { flagHtml } from '../lib/flags';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { REGIONS, THAILAND_CAMERA, circlePolygon, type Region } from '../data/regions';
@@ -390,14 +391,14 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
         const el = document.createElement('div');
         el.className = `country-pin-wrap${c.live ? ' country-pin-wrap--live' : ''}`;
         el.innerHTML = c.live
-          ? `<button class="country-pin country-pin--live" aria-label="${c.name}: live now"><span class="country-pin__flag">${c.flag}</span><span class="country-pin__name">${c.name}</span><span class="country-pin__tag">● Live</span></button>`
-          : `<button class="country-pin" aria-label="${c.name}: coming soon"><span class="country-pin__flag">${c.flag}</span><span class="country-pin__name">${c.name}</span></button>`;
+          ? `<button class="country-pin country-pin--live" aria-label="${c.name}: live now">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${c.name}</span><span class="country-pin__tag">● Live</span></button>`
+          : `<button class="country-pin" aria-label="${c.name}: coming soon">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${c.name}</span></button>`;
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           callbacks.current.onCountryClick(c.id);
         });
         el.style.display = 'none';
-        return { marker: new mapboxgl.Marker({ element: el, anchor: c.live ? 'bottom' : 'center', occludedOpacity: 1 }).setLngLat(at).addTo(map), tier: c.tier, at };
+        return { marker: new mapboxgl.Marker({ element: el, anchor: c.live ? 'bottom' : (c.pinAnchor ?? 'center'), occludedOpacity: 1 }).setLngLat(at).addTo(map), tier: c.tier, at };
       });
 
       map.addLayer({

@@ -4282,3 +4282,20 @@ span.hero__crumb {
   font-weight: 500;
   color: var(--muted);
 }
+
+/* Flag pictures (emoji flags show as letters on Windows) */
+img.flag {
+  display: inline-block;
+  vertical-align: -0.12em;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+  object-fit: cover;
+}
+.country-pin__flag.flag {
+  width: 22px;
+  height: 16px;
+}
+.country-pin--live .country-pin__flag.flag {
+  width: 28px;
+  height: 21px;
+}

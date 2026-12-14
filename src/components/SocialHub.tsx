@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Flag from './Flag';
 import type { Social } from '../lib/useSocial';
 import { answerRequest, findPerson, myFriendCode, prettyCode, removeFriend, replyToRequest, type FriendRequest, type PublicProfile } from '../lib/social';
 import {
@@ -112,7 +113,7 @@ function ChatsTab({ userId, social, onChat, onFriends }: { userId: string; socia
   return (
     <>
       <button className="public-chat" onClick={openCountry} disabled={busy}>
-        <span className="public-chat__flag">🇹🇭</span>
+        <Flag emoji="🇹🇭" size={30} className="public-chat__flag" />
         <span className="public-chat__text">
           <strong>Thailand public chat</strong>
           <small>Everyone on Sabai in Thailand. Ask questions, find people to go out with.</small>
@@ -305,7 +306,7 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: s
           ‹
         </button>
         <button className="chat__who" onClick={() => other && onOpenProfile(other.id)} disabled={!other}>
-          {isCountry ? <span className="chat__flag">🇹🇭</span> : other ? <Avatar profile={other} size={36} /> : <span className="chat__flag">👥</span>}
+          {isCountry ? <Flag emoji="🇹🇭" size={26} className="chat__flag" /> : other ? <Avatar profile={other} size={36} /> : <span className="chat__flag">👥</span>}
           <span>
             <strong>{label.title}</strong>
             <small>{isCountry ? 'Public · everyone in Thailand' : conv?.kind === 'group' ? `${conv.members?.length ?? 0} people` : other?.username ? `@${other.username}` : 'Friend'}</small>
@@ -362,7 +363,7 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: s
       >
         {isCountry && (
           <p className="chat__notice">
-            🇹🇭 Be kind and stay safe: meet in busy public places and never share your address. See something wrong?{' '}
+            Be kind and stay safe: meet in busy public places and never share your address. See something wrong?{' '}
             <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">
               Tell us on Telegram
             </a>
