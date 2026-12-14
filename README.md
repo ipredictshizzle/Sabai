@@ -1,7 +1,7 @@
 # Sabai
 
 Explore Thailand in 3D and find things to do, and people to do them with.
-Phuket is live first; Bangkok, Pattaya, Koh Samui, Krabi and Chiang Mai are marked "Coming soon".
+Live cities: Phuket, Koh Samui, Bangkok, Pattaya, Chiang Mai and Krabi. Each city is defined in `src/data/cities.ts` (towns and spots in `src/data/cities/`, filter ideas in `src/data/cityIdeas.ts`), so adding a city means adding a data file.
 
 ## Run it
 
@@ -22,7 +22,7 @@ npm run dev                   # http://localhost:5173
 - Profiles: tap anyone going to a plan to see their photo, where they're from, how long they're in Phuket, bio, @username and plans. Edit yours from the 👤 menu (photo upload to the Supabase `avatars` bucket). `?profile=<id>` links open a profile.
 - Sabai social (💬 at the top): friends (add by @username or friend code, requests with accept / decline / reply, block), private DMs between friends, group chats, a public chat per country, and a photo feed with likes. Tables and policies are in `supabase/migrations/0006_social_friends_chat_posts.sql`; chat uses Supabase Realtime.
 - Telegram QR card (`TelegramJoin`) in the social hub, profile editor and account menu, linking to @sabaiparadise.
-- ☰ Filters on the Phuket map: what you want to do + a budget, showing things to do with typical prices (`src/data/ideas.ts`) that open the right town and category.
+- ☰ Filters on each city map: what you want to do + a budget, showing things to do with typical prices (`src/data/ideas.ts`) that open the right town and category.
 - Globe country cards show photos of each country's top places (Wikipedia images).
 - Tonight / This weekend / All upcoming feed, 🔥 plan pins on the map, plans shown on towns and places
 - Big events & Thai festivals: emoji pop-up (max one a day), events list and pages, emoji pins on the map. Edit `src/data/events.ts` to add or update events.
