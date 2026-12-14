@@ -113,8 +113,8 @@ export function profileUrl(id: string) {
   return `${window.location.origin}${import.meta.env.BASE_URL}?profile=${id}`;
 }
 
-/** "In Phuket until 3 Jan" / "Left Phuket" style label, or null. */
-export function hereLabel(hereUntil: string | null, place = 'Phuket'): string | null {
+/** "In Thailand until 3 Jan" / "Left Thailand" style label, or null. */
+export function hereLabel(hereUntil: string | null, place = 'Thailand'): string | null {
   if (!hereUntil) return null;
   const today = new Date(Date.now() + 7 * HOUR).toISOString().slice(0, 10);
   const d = new Date(`${hereUntil}T00:00:00Z`);

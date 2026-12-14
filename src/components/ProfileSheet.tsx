@@ -7,7 +7,7 @@ import { startDm } from '../lib/chat';
 import { fetchPosts, type Post } from '../lib/posts';
 import type { Social } from '../lib/useSocial';
 import { whenLabel } from '../lib/plans';
-import { zoneById } from '../data/phuketZones';
+import { zoneById } from '../data/cities';
 import { ORIGIN_NAMES, originFlag } from '../data/origins';
 import { Avatar } from './AccountSheet';
 import TelegramJoin from './TelegramJoin';
@@ -184,7 +184,7 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
             <section className="section">
               <h3 className="section__title">🙌 {mine ? 'Your plans' : 'Going to'}</h3>
               {plans.length === 0 ? (
-                <p className="profile__empty">{mine ? 'No plans yet. Post one or join one from “Tonight in Phuket”.' : 'No upcoming plans right now.'}</p>
+                <p className="profile__empty">{mine ? 'No plans yet. Post one or join one from the “Tonight” feed.' : 'No upcoming plans right now.'}</p>
               ) : (
                 <ul className="profile__plans">
                   {plans.map((p) => (
@@ -194,7 +194,7 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
                         <span className="profile__plan-text">
                           <strong>{p.title}</strong>
                           <small>
-                            {whenLabel(p.starts_at)} · {p.place_name ?? zoneById(p.zone_id)?.name ?? 'Phuket'}
+                            {whenLabel(p.starts_at)} · {p.place_name ?? zoneById(p.zone_id)?.name ?? 'Thailand'}
                             {p.created_by === profileId ? ' · Organiser' : ''}
                           </small>
                         </span>
@@ -461,7 +461,7 @@ function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onC
         ))}
       </datalist>
 
-      <label htmlFor="pe-until">In Phuket until</label>
+      <label htmlFor="pe-until">In Thailand until</label>
       <div className="profile-edit__row">
         <input id="pe-until" type="date" min={today} value={until} onChange={(e) => setUntil(e.target.value)} />
         {until && (

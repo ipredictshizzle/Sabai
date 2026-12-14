@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { CATEGORY_COLORS, CATEGORY_ICONS, CATEGORY_LABELS, spotsInTown, zoneById, type Category, type Zone } from '../data/phuketZones';
+import { CATEGORY_COLORS, CATEGORY_ICONS, CATEGORY_LABELS, type Category, type Zone } from '../data/phuketZones';
+import { cityOfZone, spotsInTown, zoneById } from '../data/cities';
 import { distanceKm, type Place } from '../lib/places';
 import { openState } from '../lib/hours';
 import { fetchAreaPhotos, satellitePhoto, type Photo } from '../lib/photos';
@@ -59,7 +60,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
             ← {town.name}
           </button>
         ) : (
-          <span className="hero__crumb">Phuket</span>
+          <span className="hero__crumb">{cityOfZone(zone.id)?.name ?? 'Thailand'}</span>
         )}
         <h2 className="hero__title">
           {zone.emoji && <span aria-hidden>{zone.emoji} </span>}

@@ -1,19 +1,20 @@
-import { useEffect, useState } from 'react';
-import { PHUKET_ZONES, type Zone } from '../data/phuketZones';
+import { useEffect, useMemo, useState } from 'react';
+import type { Zone } from '../data/phuketZones';
+import { townsOf, type City } from '../data/cities';
 import { REGIONS, type Region } from '../data/regions';
 import { satellitePhoto } from '../lib/photos';
 import { inWindow, type Plan } from '../lib/plans';
 import { AvatarStack } from './PlansSheet';
 
-const TOWNS = PHUKET_ZONES.filter((z) => z.level === 'town');
-
-let coverCache: Promise<Record<string, string>> | null = null;
+const coverCache = new Map<string, Promise<Record<string, string>>>();
 
 /** One cover photo per town, from Wikipedia, in a single request. */
-function fetchTownCovers(): Promise<Record<string, string>> {
-  if (coverCache) return coverCache;
+function fetchTownCovers(towns: Zone[]): Promise<Record<string, string>> {
+  const key = towns.map((t) => t.id).join(',');
+  const hit = coverCache.get(key);
+  if (hit) return hit;
   const byTitle = new Map<string, string>();
-  for (const t of TOWNS) if (t.wiki?.[0]) byTitle.set(t.wiki[0], t.id);
+  for (const t of towns) if (t.wiki?.[0]) byTitle.set(t.wiki[0], t.id);
   const qs = new URLSearchParams({
     action: 'query',
     format: 'json',
@@ -24,7 +25,7 @@ function fetchTownCovers(): Promise<Record<string, string>> {
     pithumbsize: '500',
     titles: [...byTitle.keys()].join('|'),
   });
-  coverCache = fetch(`https://en.wikipedia.org/w/api.php?${qs}`)
+  const p = fetch(`https://en.wikipedia.org/w/api.php?${qs}`)
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((d) => {
       // Follow redirects/normalisation back to the title we asked for.
@@ -39,20 +40,26 @@ function fetchTownCovers(): Promise<Record<string, string>> {
       return out;
     })
     .catch(() => ({}));
-  return coverCache;
+  coverCache.set(key, p);
+  return p;
 }
 
-function useTownCovers() {
+function useTownCovers(towns: Zone[]) {
   const [covers, setCovers] = useState<Record<string, string>>({});
   useEffect(() => {
-    fetchTownCovers().then(setCovers);
-  }, []);
+    let live = true;
+    fetchTownCovers(towns).then((c) => live && setCovers(c));
+    return () => {
+      live = false;
+    };
+  }, [towns]);
   return covers;
 }
 
-/** Bottom of the Phuket map: tonight's plans + swipeable town cards. */
-export function PhuketDeck({ plans, onOpenTown, onOpenPlans, onMakePlan }: { plans: Plan[]; onOpenTown: (z: Zone) => void; onOpenPlans: () => void; onMakePlan: () => void }) {
-  const covers = useTownCovers();
+/** Bottom of a city map: tonight's plans + swipeable town cards. */
+export function CityDeck({ city, plans, onOpenTown, onOpenPlans, onMakePlan }: { city: City; plans: Plan[]; onOpenTown: (z: Zone) => void; onOpenPlans: () => void; onMakePlan: () => void }) {
+  const TOWNS = useMemo(() => townsOf(city), [city]);
+  const covers = useTownCovers(TOWNS);
   const tonight = plans.filter((p) => inWindow(p, 'tonight'));
   const people = [...new Map(tonight.flatMap((p) => p.going).map((g) => [g.id, g])).values()];
   return (
@@ -61,7 +68,7 @@ export function PhuketDeck({ plans, onOpenTown, onOpenPlans, onMakePlan }: { pla
         <button className="tonight-pill" onClick={onOpenPlans}>
           <span className="tonight-pill__live" aria-hidden />
           <span className="tonight-pill__text">
-            <strong>Tonight in Phuket</strong>
+            <strong>Tonight in {city.name}</strong>
             <small>{tonight.length ? `${tonight.length} plan${tonight.length > 1 ? 's' : ''} · ${people.length} going` : 'See who’s going out'}</small>
           </span>
           {people.length > 0 && <AvatarStack people={people} max={3} size={22} />}
@@ -70,7 +77,7 @@ export function PhuketDeck({ plans, onOpenTown, onOpenPlans, onMakePlan }: { pla
           ＋ <span>Plan</span>
         </button>
       </div>
-      <div className="deck__cards" role="list" aria-label="Towns in Phuket">
+      <div className="deck__cards" role="list" aria-label={`Towns in ${city.name}`}>
         {TOWNS.map((t) => {
           const n = plans.filter((p) => p.zone_id === t.id && inWindow(p, 'upcoming')).length;
           const img = covers[t.id] ?? satellitePhoto(t.center[0], t.center[1], 13, '').src;

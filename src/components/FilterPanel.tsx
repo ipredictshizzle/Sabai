@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { BUDGETS, IDEAS, WHATS, fitsBudget, priceLabel, type BudgetId, type Idea, type WhatId } from '../data/ideas';
+import { BUDGETS, WHATS, fitsBudget, priceLabel, type BudgetId, type Idea, type WhatId } from '../data/ideas';
 import { eventDates, upcomingEvents, type SabaiEvent } from '../data/events';
-import { zoneById } from '../data/phuketZones';
+import { eventCityId, zoneById, type City } from '../data/cities';
 
 export interface Filters {
   what: WhatId[];
@@ -46,6 +46,7 @@ export function FilterIcon({ size = 16 }: { size?: number }) {
 }
 
 interface Props {
+  city: City;
   filters: Filters;
   onChange: (f: Filters) => void;
   onPickIdea: (i: Idea) => void;
@@ -53,15 +54,17 @@ interface Props {
   onClose: () => void;
 }
 
-/** Drop-down under the ☰ Filters button: what you want to do + budget → matching things to do in Phuket. */
-export default function FilterPanel({ filters, onChange, onPickIdea, onPickEvent, onClose }: Props) {
+/** Drop-down under the ☰ Filters button: what you want to do + budget → matching things to do in the current city. */
+export default function FilterPanel({ city, filters, onChange, onPickIdea, onPickEvent, onClose }: Props) {
   const { what, budget } = filters;
 
   const ideas = useMemo(
-    () => IDEAS.filter((i) => (what.length === 0 || what.includes(i.what)) && fitsBudget(i.price, budget)),
-    [what, budget],
+    () => city.ideas.filter((i) => (what.length === 0 || what.includes(i.what)) && fitsBudget(i.price, budget)),
+    [city, what, budget],
   );
-  const events = useMemo(() => (what.includes('events') ? upcomingEvents().slice(0, 6) : []), [what]);
+  const events = useMemo(() => (what.includes('events') ? upcomingEvents().filter((e) => eventCityId(e) === city.id).slice(0, 6) : []), [city, what]);
+  // Only offer what this city has (cannabis only where licensed shops are listed).
+  const whats = WHATS.filter((w) => w.id === 'events' || city.ideas.some((i) => i.what === w.id));
 
   const toggle = (id: WhatId) => onChange({ ...filters, what: what.includes(id) ? what.filter((w) => w !== id) : [...what, id] });
 
@@ -86,7 +89,7 @@ export default function FilterPanel({ filters, onChange, onPickIdea, onPickEvent
       <div className="filters__body">
         <p className="filters__label">What do you want to do?</p>
         <div className="filters__chips">
-          {WHATS.map((w) => (
+          {whats.map((w) => (
             <button key={w.id} className={`fchip ${what.includes(w.id) ? 'is-on' : ''}`} aria-pressed={what.includes(w.id)} onClick={() => toggle(w.id)}>
               {w.label}
             </button>
@@ -106,7 +109,7 @@ export default function FilterPanel({ filters, onChange, onPickIdea, onPickEvent
         </select>
 
         <p className="filters__count">
-          {total === 0 ? 'Nothing matches. Try a bigger budget or fewer filters.' : `${total} ${total === 1 ? 'idea' : 'ideas'} in Phuket`}
+          {total === 0 ? 'Nothing matches. Try a bigger budget or fewer filters.' : `${total} ${total === 1 ? 'idea' : 'ideas'} in ${city.name}`}
         </p>
 
         <ul className="filters__results">
@@ -131,7 +134,7 @@ export default function FilterPanel({ filters, onChange, onPickIdea, onPickEvent
                 <span className="fidea__text">
                   <strong>{i.name}</strong>
                   <small>
-                    📍 {zoneById(i.zone)?.name ?? 'Phuket'} · {i.note}
+                    📍 {zoneById(i.zone)?.name ?? city.name} · {i.note}
                   </small>
                 </span>
                 <span className={`fidea__price ${i.price?.[1] === 0 ? 'is-free' : ''}`}>{priceLabel(i)}</span>

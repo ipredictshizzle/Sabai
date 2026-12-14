@@ -5,7 +5,7 @@ interface Props {
 }
 
 const STEPS = [
-  { icon: '🌍', title: 'Pick a country', text: 'Spin the globe and tap Thailand (more countries coming soon), then tap Phuket.' },
+  { icon: '🌍', title: 'Pick a country', text: 'Spin the globe and tap Thailand (more countries coming soon), then pick a place: Phuket, Bangkok, Koh Samui, Pattaya, Chiang Mai or Krabi.' },
   { icon: '🏝️', title: 'Choose a town', text: 'Patong for parties, Chalong for Muay Thai, Bang Tao for beach clubs…' },
   { icon: '📍', title: 'Find things to do', text: 'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.' },
   { icon: '🙌', title: 'Meet people', text: 'See who’s going out tonight, join plans or post your own.' },

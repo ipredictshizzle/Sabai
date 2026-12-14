@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
-import { PHUKET_ZONES, zoneById, type Zone } from '../data/phuketZones';
+import type { Zone } from '../data/phuketZones';
+import { townsOf, zoneById, type City } from '../data/cities';
 import type { Place } from '../lib/places';
 import { createPlan, isoToThaiInput, quickTimes, thaiInputToIso } from '../lib/plans';
 
 interface Props {
+  city: City;
   /** Prefill from where the person was looking. */
   zone: Zone | null;
   place: Place | null;
@@ -25,11 +27,10 @@ const IDEAS: { emoji: string; text: string }[] = [
   { emoji: '☕', text: 'Coffee' },
 ];
 
-const TOWNS = PHUKET_ZONES.filter((z) => z.level === 'town');
-
-export default function PlanForm({ zone, place, preset, onCreated, onClose }: Props) {
+export default function PlanForm({ city, zone, place, preset, onCreated, onClose }: Props) {
+  const TOWNS = townsOf(city);
   const startTown = zone ? (zone.level === 'town' ? zone : zoneById(zone.townId ?? '')) : undefined;
-  const [townId, setTownId] = useState(preset?.townId ?? startTown?.id ?? 'patong');
+  const [townId, setTownId] = useState(preset?.townId ?? startTown?.id ?? TOWNS[0].id);
   const [title, setTitle] = useState(preset?.title ?? '');
   const [details, setDetails] = useState('');
   const times = useMemo(() => quickTimes(), []);
@@ -40,7 +41,7 @@ export default function PlanForm({ zone, place, preset, onCreated, onClose }: Pr
   const where = preset ? null : (place?.name ?? (zone && zone.level === 'spot' ? zone.name : null));
 
   function pickIdea(text: string) {
-    setTitle(where ? `${text} at ${where}` : `${text} in ${zoneById(townId)?.name ?? 'Phuket'}`);
+    setTitle(where ? `${text} at ${where}` : `${text} in ${zoneById(townId)?.name ?? city.name}`);
   }
 
   async function submit(e: React.FormEvent) {

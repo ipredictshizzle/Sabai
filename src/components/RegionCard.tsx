@@ -71,7 +71,7 @@ export default function RegionCard({ region, onVisit, onClose }: Props) {
             </button>
           </>
         ) : (
-          <p className="region-card__soon">We're starting with Phuket. {region.name} is coming soon.</p>
+          <p className="region-card__soon">{region.name} is coming soon.</p>
         )}
       </div>
     </div>

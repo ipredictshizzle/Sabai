@@ -19,7 +19,7 @@ import {
   type ChatSummary,
 } from '../lib/chat';
 import { createPost, deletePost, fetchPosts, setLike, type Post } from '../lib/posts';
-import { PHUKET_TOWNS } from '../data/phuketZones';
+import { CITIES, cityOfZone, townsOf, zoneById } from '../data/cities';
 import { Avatar } from './AccountSheet';
 import TelegramJoin from './TelegramJoin';
 import { TELEGRAM_URL } from '../config/contact';
@@ -735,7 +735,7 @@ function PhotosTab({ userId, onOpenProfile, onNeedSignIn }: { userId: string | n
       {status === 'ready' && posts.length === 0 && (
         <div className="hub__empty">
           <span className="hub__big">🌅</span>
-          <p>No photos yet. Be the first to share a moment from Phuket!</p>
+          <p>No photos yet. Be the first to share a moment from Thailand!</p>
         </div>
       )}
       <ul className="feed">
@@ -772,7 +772,7 @@ export function PostCard({
   onNeedSignIn: (reason: string) => void;
   onChange: (p: Post | null) => void;
 }) {
-  const town = PHUKET_TOWNS.find((t) => t.id === p.zone_id);
+  const town = zoneById(p.zone_id);
   async function like() {
     if (!userId) return onNeedSignIn('Sign in to like photos.');
     const next = { ...p, liked: !p.liked, likes: p.likes + (p.liked ? -1 : 1) };
@@ -790,7 +790,7 @@ export function PostCard({
         <span>
           <strong>{p.author?.display_name ?? 'Someone'}</strong>
           <small>
-            {town ? `📍 ${town.name} · ` : ''}
+            {town ? `📍 ${town.name}, ${cityOfZone(town.id)?.name ?? 'Thailand'} · ` : ''}
             {timeLabel(p.created_at)}
           </small>
         </span>
@@ -858,11 +858,15 @@ function PostComposer({ userId, onCancel, onPosted }: { userId: string; onCancel
       <textarea id="pc-cap" maxLength={500} rows={3} placeholder="Sunset at Promthep with the crew 🌅" value={caption} onChange={(e) => setCaption(e.target.value)} />
       <label htmlFor="pc-town">Where? (optional)</label>
       <select id="pc-town" value={town} onChange={(e) => setTown(e.target.value)}>
-        <option value="">Phuket</option>
-        {PHUKET_TOWNS.map((t) => (
-          <option key={t.id} value={t.id}>
-            {t.emoji} {t.name}
-          </option>
+        <option value="">Thailand</option>
+        {CITIES.map((c) => (
+          <optgroup key={c.id} label={c.name}>
+            {townsOf(c).map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.emoji} {t.name}
+              </option>
+            ))}
+          </optgroup>
         ))}
       </select>
       {error && <p className="form-error">{error}</p>}

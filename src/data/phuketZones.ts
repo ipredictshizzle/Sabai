@@ -73,8 +73,8 @@ export interface Zone {
   pinAnchor?: 'bottom' | 'top' | 'left' | 'right';
 }
 
-const ALL: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'beaches', 'viewpoints', 'temples', 'rentals', 'medical-cannabis'];
-const INLAND: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'temples', 'viewpoints', 'rentals', 'medical-cannabis'];
+export const ALL: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'beaches', 'viewpoints', 'temples', 'rentals', 'medical-cannabis'];
+export const INLAND: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'temples', 'viewpoints', 'rentals', 'medical-cannabis'];
 
 export const PHUKET_TOWNS: Zone[] = [
   { id: 'mai-khao', level: 'town', name: 'Mai Khao', emoji: '✈️', vibes: ['Quiet', 'Beach', 'Plane spotting'], blurb: 'Quiet far north: long empty beach, planes landing overhead and the national park.', center: [98.302, 8.125], radiusKm: 3.2, wiki: ['Mai Khao Beach', 'Sirinat National Park'], categories: ['beaches', 'food', 'activities', 'viewpoints', 'rentals'] },
@@ -131,8 +131,11 @@ export const PHUKET_SPOTS: Zone[] = [
 
 export const PHUKET_ZONES: Zone[] = [...PHUKET_TOWNS, ...PHUKET_SPOTS];
 
-export const zoneById = (id: string) => PHUKET_ZONES.find((z) => z.id === id);
-export const spotsInTown = (townId: string) => PHUKET_SPOTS.filter((s) => s.townId === townId);
+// zoneById / spotsInTown (for every city) live in src/data/cities.ts.
 
 /** Zoom at which spots replace towns on the map. */
 export const SPOT_ZOOM = 12.3;
+
+/** Everything except licensed cannabis (only listed where Sabai has verified licensed shops). */
+export const NO_CANNABIS: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'beaches', 'viewpoints', 'temples', 'rentals'];
+export const CITY_NO_BEACH: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'temples', 'viewpoints', 'rentals'];

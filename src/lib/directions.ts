@@ -37,6 +37,6 @@ export function googleMapsUrl(lat: number, lng: number) {
 
 /** Google Maps page for a place by name (photos, menu, reviews), near its location. */
 export function googlePlaceUrl(name: string, address?: string) {
-  const q = address ? `${name}, ${address}` : `${name}, Phuket`;
+  const q = address ? `${name}, ${address}` : `${name}, Thailand`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { zoneById } from '../data/phuketZones';
+import { cityById, eventCityId, zoneById, type City } from '../data/cities';
 import { EVENT_ICON, eventDates, eventTiming, upcomingEvents, type SabaiEvent } from '../data/events';
 
 /** Small pop-up at the top: emoji + name + "In 4 days". Auto-hides; never shown twice for the same event. */
@@ -28,7 +28,7 @@ export function EventToast({ event, onOpen, onDismiss }: { event: SabaiEvent; on
             {event.name} {event.emoji}
           </strong>
           <small>
-            <b className={t.live ? 'is-live' : ''}>{t.label}</b> · {zoneById(event.town ?? '')?.name ?? 'Phuket'}
+            <b className={t.live ? 'is-live' : ''}>{t.label}</b> · {zoneById(event.town ?? '')?.name ?? cityById(eventCityId(event))?.name}
           </small>
         </span>
       </button>
@@ -40,6 +40,7 @@ export function EventToast({ event, onOpen, onDismiss }: { event: SabaiEvent; on
 }
 
 interface SheetProps {
+  city: City;
   selected: SabaiEvent | null;
   onSelect: (e: SabaiEvent | null) => void;
   onShowOnMap: (e: SabaiEvent) => void;
@@ -48,20 +49,25 @@ interface SheetProps {
 }
 
 /** "Big events" list, and each event's page. */
-export function EventsSheet({ selected, onSelect, onShowOnMap, onMakePlan, onClose }: SheetProps) {
+export function EventsSheet({ city, selected, onSelect, onShowOnMap, onMakePlan, onClose }: SheetProps) {
   if (selected) return <EventDetail event={selected} onBack={() => onSelect(null)} onShowOnMap={onShowOnMap} onMakePlan={onMakePlan} />;
-  const list = upcomingEvents();
+  const list = upcomingEvents().filter((e) => eventCityId(e) === city.id);
   return (
     <div className="card sheet events-sheet" role="dialog" aria-label="Big events">
       <button className="card__close" onClick={onClose} aria-label="Close">
         ×
       </button>
       <div className="events-sheet__hero">
-        <span className="plans-sheet__kicker">Phuket · What’s on</span>
+        <span className="plans-sheet__kicker">{city.name} · What’s on</span>
         <h2>Big events & festivals {EVENT_ICON}</h2>
         <p>The parties and Thai traditions worth planning your trip around.</p>
       </div>
       <div className="card__body">
+        {list.length === 0 && (
+          <p className="empty">
+            No big events listed for {city.name} yet. Ask what’s on in our Telegram, Sabai Paradise.
+          </p>
+        )}
         <ul className="event-list">
           {list.map((e) => {
             const t = eventTiming(e);
@@ -79,7 +85,7 @@ export function EventsSheet({ selected, onSelect, onShowOnMap, onMakePlan, onClo
                       📅 {eventDates(e)}
                       {!e.confirmed && !e.dateText && ' (expected)'}
                     </span>
-                    <span className="event-row__meta">📍 {zoneById(e.town ?? '')?.name ?? 'All over Phuket'}</span>
+                    <span className="event-row__meta">📍 {zoneById(e.town ?? '')?.name ?? `All over ${city.name}`}</span>
                   </span>
                   <span className="place-row__chev">›</span>
                 </button>

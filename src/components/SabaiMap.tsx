@@ -3,7 +3,8 @@ import { flagHtml } from '../lib/flags';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { REGIONS, THAILAND_CAMERA, circlePolygon, type Region } from '../data/regions';
-import { CATEGORY_COLORS, CATEGORY_ICONS, PHUKET_ZONES, SPOT_ZOOM, type Zone } from '../data/phuketZones';
+import { CATEGORY_COLORS, CATEGORY_ICONS, SPOT_ZOOM, type Zone } from '../data/phuketZones';
+import { ALL_ZONES, cityOfZone } from '../data/cities';
 import type { Place } from '../lib/places';
 import type { Plan } from '../lib/plans';
 import { EVENT_ICON, eventTiming, type SabaiEvent } from '../data/events';
@@ -31,7 +32,7 @@ export interface MapPoi {
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN as string;
 
-export type View = 'world' | 'country' | 'phuket';
+export type View = 'world' | 'country' | 'city';
 
 export interface SabaiMapHandle {
   showCountry: () => void;
@@ -50,6 +51,8 @@ export interface SabaiMapHandle {
 
 interface Props {
   view: View;
+  /** The city being explored (region id), when view is 'city'. */
+  cityId: string;
   onRegionFocus: (region: Region | null) => void;
   /** `tapped` is true for a click/tap (fly in), false for a desktop hover (just preview). */
   onZoneFocus: (zone: Zone | null, tapped: boolean) => void;
@@ -105,10 +108,11 @@ function countryCamera() {
   return isSmallScreen() ? { ...THAILAND_CAMERA, center: [100.1, 10.8] as [number, number], zoom: THAILAND_CAMERA.zoom - 0.6 } : THAILAND_CAMERA;
 }
 
-const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, light }, ref) {
+const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cityId, onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, light }, ref) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const viewRef = useRef<View>(view);
+  const cityRef = useRef<string>(cityId);
   const regionMarkers = useRef<mapboxgl.Marker[]>([]);
   const zoneMarkers = useRef<mapboxgl.Marker[]>([]);
   const planMarkers = useRef<mapboxgl.Marker[]>([]);
@@ -190,7 +194,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
       // One bubble per meeting point (plans at the same spot share it).
       const groups = new Map<string, Plan[]>();
       for (const p of plans) {
-        const z = PHUKET_ZONES.find((x) => x.id === p.zone_id);
+        const z = ALL_ZONES.find((x) => x.id === p.zone_id);
         const at: [number, number] | null = p.lng != null && p.lat != null ? [p.lng, p.lat] : z ? z.center : null;
         if (!at) continue;
         const key = at.map((n) => n.toFixed(4)).join(',');
@@ -205,7 +209,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
           e.stopPropagation();
           callbacks.current.onPlanClick(list[0].id);
         });
-        el.style.display = viewRef.current === 'phuket' ? '' : 'none';
+        el.style.display = viewRef.current === 'city' ? '' : 'none';
         const [lng, lat] = key.split(',').map(Number);
         planMarkers.current.push(new mapboxgl.Marker({ element: el, anchor: 'bottom', offset: [0, -2] }).setLngLat([lng, lat]).addTo(map));
       }
@@ -218,7 +222,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
       // One pin per spot; several events there share it with a number.
       const groups = new Map<string, { at: [number, number]; side: 'top' | 'bottom' | 'left' | 'right' | 'center'; list: SabaiEvent[] }>();
       for (const ev of events) {
-        const z = PHUKET_ZONES.find((x) => x.id === ev.town);
+        const z = ALL_ZONES.find((x) => x.id === ev.town);
         const at = ev.at ?? z?.center;
         if (!at) continue;
         const key = at.map((n) => n.toFixed(3)).join(',');
@@ -311,7 +315,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
         promoteId: 'id',
         data: {
           type: 'FeatureCollection',
-          features: PHUKET_ZONES.map((z) => ({
+          features: ALL_ZONES.map((z) => ({
             type: 'Feature',
             geometry: { type: 'Polygon', coordinates: [circlePolygon(z.center, z.radiusKm)] },
             properties: { id: z.id, level: z.level },
@@ -430,7 +434,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
           'line-emissive-strength': 1,
         },
       });
-      // Towns show from the Phuket view; spots take over once you zoom in (or tap a town).
+      // Towns show from the city view; spots take over once you zoom in (or tap a town).
       const hoverOpacity = (on: number, off: number) => ['case', ['boolean', ['feature-state', 'hover'], false], on, off];
       map.addLayer({
         id: 'towns-fill',
@@ -536,8 +540,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
         return new mapboxgl.Marker({ element: el, anchor, offset }).setLngLat(r.pin).addTo(map);
       });
 
-      // Zone pins (hidden until you're in Phuket)
-      zoneMarkers.current = PHUKET_ZONES.map((z) => {
+      // Zone pins (hidden until you are in a city)
+      zoneMarkers.current = ALL_ZONES.map((z) => {
         const el = document.createElement('div');
         el.className = 'pin-wrap';
         el.innerHTML =
@@ -582,14 +586,14 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     // Town / spot hover / tap
     for (const layer of ['towns-fill', 'spots-fill']) {
       map.on('mousemove', layer, (e) => {
-        if (viewRef.current !== 'phuket') return;
+        if (viewRef.current !== 'city') return;
         const id = e.features?.[0]?.id as string | undefined;
         if (!id || id === hoveredZone) return;
         if (hoveredZone) map.setFeatureState({ source: 'zones', id: hoveredZone }, { hover: false });
         hoveredZone = id;
         map.setFeatureState({ source: 'zones', id }, { hover: true });
         map.getCanvas().style.cursor = 'pointer';
-        callbacks.current.onZoneFocus(PHUKET_ZONES.find((z) => z.id === id) ?? null, false);
+        callbacks.current.onZoneFocus(ALL_ZONES.find((z) => z.id === id) ?? null, false);
       });
       map.on('mouseleave', layer, () => {
         if (hoveredZone) map.setFeatureState({ source: 'zones', id: hoveredZone }, { hover: false });
@@ -597,11 +601,11 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
         map.getCanvas().style.cursor = '';
       });
       map.on('click', layer, (e) => {
-        if (viewRef.current !== 'phuket') return;
+        if (viewRef.current !== 'city') return;
         if (map.queryRenderedFeatures(e.point, { layers: ['places-dot'] }).length) return;
         if (map.queryRenderedFeatures(e.point, { target: { featuresetId: 'poi', importId: 'basemap' } }).length) return;
         const id = e.features?.[0]?.id as string | undefined;
-        callbacks.current.onZoneFocus(PHUKET_ZONES.find((z) => z.id === id) ?? null, true);
+        callbacks.current.onZoneFocus(ALL_ZONES.find((z) => z.id === id) ?? null, true);
       });
     }
 
@@ -610,7 +614,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
       type: 'click',
       target: { featuresetId: 'poi', importId: 'basemap' },
       handler: (e) => {
-        if (viewRef.current !== 'phuket' || !e.feature) return false;
+        if (viewRef.current !== 'city' || !e.feature) return false;
         if (map.queryRenderedFeatures(e.point, { layers: ['places-dot'] }).length) return false;
         const props = e.feature.properties as { name?: string; group?: string; class?: string; maki?: string };
         if (import.meta.env.DEV || (window as unknown as { __sabaiDebug?: boolean }).__sabaiDebug) console.info('poi', JSON.stringify(props));
@@ -683,16 +687,17 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the map is created once
   }, []);
 
-  // React to view changes (show/hide layers and pins).
+  // React to view / city changes (show/hide layers and pins).
   useEffect(() => {
     viewRef.current = view;
+    cityRef.current = cityId;
     const map = mapRef.current;
     if (map && map.getLayer('towns-fill')) applyView(map, view);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- applyView only reads refs
-  }, [view]);
+  }, [view, cityId]);
 
   function applyView(map: mapboxgl.Map, v: View) {
-    const inPhuket = v === 'phuket';
+    const inCity = v === 'city';
     const inWorld = v === 'world';
     map.setLayoutProperty('thailand-glow', 'visibility', inWorld ? 'visible' : 'none');
     for (const id of ['regions-line']) map.setLayoutProperty(id, 'visibility', inWorld ? 'none' : 'visible');
@@ -701,17 +706,17 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     map.setLayoutProperty('outside-mask', 'visibility', inWorld ? 'none' : 'visible');
     updateCountryPins(map);
     if (!inWorld) lockToThailand(map);
-    map.setLayoutProperty('regions-fill', 'visibility', inPhuket || inWorld ? 'none' : 'visible');
-    map.setLayoutProperty('province-lines', 'visibility', inPhuket || inWorld ? 'none' : 'visible');
-    map.setFilter('regions-line', inPhuket ? ['==', ['get', 'id'], 'phuket'] : null);
-    for (const id of ['towns-fill', 'towns-line', 'spots-fill', 'spots-line']) map.setLayoutProperty(id, 'visibility', inPhuket ? 'visible' : 'none');
-    map.setConfigProperty('basemap', 'showPointOfInterestLabels', inPhuket);
+    map.setLayoutProperty('regions-fill', 'visibility', inCity || inWorld ? 'none' : 'visible');
+    map.setLayoutProperty('province-lines', 'visibility', inCity || inWorld ? 'none' : 'visible');
+    map.setFilter('regions-line', inCity ? ['==', ['get', 'id'], cityRef.current] : null);
+    for (const id of ['towns-fill', 'towns-line', 'spots-fill', 'spots-line']) map.setLayoutProperty(id, 'visibility', inCity ? 'visible' : 'none');
+    map.setConfigProperty('basemap', 'showPointOfInterestLabels', inCity);
     // Sabai's own pins replace the basemap's place names (and hide neighbouring countries' cities).
     map.setConfigProperty('basemap', 'showPlaceLabels', false);
-    map.setConfigProperty('basemap', 'showRoadLabels', inPhuket);
-    for (const id of ['places-dot', 'places-label', 'route-line']) map.setLayoutProperty(id, 'visibility', inPhuket ? 'visible' : 'none');
+    map.setConfigProperty('basemap', 'showRoadLabels', inCity);
+    for (const id of ['places-dot', 'places-label', 'route-line']) map.setLayoutProperty(id, 'visibility', inCity ? 'visible' : 'none');
     regionMarkers.current.forEach((m) => (m.getElement().style.display = v === 'country' ? '' : 'none'));
-    planMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? '' : 'none'));
+    planMarkers.current.forEach((m) => (m.getElement().style.display = inCity ? '' : 'none'));
     updateEventPins(map);
     updateZoneLabels(map);
   }
@@ -747,13 +752,13 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
    * hover near them, or drag/rotate the map past them. Each appearance replays the 💡 → pin animation.
    */
   function updateEventPins(map: mapboxgl.Map) {
-    const inPhuket = viewRef.current === 'phuket';
+    const inCity = viewRef.current === 'city';
     const zoomedIn = map.getZoom() >= EVENT_ZOOM;
     const canvas = map.getCanvas();
     const mid = { x: canvas.clientWidth / 2, y: canvas.clientHeight * (isSmallScreen() ? 0.4 : 0.5) };
     for (const m of eventMarkers.current) {
-      let show = inPhuket && (m.always || zoomedIn);
-      if (inPhuket && !show) {
+      let show = inCity && (m.always || zoomedIn);
+      if (inCity && !show) {
         const p = map.project(m.at);
         const c = cursor.current;
         if (c && Math.hypot(p.x - c.x, p.y - c.y) < 90) show = true;
@@ -767,10 +772,11 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
   }
 
   function updateZoneLabels(map: mapboxgl.Map) {
-    const inPhuket = viewRef.current === 'phuket';
+    const inCity = viewRef.current === 'city';
     const spots = map.getZoom() >= SPOT_ZOOM;
     zoneMarkers.current.forEach((m, i) => {
-      const show = inPhuket && (PHUKET_ZONES[i].level === 'spot' ? spots : !spots);
+      const z = ALL_ZONES[i];
+      const show = inCity && cityOfZone(z.id)?.id === cityRef.current && (z.level === 'spot' ? spots : !spots);
       m.getElement().style.display = show ? '' : 'none';
     });
   }

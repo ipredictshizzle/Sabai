@@ -1,4 +1,4 @@
-// Regions shown on the country map. Only Phuket is live for now.
+// Regions shown on the country map. Live regions open as a city (see src/data/cities.ts).
 
 export type RegionStatus = 'live' | 'coming-soon';
 
@@ -43,7 +43,8 @@ export const REGIONS: Region[] = [
     id: 'bangkok',
     name: 'Bangkok',
     tagline: 'Temples, rooftop bars and street food that never sleeps.',
-    status: 'coming-soon',
+    status: 'live',
+    camera: { center: [100.525, 13.75], zoom: 12.0, pitch: 55, bearing: -10 },
     province: 'Bangkok Metropolis',
     pin: [100.52, 13.75],
     photoTitles: ['Wat Arun', 'Grand Palace', 'Bangkok'],
@@ -55,7 +56,8 @@ export const REGIONS: Region[] = [
     id: 'pattaya',
     name: 'Pattaya',
     tagline: 'Beach city nightlife, islands and the Sanctuary of Truth.',
-    status: 'coming-soon',
+    status: 'live',
+    camera: { center: [100.86, 12.905], zoom: 11.4, pitch: 55, bearing: -10 },
     province: 'Chon Buri',
     pin: [100.88, 12.93],
     pinAnchor: 'top',
@@ -68,7 +70,8 @@ export const REGIONS: Region[] = [
     id: 'samui',
     name: 'Koh Samui',
     tagline: 'Palm-lined beaches, full-moon parties next door and island hopping.',
-    status: 'coming-soon',
+    status: 'live',
+    camera: { center: [100.0, 9.5], zoom: 10.85, pitch: 55, bearing: -10 },
     circle: { center: [100.03, 9.5], radiusKm: 16 },
     pin: [100.03, 9.5],
     photoTitles: ['Ko Samui', 'Ang Thong National Marine Park'],
@@ -80,7 +83,8 @@ export const REGIONS: Region[] = [
     id: 'krabi',
     name: 'Krabi',
     tagline: 'Limestone cliffs, Railay and boat trips to Phi Phi.',
-    status: 'coming-soon',
+    status: 'live',
+    camera: { center: [98.88, 7.86], zoom: 9.7, pitch: 45, bearing: -10 },
     province: 'Krabi',
     pin: [98.95, 8.1],
     pinAnchor: 'top',
@@ -94,10 +98,11 @@ export const REGIONS: Region[] = [
     id: 'chiangmai',
     name: 'Chiang Mai',
     tagline: 'Mountain temples, night markets and cooking classes.',
-    status: 'coming-soon',
+    status: 'live',
+    camera: { center: [98.955, 18.83], zoom: 11.4, pitch: 55, bearing: -10 },
     province: 'Chiang Mai',
     pin: [98.98, 18.79],
-    photoTitles: ['Wat Phra That Doi Suthep', 'Chiang Mai'],
+    photoTitles: ['Wat Phra That Doi Suthep', 'Chiang Mai', 'Wat Chedi Luang'],
     fallbackPhotos: [],
   },
 ];

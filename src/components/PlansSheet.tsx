@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CATEGORY_ICONS, zoneById, type Category } from '../data/phuketZones';
+import { CATEGORY_ICONS, type Category } from '../data/phuketZones';
+import { cityOfZone, zoneById } from '../data/cities';
 import type { Profile } from '../lib/auth';
 import { deletePlan, inWindow, joinPlan, leavePlan, planUrl, shareText, whenLabel, type Plan, type PlanWindow } from '../lib/plans';
 import { TELEGRAM_URL } from '../config/contact';
@@ -8,6 +9,7 @@ import TelegramIcon from './TelegramIcon';
 import { shareStory } from '../lib/storyCard';
 
 interface Props {
+  cityName: string;
   plans: Plan[];
   status: 'loading' | 'ready' | 'error';
   userId: string | null;
@@ -53,7 +55,7 @@ export function AvatarStack({ people, max = 5, size = 28 }: { people: Profile[];
   );
 }
 
-export default function PlansSheet({ plans, status, userId, selected, onSelect, onMakePlan, onChanged, onNeedSignIn, onOpenProfile, onClose }: Props) {
+export default function PlansSheet({ cityName, plans, status, userId, selected, onSelect, onMakePlan, onChanged, onNeedSignIn, onOpenProfile, onClose }: Props) {
   const [tab, setTab] = useState<PlanWindow>('tonight');
   const counts = Object.fromEntries(TABS.map((t) => [t.id, plans.filter((p) => inWindow(p, t.id)).length])) as Record<PlanWindow, number>;
   const list = plans.filter((p) => inWindow(p, tab));
@@ -66,7 +68,7 @@ export default function PlansSheet({ plans, status, userId, selected, onSelect, 
         ×
       </button>
       <div className="plans-sheet__hero">
-        <span className="plans-sheet__kicker">Phuket · Who’s going</span>
+        <span className="plans-sheet__kicker">{cityName} · Who’s going</span>
         <h2>Find your people 🙌</h2>
         <p>Join a plan, or post your own and let others come along.</p>
         <button className="btn btn--white" onClick={onMakePlan}>
@@ -122,7 +124,7 @@ export function PlanRow({ plan, onOpen, mine }: { plan: Plan; onOpen: () => void
         <span className="plan-row__title">{plan.title}</span>
         <span className="plan-row__where">
           📍 {plan.place_name ? `${plan.place_name}, ` : ''}
-          {town?.name ?? 'Phuket'}
+          {town?.name ?? 'Thailand'}
         </span>
         <span className="plan-row__going">
           <AvatarStack people={plan.going} size={24} />
@@ -168,7 +170,7 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
         emoji: planEmoji(plan),
         title: plan.title,
         when: whenLabel(plan.starts_at),
-        where: [plan.place_name, town?.name, 'Phuket'].filter(Boolean).join(', '),
+        where: [plan.place_name, town?.name, cityOfZone(plan.zone_id)?.name].filter(Boolean).join(', '),
         going: plan.going.length,
         url,
       });
@@ -207,7 +209,7 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
         <h2>{plan.title}</h2>
         <p>
           📍 {plan.place_name ? `${plan.place_name}, ` : ''}
-          {town?.name ?? 'Phuket'}
+          {town?.name ?? 'Thailand'}
         </p>
       </div>
       <div className="card__body">
