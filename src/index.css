@@ -1,0 +1,350 @@
+:root {
+  --live: #ff6b4a;
+  --soon: #8b7bff;
+  --zone: #ffb23f;
+  --ink: #15161c;
+  --muted: #5d6170;
+  --card: rgba(255, 255, 255, 0.94);
+  --radius: 18px;
+  --shadow: 0 12px 40px rgba(10, 14, 30, 0.28);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1220;
+}
+
+.app {
+  position: absolute;
+  inset: 0;
+}
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+/* Top bar */
+.topbar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  z-index: 5;
+}
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+.logo span {
+  color: var(--live);
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 14px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  font-weight: 600;
+}
+.crumb-btn {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+}
+.crumb-btn:hover {
+  color: var(--ink);
+}
+
+/* Hint */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  background: rgba(15, 18, 30, 0.78);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  white-space: nowrap;
+  max-width: calc(100% - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Map pins (the wrapper is positioned by Mapbox; style the inner button) */
+.pin-wrap--live {
+  z-index: 2;
+}
+.pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 5px 10px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.15;
+  transition: transform 0.15s;
+}
+.pin:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+.pin__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.pin__tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.pin--live {
+  border: 2px solid var(--live);
+  padding: 6px 12px;
+}
+.pin--live .pin__name {
+  font-size: 15px;
+}
+.pin--live .pin__tag {
+  color: var(--live);
+}
+.pin--coming-soon {
+  opacity: 0.88;
+}
+.pin--coming-soon .pin__tag {
+  color: var(--soon);
+}
+.pin--zone {
+  padding: 4px 9px;
+  border: 2px solid var(--zone);
+}
+.pin--zone .pin__name {
+  font-size: 12px;
+}
+
+/* Cards */
+.card {
+  position: absolute;
+  top: 76px;
+  right: 16px;
+  width: 360px;
+  max-height: calc(100% - 100px);
+  overflow: auto;
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: pop 0.25s ease-out;
+  z-index: 10;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+.card__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.card__body {
+  padding: 16px 18px 18px;
+}
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+.card p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.region-card__photo {
+  position: relative;
+  height: 190px;
+  background: linear-gradient(135deg, #2a3358, #6b4a8f);
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+}
+.region-card__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.region-card__photo img.is-visible {
+  opacity: 1;
+}
+.region-card__placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 800;
+}
+.region-card__question {
+  color: var(--ink) !important;
+  font-weight: 700;
+  font-size: 16px !important;
+}
+.region-card__soon {
+  font-weight: 600;
+  color: var(--soon) !important;
+}
+.badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.badge--soon {
+  background: var(--soon);
+}
+
+.btn {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn--primary {
+  background: var(--live);
+  color: #fff;
+}
+.btn--primary:hover {
+  filter: brightness(1.06);
+}
+
+.zone-panel {
+  border-top: 5px solid var(--zone);
+}
+.zone-panel__area {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--zone);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+.chip {
+  background: #f1f2f6;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.chip--medical-cannabis {
+  background: #e3f5e6;
+  color: #1d6b32;
+}
+.zone-panel__samples {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.zone-panel__samples li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eceef3;
+  font-weight: 600;
+  font-size: 14px;
+}
+.zone-panel__samples small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.zone-panel__note {
+  font-size: 12px !important;
+}
+
+/* Phones: cards become bottom sheets */
+@media (max-width: 700px) {
+  .logo {
+    font-size: 22px;
+  }
+  .card {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-height: 62%;
+  }
+  .region-card__photo {
+    height: 150px;
+  }
+  .hint {
+    bottom: 40px;
+    font-size: 12px;
+    white-space: normal;
+    text-align: center;
+  }
+  .mapboxgl-ctrl-bottom-right {
+    display: none;
+  }
+}

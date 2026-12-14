@@ -1,0 +1,123 @@
+// Regions shown on the country map. Only Phuket is live for now.
+
+export type RegionStatus = 'live' | 'coming-soon';
+
+export interface Region {
+  id: string;
+  name: string;
+  tagline: string;
+  status: RegionStatus;
+  /** Province name in thailand-provinces.geojson to highlight (omit for islands). */
+  province?: string;
+  /** Custom highlight circle for places that are not a whole province (e.g. Koh Samui). */
+  circle?: { center: [number, number]; radiusKm: number };
+  /** Where the label pin sits. [lng, lat] */
+  pin: [number, number];
+  /** Which side of the point the pin sits on, so neighbouring pins don't overlap. */
+  pinAnchor?: 'bottom' | 'top' | 'left' | 'right';
+  /** Camera when you "visit" the region. */
+  camera?: { center: [number, number]; zoom: number; pitch: number; bearing: number };
+  /** Wikipedia article titles to pull rotating photos from. */
+  photoTitles: string[];
+  /** Photos already confirmed to exist, used if the live lookup fails. */
+  fallbackPhotos: string[];
+}
+
+export const REGIONS: Region[] = [
+  {
+    id: 'phuket',
+    name: 'Phuket',
+    tagline: 'Beaches, Big Buddha, Muay Thai and the best sunsets in the Andaman.',
+    status: 'live',
+    province: 'Phuket',
+    pin: [98.3, 7.95],
+    pinAnchor: 'right',
+    camera: { center: [98.33, 7.9], zoom: 10.9, pitch: 60, bearing: -15 },
+    photoTitles: ['Big Buddha (Phuket)', 'Wat Chalong', 'Patong', 'Laem Phromthep', 'Phuket City'],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/8/84/Wat_chalong_pagoda.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Patong_Beach.jpg/960px-Patong_Beach.jpg',
+    ],
+  },
+  {
+    id: 'bangkok',
+    name: 'Bangkok',
+    tagline: 'Temples, rooftop bars and street food that never sleeps.',
+    status: 'coming-soon',
+    province: 'Bangkok Metropolis',
+    pin: [100.52, 13.75],
+    photoTitles: ['Wat Arun', 'Grand Palace', 'Bangkok'],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/0005574_-_Wat_Phra_Kaew_006.jpg/960px-0005574_-_Wat_Phra_Kaew_006.jpg',
+    ],
+  },
+  {
+    id: 'pattaya',
+    name: 'Pattaya',
+    tagline: 'Beach city nightlife, islands and the Sanctuary of Truth.',
+    status: 'coming-soon',
+    province: 'Chon Buri',
+    pin: [100.88, 12.93],
+    pinAnchor: 'top',
+    photoTitles: ['Sanctuary of Truth', 'Pattaya'],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Pattaya_beach_from_view_point.jpg/960px-Pattaya_beach_from_view_point.jpg',
+    ],
+  },
+  {
+    id: 'samui',
+    name: 'Koh Samui',
+    tagline: 'Palm-lined beaches, full-moon parties next door and island hopping.',
+    status: 'coming-soon',
+    circle: { center: [100.03, 9.5], radiusKm: 16 },
+    pin: [100.03, 9.5],
+    photoTitles: ['Ko Samui', 'Ang Thong National Marine Park'],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Koh_Samui_Lipa_Noi2.jpg/960px-Koh_Samui_Lipa_Noi2.jpg',
+    ],
+  },
+  {
+    id: 'krabi',
+    name: 'Krabi',
+    tagline: 'Limestone cliffs, Railay and boat trips to Phi Phi.',
+    status: 'coming-soon',
+    province: 'Krabi',
+    pin: [98.95, 8.1],
+    pinAnchor: 'left',
+    photoTitles: ['Railay Beach', 'Phi Phi Islands'],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Railay_Beach_5.jpg/960px-Railay_Beach_5.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/KohPhiPhi.JPG/960px-KohPhiPhi.JPG',
+    ],
+  },
+  {
+    id: 'chiangmai',
+    name: 'Chiang Mai',
+    tagline: 'Mountain temples, night markets and cooking classes.',
+    status: 'coming-soon',
+    province: 'Chiang Mai',
+    pin: [98.98, 18.79],
+    photoTitles: ['Wat Phra That Doi Suthep', 'Chiang Mai'],
+    fallbackPhotos: [],
+  },
+];
+
+export const THAILAND_CAMERA = {
+  center: [100.5, 12.4] as [number, number],
+  zoom: 5.3,
+  pitch: 40,
+  bearing: 0,
+};
+
+/** Approximate a circle as a polygon ring (good enough for highlight areas). */
+export function circlePolygon(center: [number, number], radiusKm: number, steps = 48): number[][] {
+  const [lng, lat] = center;
+  const ring: number[][] = [];
+  const dLat = radiusKm / 110.574;
+  const dLng = radiusKm / (111.32 * Math.cos((lat * Math.PI) / 180));
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    ring.push([lng + dLng * Math.cos(a), lat + dLat * Math.sin(a)]);
+  }
+  return ring;
+}
