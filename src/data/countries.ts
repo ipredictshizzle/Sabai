@@ -92,7 +92,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Food and wine, art, fashion and the Riviera',
   },
   {
-    id: 'spain', name: 'Spain', flag: '🇪🇸', at: [-3.7, 40.2], tier: 2,
+    id: 'spain', name: 'Spain', flag: '🇪🇸', at: [-3.7, 40.2], tier: 2, live: true,
     topPlaces: ['Barcelona', 'Madrid', 'Seville', 'Ibiza', 'Mallorca'],
     mustSee: ['Sagrada Família', 'Alhambra, Granada', 'Park Güell', 'Ibiza’s beach clubs'],
     bestTime: 'May – June, September – October', money: 'Euro (€)', language: 'Spanish',
