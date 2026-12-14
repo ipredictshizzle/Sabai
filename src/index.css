@@ -2371,177 +2371,118 @@ span.hero__crumb {
   cursor: pointer;
   z-index: 2;
 }
-.event-pin {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  border: 0;
-  background: none;
-  padding: 0;
-  font: inherit;
-  cursor: pointer;
-}
-.event-pin__emoji {
-  position: relative;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 3px solid #fff;
-  background: linear-gradient(135deg, #3a2463, #ff4f78);
-  font-size: 24px;
-  box-shadow: 0 8px 20px rgba(80, 20, 90, 0.5);
-  animation: bob 2.6s ease-in-out infinite;
-}
-.event-pin--culture .event-pin__emoji,
-.event-pin--holiday .event-pin__emoji {
-  background: linear-gradient(135deg, #d9480f, #ffb000);
-}
-.event-pin--festival .event-pin__emoji {
-  background: linear-gradient(135deg, #19a0d9, #4fd1c5);
-}
-.event-pin--show .event-pin__emoji {
-  background: linear-gradient(135deg, #1d4ed8, #38bdf8);
-}
-@keyframes bob {
-  50% {
-    transform: translateY(-4px);
-  }
-}
-.event-pin__glow {
-  position: absolute;
-  top: 0;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: rgba(255, 79, 120, 0.5);
-  animation: ring 2s ease-out infinite;
-}
-.event-pin__label {
-  margin-top: 3px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #fff;
-  color: #e23d6a;
-  font-size: 11px;
-  font-weight: 900;
-  white-space: nowrap;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-}
-.event-pin.is-live .event-pin__label {
-  background: #12a866;
-  color: #fff;
-}
 @media (max-width: 700px) {
   .event-toast {
     top: 62px;
   }
 }
-/* Compact event pins: emoji bubble with a small countdown badge */
-.event-pin__emoji {
-  width: 38px;
-  height: 38px;
-  font-size: 20px;
-  border-width: 2.5px;
-}
-.event-pin__glow {
-  width: 38px;
-  height: 38px;
-}
-.event-pin__label {
-  position: absolute;
-  top: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  padding: 1px 6px;
-  font-size: 9.5px;
-}
 
-/* Event pins v3: tiny warning signs (diamond), with "!" when it's this week */
+/* Event pins v4: glowing bubble; on appearing a 💡 pops first, then the pin and its "!" */
+.event-pin-wrap.is-hidden {
+  display: none;
+}
 .event-pin {
   position: relative;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   border: 0;
   padding: 0;
   background: none;
   cursor: pointer;
-  animation: none;
 }
-.event-pin__sign {
-  position: absolute;
-  inset: 4px;
-  border-radius: 5px;
-  transform: rotate(45deg);
-  background: #ffc21a;
-  border: 2px solid #1b1d2e;
-  box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(0, 0, 0, 0.35);
+.event-pin::after {
+  display: none;
 }
-.event-pin--culture .event-pin__sign,
-.event-pin--holiday .event-pin__sign {
-  background: #ff9f1a;
+.event-pin__body {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  background: linear-gradient(135deg, #8f4dff, #ff4f78);
+  box-shadow: 0 6px 16px rgba(60, 20, 90, 0.45), 0 0 0 0 rgba(255, 79, 120, 0.6);
+  animation: pin-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.55s both;
 }
-.event-pin--festival .event-pin__sign {
-  background: #4fd1e8;
+.event-pin--culture .event-pin__body,
+.event-pin--holiday .event-pin__body {
+  background: linear-gradient(135deg, #e8590c, #ffb000);
 }
-.event-pin--show .event-pin__sign {
-  background: #7cc4ff;
+.event-pin--festival .event-pin__body {
+  background: linear-gradient(135deg, #1098c9, #3fd0c9);
 }
-.event-pin--party .event-pin__sign {
-  background: #ff7ab8;
+.event-pin--show .event-pin__body {
+  background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+}
+.event-pin.is-big .event-pin__body {
+  width: 36px;
+  height: 36px;
 }
 .event-pin .event-pin__emoji {
-  position: relative;
-  width: auto;
-  height: auto;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1;
-  animation: none;
 }
-.event-pin.is-soon {
-  animation: sign-nudge 2.8s ease-in-out infinite;
+.event-pin.is-big .event-pin__emoji {
+  font-size: 18px;
 }
-@keyframes sign-nudge {
-  0%,
+.event-pin.is-soon .event-pin__body {
+  animation: pin-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.55s both, pin-glow 2s ease-out 1.2s infinite;
+}
+@keyframes pin-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes pin-glow {
+  0% {
+    box-shadow: 0 6px 16px rgba(60, 20, 90, 0.45), 0 0 0 0 rgba(255, 79, 120, 0.65);
+  }
   80%,
   100% {
-    transform: scale(1) rotate(0);
-  }
-  85% {
-    transform: scale(1.18) rotate(-8deg);
-  }
-  90% {
-    transform: scale(1.18) rotate(8deg);
-  }
-  95% {
-    transform: scale(1.1) rotate(0);
+    box-shadow: 0 6px 16px rgba(60, 20, 90, 0.45), 0 0 0 14px rgba(255, 79, 120, 0);
   }
 }
-.event-pin.is-soon::after {
-  content: '';
+.event-pin__bulb {
   position: absolute;
-  inset: 2px;
-  border-radius: 6px;
-  transform: rotate(45deg);
-  border: 2px solid #ffc21a;
-  animation: ring 1.8s ease-out infinite;
+  left: 50%;
+  top: 50%;
+  font-size: 22px;
+  line-height: 1;
   pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: bulb 0.95s ease-out both;
+  filter: drop-shadow(0 0 8px rgba(255, 220, 80, 0.95));
+}
+@keyframes bulb {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1.25);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, -70%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -160%) scale(0.7);
+  }
 }
 .event-pin__alert,
 .event-pin__count {
   position: absolute;
-  top: -5px;
-  right: -6px;
-  min-width: 15px;
-  height: 15px;
+  top: -4px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
   padding: 0 3px;
   display: grid;
   place-items: center;
@@ -2549,13 +2490,76 @@ span.hero__crumb {
   border: 1.5px solid #fff;
   background: #e8143c;
   color: #fff;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 900;
   line-height: 1;
+  animation: badge-pop 0.35s cubic-bezier(0.3, 1.8, 0.5, 1) 0.95s both;
 }
 .event-pin__count {
   background: #1b1d2e;
 }
-.event-pin:hover .event-pin__sign {
-  filter: brightness(1.08);
+.event-pin.is-soon .event-pin__alert {
+  animation: badge-pop 0.35s cubic-bezier(0.3, 1.8, 0.5, 1) 0.95s both, badge-nudge 3s ease-in-out 2s infinite;
+}
+@keyframes badge-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+@keyframes badge-nudge {
+  0%,
+  84%,
+  100% {
+    transform: rotate(0);
+  }
+  88% {
+    transform: rotate(-18deg) scale(1.2);
+  }
+  92% {
+    transform: rotate(18deg) scale(1.2);
+  }
+  96% {
+    transform: rotate(0) scale(1);
+  }
+}
+.event-pin:hover .event-pin__body {
+  filter: brightness(1.1);
+  transform: scale(1.08);
+}
+
+/* One look for every limited-time event */
+.event-toast::before {
+  background: var(--sunset) !important;
+}
+.event-toast__emoji {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--sunset);
+  font-size: 24px;
+  box-shadow: 0 6px 16px rgba(255, 79, 120, 0.4);
+}
+.event-toast__kicker {
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e23d6a;
+}
+.event-pin__body,
+.event-pin.is-big .event-pin__body {
+  background: var(--sunset) !important;
+}
+/* Ticket on white, sunset ring: stands out on dark and light maps */
+.event-pin__body,
+.event-pin.is-big .event-pin__body {
+  border: 3px solid transparent !important;
+  background: linear-gradient(#fff, #fff) padding-box, var(--sunset) border-box !important;
+}
+.event-toast__emoji {
+  border: 3px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--sunset) border-box;
 }

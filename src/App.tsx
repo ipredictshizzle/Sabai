@@ -373,7 +373,7 @@ export default function App() {
         </div>
       </header>
 
-      {view === 'phuket' && !zone && !place && !plansOpen && !eventsOpen && <MoodBar onPick={pickMood} onEvents={() => showEvent(null)} eventsLabel={soonCount ? `🎆 Big events · ${soonCount} soon` : '🎆 Big events'} />}
+      {view === 'phuket' && !zone && !place && !plansOpen && !eventsOpen && <MoodBar onPick={pickMood} onEvents={() => showEvent(null)} eventsLabel={soonCount ? `🎟️ Big events · ${soonCount} soon` : '🎟️ Big events'} />}
       <button
         className={`light-btn ${view === 'phuket' && !zone && !place && !plansOpen && !eventsOpen ? 'light-btn--low' : ''}`}
         onClick={() => setLight((l) => ({ day: 'dusk', dusk: 'night', night: 'dawn', dawn: 'day' })[l] as LightPreset)}

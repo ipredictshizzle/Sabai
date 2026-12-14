@@ -21,6 +21,8 @@ export interface SabaiEvent {
   about: string;
   tips: string[];
   kind: 'party' | 'culture' | 'festival' | 'show' | 'holiday';
+  /** Huge event: its map pin is always visible. Smaller ones appear when you zoom in, hover or move past them. */
+  big?: boolean;
   /** Where the dates come from. */
   source: { label: string; url: string };
   /** Suggested plan title. */
@@ -30,6 +32,7 @@ export interface SabaiEvent {
 export const EVENTS: SabaiEvent[] = [
   {
     id: 'edc-thailand-2026',
+    big: true,
     emoji: '🎆',
     name: 'EDC Thailand 2026',
     teaser: 'Electric Daisy Carnival is in Phuket: 3 nights of big-stage EDM.',
@@ -46,6 +49,7 @@ export const EVENTS: SabaiEvent[] = [
   },
   {
     id: 'nye-2026',
+    big: true,
     emoji: '🎇',
     name: 'New Year’s Eve countdown',
     teaser: 'Fireworks at midnight on Patong Beach, the island’s biggest free party.',
@@ -62,6 +66,7 @@ export const EVENTS: SabaiEvent[] = [
   },
   {
     id: 'boat-show-2027',
+    big: true,
     emoji: '🛥️',
     name: 'Thailand International Boat Show',
     teaser: 'Superyachts, boat parties and luxury lifestyle at Yacht Haven Marina.',
@@ -143,6 +148,7 @@ export const EVENTS: SabaiEvent[] = [
   },
   {
     id: 'songkran-2027',
+    big: true,
     emoji: '💦',
     name: 'Songkran water festival',
     teaser: 'Thai New Year: the whole island turns into a giant water fight.',
@@ -159,6 +165,7 @@ export const EVENTS: SabaiEvent[] = [
   },
   {
     id: 'vegetarian-festival-2027',
+    big: true,
     emoji: '🔥',
     name: 'Phuket Vegetarian Festival',
     teaser: '9 days of street processions, firecrackers and vegan food in Phuket Town.',
@@ -175,6 +182,7 @@ export const EVENTS: SabaiEvent[] = [
   },
   {
     id: 'loy-krathong-2027',
+    big: true,
     emoji: '🪷',
     name: 'Loy Krathong',
     teaser: 'Float a candle-lit krathong under the full moon.',
@@ -190,6 +198,9 @@ export const EVENTS: SabaiEvent[] = [
     planTitle: 'Loy Krathong at Nai Harn Lake',
   },
 ];
+
+/** One symbol for every limited-time event (pins, pop-ups, buttons), so people recognise them. */
+export const EVENT_ICON = '🎟️';
 
 const DAY = 86_400_000;
 

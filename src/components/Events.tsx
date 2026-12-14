@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { zoneById } from '../data/phuketZones';
-import { eventDates, eventTiming, upcomingEvents, type SabaiEvent } from '../data/events';
+import { EVENT_ICON, eventDates, eventTiming, upcomingEvents, type SabaiEvent } from '../data/events';
 
 /** Small pop-up at the top: emoji + name + "In 4 days". Auto-hides; never shown twice for the same event. */
 export function EventToast({ event, onOpen, onDismiss }: { event: SabaiEvent; onOpen: () => void; onDismiss: () => void }) {
@@ -17,13 +17,16 @@ export function EventToast({ event, onOpen, onDismiss }: { event: SabaiEvent; on
   }, [leaving, onDismiss]);
 
   return (
-    <div className={`event-toast event-toast--${event.kind} ${leaving ? 'is-leaving' : ''}`} role="status">
+    <div className={`event-toast ${leaving ? 'is-leaving' : ''}`} role="status">
       <button className="event-toast__main" onClick={onOpen}>
         <span className="event-toast__emoji" aria-hidden>
-          {event.emoji}
+          {EVENT_ICON}
         </span>
         <span className="event-toast__text">
-          <strong>{event.name}</strong>
+          <span className="event-toast__kicker">Limited-time event</span>
+          <strong>
+            {event.name} {event.emoji}
+          </strong>
           <small>
             <b className={t.live ? 'is-live' : ''}>{t.label}</b> · {zoneById(event.town ?? '')?.name ?? 'Phuket'}
           </small>
@@ -55,7 +58,7 @@ export function EventsSheet({ selected, onSelect, onShowOnMap, onMakePlan, onClo
       </button>
       <div className="events-sheet__hero">
         <span className="plans-sheet__kicker">Phuket · What’s on</span>
-        <h2>Big events & festivals 🎆</h2>
+        <h2>Big events & festivals {EVENT_ICON}</h2>
         <p>The parties and Thai traditions worth planning your trip around.</p>
       </div>
       <div className="card__body">
@@ -99,7 +102,9 @@ function EventDetail({ event: e, onBack, onShowOnMap, onMakePlan }: { event: Sab
       </button>
       <div className={`event-detail__hero event-detail__hero--${e.kind}`}>
         <span className="event-detail__emoji">{e.emoji}</span>
-        <span className="plans-sheet__kicker">{t.live ? '● Happening now' : t.label}</span>
+        <span className="plans-sheet__kicker">
+          {EVENT_ICON} Limited-time event · {t.live ? '● Happening now' : t.label}
+        </span>
         <h2>{e.name}</h2>
         <p>
           📅 {eventDates(e)}

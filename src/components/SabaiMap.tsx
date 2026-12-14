@@ -5,7 +5,7 @@ import { REGIONS, THAILAND_CAMERA, circlePolygon, type Region } from '../data/re
 import { CATEGORY_COLORS, CATEGORY_ICONS, PHUKET_ZONES, SPOT_ZOOM, type Zone } from '../data/phuketZones';
 import type { Place } from '../lib/places';
 import type { Plan } from '../lib/plans';
-import { eventTiming, type SabaiEvent } from '../data/events';
+import { EVENT_ICON, eventTiming, type SabaiEvent } from '../data/events';
 
 export type LightPreset = 'dawn' | 'day' | 'dusk' | 'night';
 
@@ -71,6 +71,9 @@ const THAILAND_BOUNDS: [[number, number], [number, number]] = [
   [108.0, 22.5],
 ];
 
+/** Zoom at which every event pin shows (the Phuket overview is about 10.4–10.9). */
+const EVENT_ZOOM = 11.8;
+
 const NO_PADDING = { top: 0, bottom: 0, left: 0, right: 0 };
 
 /** On phones the bottom sheet covers the lower half: keep what we fly to in the visible part. */
@@ -90,7 +93,9 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
   const zoneMarkers = useRef<mapboxgl.Marker[]>([]);
   const planMarkers = useRef<mapboxgl.Marker[]>([]);
   const lightRef = useRef<LightPreset>(light);
-  const eventMarkers = useRef<mapboxgl.Marker[]>([]);
+  const eventMarkers = useRef<{ marker: mapboxgl.Marker; at: [number, number]; always: boolean; shown: boolean }[]>([]);
+  const cursor = useRef<{ x: number; y: number } | null>(null);
+  const passing = useRef(false);
   const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick });
   callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick };
 
@@ -173,10 +178,10 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     },
     showEvents(events) {
       const map = mapRef.current;
-      eventMarkers.current.forEach((m) => m.remove());
+      eventMarkers.current.forEach((m) => m.marker.remove());
       eventMarkers.current = [];
       if (!map) return;
-      // One small warning-sign pin per spot; several events there share it with a number.
+      // One pin per spot; several events there share it with a number.
       const groups = new Map<string, { at: [number, number]; side: 'top' | 'bottom' | 'left' | 'right' | 'center'; list: SabaiEvent[] }>();
       for (const ev of events) {
         const z = PHUKET_ZONES.find((x) => x.id === ev.town);
@@ -190,23 +195,27 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
         groups.set(key, g);
       }
       for (const { at, side, list } of groups.values()) {
-        const first = list[0];
+        const first = list.find((e) => e.big) ?? list[0];
         const t = eventTiming(first);
         const soon = list.some((e) => eventTiming(e).daysToStart <= 7);
+        const big = list.some((e) => e.big);
         const el = document.createElement('div');
-        el.className = 'event-pin-wrap';
+        el.className = 'event-pin-wrap is-hidden';
         const label = list.length > 1 ? `${list.length} events: ${list.map((e) => e.name).join(', ')}` : `${first.name}, ${t.label}`;
-        el.innerHTML = `<button class="event-pin event-pin--${first.kind}${soon ? ' is-soon' : ''}${t.live ? ' is-live' : ''}" aria-label="${label}" title="${label}"><span class="event-pin__sign"></span><span class="event-pin__emoji">${first.emoji}</span>${
-          list.length > 1 ? `<span class="event-pin__count">${list.length}</span>` : soon ? '<span class="event-pin__alert">!</span>' : ''
-        }</button>`;
+        el.innerHTML = `<button class="event-pin${soon ? ' is-soon' : ''}${big ? ' is-big' : ''}" aria-label="${label}" title="${label}">
+          <span class="event-pin__bulb" aria-hidden="true">💡</span>
+          <span class="event-pin__body"><span class="event-pin__emoji">${EVENT_ICON}</span></span>
+          <span class="${list.length > 1 ? 'event-pin__count' : 'event-pin__alert'}">${list.length > 1 ? list.length : '!'}</span>
+        </button>`;
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           callbacks.current.onEventClick(list.length > 1 ? '' : first.id);
         });
-        el.style.display = viewRef.current === 'phuket' ? '' : 'none';
         const off: [number, number] = side === 'top' ? [0, 6] : side === 'bottom' ? [0, -6] : side === 'left' ? [8, 0] : side === 'right' ? [-8, 0] : [0, 0];
-        eventMarkers.current.push(new mapboxgl.Marker({ element: el, anchor: side, offset: off }).setLngLat(at).addTo(map));
+        const marker = new mapboxgl.Marker({ element: el, anchor: side, offset: off }).setLngLat(at).addTo(map);
+        eventMarkers.current.push({ marker, at, always: big, shown: false });
       }
+      updateEventPins(map);
     },
     flyTo(center, zoom) {
       mapRef.current?.flyTo({ center, zoom: isSmallScreen() ? zoom - 0.4 : zoom, pitch: 55, padding: sheetPadding(), duration: 2200, essential: true });
@@ -527,6 +536,31 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
 
     map.on('zoom', () => updateZoneLabels(map));
 
+    // Reveal nearby event pins on hover (computers) and while dragging / rotating past them (phones too).
+    let passTimer = 0;
+    map.on('mousemove', (e) => {
+      cursor.current = { x: e.point.x, y: e.point.y };
+      updateEventPins(map);
+    });
+    map.getCanvas().addEventListener('mouseleave', () => {
+      cursor.current = null;
+      updateEventPins(map);
+    });
+    map.on('move', (e) => {
+      if (!(e as { originalEvent?: Event }).originalEvent) return updateEventPins(map);
+      passing.current = true;
+      window.clearTimeout(passTimer);
+      updateEventPins(map);
+    });
+    map.on('moveend', () => {
+      window.clearTimeout(passTimer);
+      passTimer = window.setTimeout(() => {
+        passing.current = false;
+        updateEventPins(map);
+      }, 2500);
+      updateEventPins(map);
+    });
+
     map.on('click', 'places-dot', (e) => {
       const id = e.features?.[0]?.properties?.id as string | undefined;
       if (id) callbacks.current.onPlaceClick(id);
@@ -559,8 +593,32 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     for (const id of ['places-dot', 'places-label', 'route-line']) map.setLayoutProperty(id, 'visibility', inPhuket ? 'visible' : 'none');
     regionMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? 'none' : ''));
     planMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? '' : 'none'));
-    eventMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? '' : 'none'));
+    updateEventPins(map);
     updateZoneLabels(map);
+  }
+
+  /**
+   * Event pins: huge events always show; the rest appear when you zoom in a bit,
+   * hover near them, or drag/rotate the map past them. Each appearance replays the 💡 → pin animation.
+   */
+  function updateEventPins(map: mapboxgl.Map) {
+    const inPhuket = viewRef.current === 'phuket';
+    const zoomedIn = map.getZoom() >= EVENT_ZOOM;
+    const canvas = map.getCanvas();
+    const mid = { x: canvas.clientWidth / 2, y: canvas.clientHeight * (isSmallScreen() ? 0.4 : 0.5) };
+    for (const m of eventMarkers.current) {
+      let show = inPhuket && (m.always || zoomedIn);
+      if (inPhuket && !show) {
+        const p = map.project(m.at);
+        const c = cursor.current;
+        if (c && Math.hypot(p.x - c.x, p.y - c.y) < 90) show = true;
+        if (passing.current && Math.hypot(p.x - mid.x, p.y - mid.y) < 130) show = true;
+      }
+      if (show !== m.shown) {
+        m.shown = show;
+        m.marker.getElement().classList.toggle('is-hidden', !show);
+      }
+    }
   }
 
   function updateZoneLabels(map: mapboxgl.Map) {
