@@ -2458,3 +2458,104 @@ span.hero__crumb {
   padding: 1px 6px;
   font-size: 9.5px;
 }
+
+/* Event pins v3: tiny warning signs (diamond), with "!" when it's this week */
+.event-pin {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  animation: none;
+}
+.event-pin__sign {
+  position: absolute;
+  inset: 4px;
+  border-radius: 5px;
+  transform: rotate(45deg);
+  background: #ffc21a;
+  border: 2px solid #1b1d2e;
+  box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+.event-pin--culture .event-pin__sign,
+.event-pin--holiday .event-pin__sign {
+  background: #ff9f1a;
+}
+.event-pin--festival .event-pin__sign {
+  background: #4fd1e8;
+}
+.event-pin--show .event-pin__sign {
+  background: #7cc4ff;
+}
+.event-pin--party .event-pin__sign {
+  background: #ff7ab8;
+}
+.event-pin .event-pin__emoji {
+  position: relative;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1;
+  animation: none;
+}
+.event-pin.is-soon {
+  animation: sign-nudge 2.8s ease-in-out infinite;
+}
+@keyframes sign-nudge {
+  0%,
+  80%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+  85% {
+    transform: scale(1.18) rotate(-8deg);
+  }
+  90% {
+    transform: scale(1.18) rotate(8deg);
+  }
+  95% {
+    transform: scale(1.1) rotate(0);
+  }
+}
+.event-pin.is-soon::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 6px;
+  transform: rotate(45deg);
+  border: 2px solid #ffc21a;
+  animation: ring 1.8s ease-out infinite;
+  pointer-events: none;
+}
+.event-pin__alert,
+.event-pin__count {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1.5px solid #fff;
+  background: #e8143c;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 900;
+  line-height: 1;
+}
+.event-pin__count {
+  background: #1b1d2e;
+}
+.event-pin:hover .event-pin__sign {
+  filter: brightness(1.08);
+}

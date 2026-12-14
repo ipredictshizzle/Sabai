@@ -257,7 +257,7 @@ export default function App() {
 
   // Event pins on the Phuket map: what's on in the next 6 weeks.
   useEffect(() => {
-    const t = window.setTimeout(() => mapApi.current?.showEvents(upcomingEvents().filter((e) => !e.dateText && eventTiming(e).daysToStart <= 42)), 1500);
+    const t = window.setTimeout(() => mapApi.current?.showEvents(upcomingEvents().filter((e) => !e.dateText && eventTiming(e).daysToStart <= 90)), 1500);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -330,8 +330,8 @@ export default function App() {
         onPoiClick={onPoiClick}
         onPlanClick={onPlanClick}
         onEventClick={(id) => {
-          const e = EVENTS.find((x) => x.id === id);
-          if (e) showEvent(e);
+          // '' = several events at one spot: open the list.
+          showEvent(EVENTS.find((x) => x.id === id) ?? null);
         }}
       />
 

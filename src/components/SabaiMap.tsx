@@ -176,22 +176,35 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
       eventMarkers.current.forEach((m) => m.remove());
       eventMarkers.current = [];
       if (!map) return;
+      // One small warning-sign pin per spot; several events there share it with a number.
+      const groups = new Map<string, { at: [number, number]; side: 'top' | 'bottom' | 'left' | 'right' | 'center'; list: SabaiEvent[] }>();
       for (const ev of events) {
         const z = PHUKET_ZONES.find((x) => x.id === ev.town);
         const at = ev.at ?? z?.center;
         if (!at) continue;
-        const t = eventTiming(ev);
-        const el = document.createElement('div');
-        el.className = 'event-pin-wrap';
-        el.innerHTML = `<button class="event-pin event-pin--${ev.kind}${t.live ? ' is-live' : ''}" aria-label="${ev.name}, ${t.label}"><span class="event-pin__glow"></span><span class="event-pin__emoji">${ev.emoji}</span><span class="event-pin__label">${t.label}</span></button>`;
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          callbacks.current.onEventClick(ev.id);
-        });
-        el.style.display = viewRef.current === 'phuket' ? '' : 'none';
+        const key = at.map((n) => n.toFixed(3)).join(',');
         // Sit on the opposite side of the town's name, so both stay readable.
         const side = ev.at ? 'center' : ({ bottom: 'top', top: 'bottom', left: 'right', right: 'left' } as const)[z?.pinAnchor ?? 'bottom'];
-        const off: [number, number] = side === 'top' ? [0, 4] : side === 'bottom' ? [0, -14] : side === 'left' ? [6, 0] : side === 'right' ? [-6, 0] : [0, 0];
+        const g = groups.get(key) ?? { at, side, list: [] };
+        g.list.push(ev);
+        groups.set(key, g);
+      }
+      for (const { at, side, list } of groups.values()) {
+        const first = list[0];
+        const t = eventTiming(first);
+        const soon = list.some((e) => eventTiming(e).daysToStart <= 7);
+        const el = document.createElement('div');
+        el.className = 'event-pin-wrap';
+        const label = list.length > 1 ? `${list.length} events: ${list.map((e) => e.name).join(', ')}` : `${first.name}, ${t.label}`;
+        el.innerHTML = `<button class="event-pin event-pin--${first.kind}${soon ? ' is-soon' : ''}${t.live ? ' is-live' : ''}" aria-label="${label}" title="${label}"><span class="event-pin__sign"></span><span class="event-pin__emoji">${first.emoji}</span>${
+          list.length > 1 ? `<span class="event-pin__count">${list.length}</span>` : soon ? '<span class="event-pin__alert">!</span>' : ''
+        }</button>`;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          callbacks.current.onEventClick(list.length > 1 ? '' : first.id);
+        });
+        el.style.display = viewRef.current === 'phuket' ? '' : 'none';
+        const off: [number, number] = side === 'top' ? [0, 6] : side === 'bottom' ? [0, -6] : side === 'left' ? [8, 0] : side === 'right' ? [-8, 0] : [0, 0];
         eventMarkers.current.push(new mapboxgl.Marker({ element: el, anchor: side, offset: off }).setLngLat(at).addTo(map));
       }
     },
