@@ -15,6 +15,7 @@ import ZonePanel, { type ListState } from './components/ZonePanel';
 import PlaceCard from './components/PlaceCard';
 import Welcome from './components/Welcome';
 import AccountSheet, { Avatar } from './components/AccountSheet';
+import ProfileSheet from './components/ProfileSheet';
 import TelegramIcon from './components/TelegramIcon';
 import { TELEGRAM_URL } from './config/contact';
 import { useProfile, useSession } from './lib/auth';
@@ -55,6 +56,7 @@ function seenWelcome() {
 export default function App() {
   const [showWelcome, setShowWelcome] = useState(() => !seenWelcome());
   const [showAccount, setShowAccount] = useState(false);
+  const [profileId, setProfileId] = useState<string | null>(null);
   const { session } = useSession();
   const [profile, setProfile] = useProfile(session?.user.id);
   const [signInReason, setSignInReason] = useState<string | null>(null);
@@ -236,6 +238,22 @@ export default function App() {
     },
     [plans, showPlan],
   );
+
+  const openPlanById = useCallback(
+    (id: string) => {
+      setProfileId(null);
+      fetchPlan(id).then((p) => p && showPlan(p));
+    },
+    [showPlan],
+  );
+
+  // Shared links: ?profile=<id> opens someone's profile.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('profile');
+    if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return;
+    setShowWelcome(false);
+    setProfileId(id);
+  }, []);
 
   // Shared links: ?plan=<id> opens that plan.
   useEffect(() => {
@@ -443,10 +461,23 @@ export default function App() {
           profile={profile}
           reason={signInReason}
           onProfile={setProfile}
+          onOpenProfile={(id) => {
+            setShowAccount(false);
+            setProfileId(id);
+          }}
           onClose={() => {
             setShowAccount(false);
             setSignInReason(null);
           }}
+        />
+      )}
+      {profileId && (
+        <ProfileSheet
+          profileId={profileId}
+          userId={userId}
+          onClose={() => setProfileId(null)}
+          onOpenPlan={openPlanById}
+          onSaved={setProfile}
         />
       )}
       {planForm && userId && (
@@ -484,6 +515,7 @@ export default function App() {
           onMakePlan={makePlan}
           onChanged={refreshPlans}
           onNeedSignIn={() => needSignIn('Sign in to join plans and meet people.')}
+          onOpenProfile={setProfileId}
           onClose={() => {
             setPlansOpen(false);
             setOpenPlan(null);

@@ -15,6 +15,7 @@ interface Props {
   onMakePlan: () => void;
   onChanged: () => void;
   onNeedSignIn: () => void;
+  onOpenProfile: (id: string) => void;
   onClose: () => void;
 }
 
@@ -51,12 +52,12 @@ export function AvatarStack({ people, max = 5, size = 28 }: { people: Profile[];
   );
 }
 
-export default function PlansSheet({ plans, status, userId, selected, onSelect, onMakePlan, onChanged, onNeedSignIn, onClose }: Props) {
+export default function PlansSheet({ plans, status, userId, selected, onSelect, onMakePlan, onChanged, onNeedSignIn, onOpenProfile, onClose }: Props) {
   const [tab, setTab] = useState<PlanWindow>('tonight');
   const counts = Object.fromEntries(TABS.map((t) => [t.id, plans.filter((p) => inWindow(p, t.id)).length])) as Record<PlanWindow, number>;
   const list = plans.filter((p) => inWindow(p, tab));
 
-  if (selected) return <PlanDetail plan={selected} userId={userId} onBack={() => onSelect(null)} onChanged={onChanged} onNeedSignIn={onNeedSignIn} />;
+  if (selected) return <PlanDetail plan={selected} userId={userId} onBack={() => onSelect(null)} onChanged={onChanged} onNeedSignIn={onNeedSignIn} onOpenProfile={onOpenProfile} />;
 
   return (
     <div className="card sheet plans-sheet" role="dialog" aria-label="Who's going">
@@ -134,7 +135,7 @@ export function PlanRow({ plan, onOpen, mine }: { plan: Plan; onOpen: () => void
   );
 }
 
-function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn }: { plan: Plan; userId: string | null; onBack: () => void; onChanged: () => void; onNeedSignIn: () => void }) {
+function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfile }: { plan: Plan; userId: string | null; onBack: () => void; onChanged: () => void; onNeedSignIn: () => void; onOpenProfile: (id: string) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -200,12 +201,15 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn }: { plan: P
           <ul className="people">
             {plan.going.map((p) => (
               <li key={p.id}>
-                <Avatar profile={p} size={36} />
-                <span>
-                  {p.display_name}
-                  {p.id === plan.created_by && <small>Organiser</small>}
-                  {p.id === userId && p.id !== plan.created_by && <small>You</small>}
-                </span>
+                <button className="people__btn" onClick={() => onOpenProfile(p.id)} aria-label={`Open ${p.display_name}’s profile`}>
+                  <Avatar profile={p} size={36} />
+                  <span>
+                    {p.display_name}
+                    {p.id === plan.created_by && <small>Organiser</small>}
+                    {p.id === userId && p.id !== plan.created_by && <small>You</small>}
+                  </span>
+                  <span className="people__chev" aria-hidden="true">›</span>
+                </button>
               </li>
             ))}
           </ul>

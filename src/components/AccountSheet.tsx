@@ -8,19 +8,20 @@ interface Props {
   profile: Profile | null;
   onProfile: (p: Profile) => void;
   onClose: () => void;
+  onOpenProfile?: (id: string) => void;
   /** Why we're asking, e.g. "Sign in to join plans". */
   reason?: string | null;
 }
 
 /** Sign in (Google or email link) or, when signed in, your profile. */
-export default function AccountSheet({ session, profile, onProfile, onClose, reason }: Props) {
+export default function AccountSheet({ session, profile, onProfile, onClose, reason, onOpenProfile }: Props) {
   return (
     <div className="modal" role="dialog" aria-label={session ? 'Your account' : 'Sign in'} onClick={onClose}>
       <div className="modal__card" onClick={(e) => e.stopPropagation()}>
         <button className="card__close" onClick={onClose} aria-label="Close">
           ×
         </button>
-        {session ? <SignedIn session={session} profile={profile} onProfile={onProfile} /> : <SignIn reason={reason} />}
+        {session ? <SignedIn session={session} profile={profile} onProfile={onProfile} onOpenProfile={onOpenProfile} /> : <SignIn reason={reason} />}
         <TelegramCard />
       </div>
     </div>
@@ -114,7 +115,7 @@ function SignIn({ reason }: { reason?: string | null }) {
   );
 }
 
-function SignedIn({ session, profile, onProfile }: { session: Session; profile: Profile | null; onProfile: (p: Profile) => void }) {
+function SignedIn({ session, profile, onProfile, onOpenProfile }: { session: Session; profile: Profile | null; onProfile: (p: Profile) => void; onOpenProfile?: (id: string) => void }) {
   const [name, setName] = useState(profile?.display_name ?? '');
   const [saved, setSaved] = useState<'idle' | 'saving' | 'saved' | string>('idle');
   useEffect(() => setName(profile?.display_name ?? ''), [profile]);
@@ -138,6 +139,11 @@ function SignedIn({ session, profile, onProfile }: { session: Session; profile: 
       <Avatar profile={profile} size={64} />
       <h2>{profile?.display_name ?? 'You’re signed in'}</h2>
       <p>{session.user.email}</p>
+      {onOpenProfile && (
+        <button className="btn btn--sunset" onClick={() => onOpenProfile(session.user.id)}>
+          👤 View &amp; edit my profile
+        </button>
+      )}
       <form onSubmit={save} className="email-form">
         <label htmlFor="sabai-name">Your name on Sabai</label>
         <input id="sabai-name" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
@@ -156,8 +162,10 @@ function SignedIn({ session, profile, onProfile }: { session: Session; profile: 
 
 export function Avatar({ profile, size = 34 }: { profile: Profile | null; size?: number }) {
   const initial = (profile?.display_name ?? '?').trim().charAt(0).toUpperCase();
-  return profile?.avatar_url ? (
-    <img className="avatar" src={profile.avatar_url} alt="" width={size} height={size} referrerPolicy="no-referrer" />
+  const [broken, setBroken] = useState<string | null>(null);
+  const url = profile?.avatar_url;
+  return url && broken !== url ? (
+    <img className="avatar" src={url} alt="" width={size} height={size} referrerPolicy="no-referrer" onError={() => setBroken(url)} />
   ) : (
     <span className="avatar avatar--initial" style={{ width: size, height: size, fontSize: size * 0.45 }}>
       {initial}
