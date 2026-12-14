@@ -44,4 +44,22 @@ export const LISTED_CANNABIS_SHOPS: ListedShop[] = [
     phone: '+66627458941',
     towns: ['patong'],
   },
+  {
+    // Pin from the shop's own Google Maps location (sent by the Sabai team).
+    id: 'sabai-shop:cali-kingz',
+    name: 'Cali Kingz',
+    kind: 'cannabis club',
+    lng: 98.3386753,
+    lat: 7.8224841,
+    towns: ['chalong', 'rawai'],
+  },
+  {
+    // Pin from the shop's own Google Maps location (sent by the Sabai team).
+    id: 'sabai-shop:cali-kingz-rawai',
+    name: 'Cali Kingz Rawai',
+    kind: 'cannabis shop',
+    lng: 98.3203659,
+    lat: 7.7923239,
+    towns: ['rawai', 'nai-harn'],
+  },
 ];

@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { REGIONS, THAILAND_CAMERA, circlePolygon, type Region } from '../data/regions';
-import { CATEGORY_COLORS, PHUKET_ZONES, SPOT_ZOOM, type Zone } from '../data/phuketZones';
+import { CATEGORY_COLORS, CATEGORY_ICONS, PHUKET_ZONES, SPOT_ZOOM, type Zone } from '../data/phuketZones';
 import type { Place } from '../lib/places';
 
 /** A point of interest tapped on the basemap itself. */
@@ -331,7 +331,10 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
       regionMarkers.current = REGIONS.map((r) => {
         const el = document.createElement('div');
         el.className = `pin-wrap pin-wrap--${r.status}`;
-        el.innerHTML = `<button class="pin pin--${r.status}"><span class="pin__name">${r.name}</span><span class="pin__tag">${r.status === 'live' ? 'Explore' : 'Coming soon'}</span></button>`;
+        el.innerHTML =
+          r.status === 'live'
+            ? `<button class="pin pin--live"><span class="pin__pulse"></span><span class="pin__name">${r.name}</span><span class="pin__tag">Tap to explore</span></button>`
+            : `<button class="pin pin--coming-soon"><span class="pin__name">${r.name}</span><span class="pin__tag">Soon</span></button>`;
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           callbacks.current.onRegionFocus(r);
@@ -345,7 +348,10 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
       zoneMarkers.current = PHUKET_ZONES.map((z) => {
         const el = document.createElement('div');
         el.className = 'pin-wrap';
-        el.innerHTML = `<button class="pin pin--zone pin--${z.level}"><span class="pin__name">${z.name}</span></button>`;
+        el.innerHTML =
+          z.level === 'town'
+            ? `<button class="pin pin--zone pin--town"><span class="pin__emoji">${z.emoji ?? '📍'}</span><span class="pin__name">${z.name}</span></button>`
+            : `<button class="pin pin--zone pin--spot"><span class="pin__emoji">${CATEGORY_ICONS[z.categories[0]]}</span><span class="pin__name">${z.name}</span></button>`;
         el.style.display = 'none';
         el.addEventListener('click', (e) => {
           e.stopPropagation();

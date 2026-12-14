@@ -3,13 +3,34 @@ import SabaiMap, { type MapPoi, type SabaiMapHandle, type View } from './compone
 import RegionCard from './components/RegionCard';
 import ZonePanel, { type ListState } from './components/ZonePanel';
 import PlaceCard from './components/PlaceCard';
+import Welcome from './components/Welcome';
 import type { Region } from './data/regions';
 import type { Category, Zone } from './data/phuketZones';
 import { getZonePlaces, lookupMapPoi, type Place } from './lib/places';
 import { getLicensedClinics } from './lib/cannabis';
 import type { Route } from './lib/directions';
 
+const WELCOME_KEY = 'sabai:welcomed';
+
+function seenWelcome() {
+  try {
+    return localStorage.getItem(WELCOME_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
+  const [showWelcome, setShowWelcome] = useState(() => !seenWelcome());
+  const closeWelcome = useCallback(() => {
+    setShowWelcome(false);
+    try {
+      localStorage.setItem(WELCOME_KEY, '1');
+    } catch {
+      /* private mode: show it again next time */
+    }
+  }, []);
+
   const mapApi = useRef<SabaiMapHandle>(null);
   const [view, setView] = useState<View>('country');
   const [region, setRegion] = useState<Region | null>(null);
@@ -121,10 +142,28 @@ export default function App() {
             <span className="crumb-current">Thailand</span>
           )}
         </nav>
+        <button className="help-btn" onClick={() => setShowWelcome(true)} aria-label="How Sabai works">
+          ?
+        </button>
       </header>
 
-      {view === 'country' && !region && <div className="hint">Hover or tap a highlighted area to explore</div>}
-      {view === 'phuket' && !zone && <div className="hint">Tap a town to see what's there · zoom in for spots and places</div>}
+      {!showWelcome && view === 'country' && !region && (
+        <div className="guide">
+          <span className="guide__hand">👆</span>
+          <span>
+            Tap <strong>Phuket</strong> to start exploring
+          </span>
+        </div>
+      )}
+      {view === 'phuket' && !zone && !place && (
+        <div className="guide">
+          <span className="guide__hand">👆</span>
+          <span>
+            Tap a <strong>town</strong> to see what's there
+          </span>
+        </div>
+      )}
+      {showWelcome && <Welcome onStart={closeWelcome} />}
 
       {view === 'country' && region && <RegionCard region={region} onVisit={() => visit(region)} onClose={() => setRegion(null)} />}
 

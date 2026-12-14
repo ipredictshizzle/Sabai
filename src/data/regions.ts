@@ -31,7 +31,7 @@ export const REGIONS: Region[] = [
     status: 'live',
     province: 'Phuket',
     pin: [98.3, 7.95],
-    pinAnchor: 'right',
+    pinAnchor: 'bottom',
     camera: { center: [98.33, 7.9], zoom: 10.9, pitch: 60, bearing: -15 },
     photoTitles: ['Big Buddha (Phuket)', 'Wat Chalong', 'Patong', 'Laem Phromthep', 'Phuket City'],
     fallbackPhotos: [
@@ -83,7 +83,7 @@ export const REGIONS: Region[] = [
     status: 'coming-soon',
     province: 'Krabi',
     pin: [98.95, 8.1],
-    pinAnchor: 'left',
+    pinAnchor: 'top',
     photoTitles: ['Railay Beach', 'Phi Phi Islands'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Railay_Beach_5.jpg/960px-Railay_Beach_5.jpg',

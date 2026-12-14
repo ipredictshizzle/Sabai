@@ -1,0 +1,38 @@
+interface Props {
+  onStart: () => void;
+}
+
+const STEPS = [
+  { icon: '🗺️', title: 'Pick a place', text: 'Tap Phuket on the map of Thailand. More places are coming soon.' },
+  { icon: '🏝️', title: 'Choose a town', text: 'Patong for parties, Chalong for Muay Thai, Bang Tao for beach clubs…' },
+  { icon: '📍', title: 'Find things to do', text: 'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.' },
+  { icon: '🙌', title: 'Meet people', text: 'Soon: see who’s going out tonight and join them.' },
+];
+
+/** First-visit welcome: what Sabai is and how to use it, in four steps. */
+export default function Welcome({ onStart }: Props) {
+  return (
+    <div className="welcome" role="dialog" aria-label="Welcome to Sabai">
+      <div className="welcome__card">
+        <div className="welcome__logo">
+          Sabai<span>.</span>
+        </div>
+        <p className="welcome__tagline">Find things to do in Thailand, and people to do them with.</p>
+        <ol className="welcome__steps">
+          {STEPS.map((s, i) => (
+            <li key={s.title} style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
+              <span className="welcome__icon">{s.icon}</span>
+              <span>
+                <strong>{s.title}</strong>
+                <small>{s.text}</small>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <button className="btn btn--sunset" onClick={onStart}>
+          Start exploring →
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -54,7 +54,17 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
         ) : (
           <span className="hero__crumb">Phuket</span>
         )}
-        <h2 className="hero__title">{zone.name}</h2>
+        <h2 className="hero__title">
+          {zone.emoji && <span aria-hidden>{zone.emoji} </span>}
+          {zone.name}
+        </h2>
+        {zone.vibes && (
+          <div className="hero__vibes">
+            {zone.vibes.map((v) => (
+              <span key={v}>{v}</span>
+            ))}
+          </div>
+        )}
       </PhotoStrip>
 
       <div className="card__body">
@@ -65,7 +75,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
 
         {spots.length > 0 && (
           <section className="section">
-            <h3 className="section__title">Spots in {zone.name}</h3>
+            <h3 className="section__title">📍 Spots in {zone.name}</h3>
             <div className="scroll-row">
               {spots.map((s) => (
                 <button key={s.id} className="spot-chip" onClick={() => onOpenZone(s)}>
@@ -77,7 +87,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
         )}
 
         <section className="section">
-          <h3 className="section__title">What's here</h3>
+          <h3 className="section__title">✨ What are you in the mood for?</h3>
           <div className="scroll-row" role="tablist">
             {zone.categories.map((c) => (
               <button
@@ -85,7 +95,11 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
                 role="tab"
                 aria-selected={c === category}
                 className={`chip ${c === category ? 'is-active' : ''}`}
-                style={c === category ? { background: CATEGORY_COLORS[c], borderColor: CATEGORY_COLORS[c] } : undefined}
+                style={
+                  c === category
+                    ? { background: CATEGORY_COLORS[c], borderColor: CATEGORY_COLORS[c] }
+                    : { background: `${CATEGORY_COLORS[c]}14`, borderColor: `${CATEGORY_COLORS[c]}40`, color: CATEGORY_COLORS[c] }
+                }
                 onClick={() => onCategory(c)}
               >
                 {CATEGORY_LABELS[c]}
