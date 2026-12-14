@@ -174,6 +174,14 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Beer halls, Christmas markets, castles and techno',
   },
   {
+    id: 'poland', name: 'Poland', flag: '🇵🇱', at: [19.4, 52.1], tier: 2,
+    topPlaces: ['Warsaw (Warszawa)', 'Gdańsk', 'Kraków', 'Wrocław', 'Zakopane'],
+    mustSee: ['Warsaw Old Town & Royal Castle', 'Gdańsk’s Long Market & the Baltic coast', 'Kraków’s Wawel Castle', 'Wieliczka Salt Mine'],
+    bestTime: 'May – September (Christmas markets in December)',
+    money: 'Polish złoty (zł)', language: 'Polish',
+    knownFor: 'Pierogi, vodka, old towns, Baltic beaches and great-value nightlife',
+  },
+  {
     id: 'netherlands', name: 'Netherlands', flag: '🇳🇱', at: [5.3, 52.2], tier: 3,
     topPlaces: ['Amsterdam', 'Rotterdam', 'Utrecht', 'The Hague'],
     mustSee: ['Amsterdam canals', 'Rijksmuseum', 'Keukenhof tulips', 'Windmills of Kinderdijk'],
