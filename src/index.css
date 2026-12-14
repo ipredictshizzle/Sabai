@@ -4315,3 +4315,7 @@ img.flag {
 .story-btn:disabled {
   opacity: 0.7;
 }
+
+/* Report links (open the founder's Telegram) */
+a.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.post__report { font-size: 13px; opacity: 0.75; }

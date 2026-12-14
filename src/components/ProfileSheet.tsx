@@ -11,7 +11,7 @@ import { zoneById } from '../data/cities';
 import { ORIGIN_NAMES, originFlag } from '../data/origins';
 import { Avatar } from './AccountSheet';
 import TelegramJoin from './TelegramJoin';
-import { TELEGRAM_URL } from '../config/contact';
+import { TELEGRAM_URL, reportUrl } from '../config/contact';
 
 interface Props {
   profileId: string;
@@ -367,6 +367,9 @@ function FriendButtons({
           >
             Block
           </button>
+          <a className="link-btn link-btn--danger" href={reportUrl(`${other.display_name}${other.username ? ` (@${other.username})` : ''}`, profileUrl(other.id))} target="_blank" rel="noreferrer">
+            Report
+          </a>
         </div>
       )}
     </div>

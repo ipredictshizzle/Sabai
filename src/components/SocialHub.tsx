@@ -22,7 +22,7 @@ import { createPost, deletePost, fetchPosts, setLike, type Post } from '../lib/p
 import { CITIES, cityOfZone, townsOf, zoneById } from '../data/cities';
 import { Avatar } from './AccountSheet';
 import TelegramJoin from './TelegramJoin';
-import { TELEGRAM_URL } from '../config/contact';
+import { TELEGRAM_URL, reportUrl } from '../config/contact';
 
 export type HubTab = 'chats' | 'friends' | 'photos';
 
@@ -804,6 +804,11 @@ export function PostCard({
           <button className="link-btn link-btn--danger" onClick={() => window.confirm('Delete this photo?') && deletePost(p).then(() => onChange(null))}>
             Delete
           </button>
+        )}
+        {userId !== p.author_id && (
+          <a className="link-btn link-btn--danger post__report" href={reportUrl(`a photo by ${p.author?.display_name ?? 'someone'}`, p.image_url)} target="_blank" rel="noreferrer">
+            Report
+          </a>
         )}
       </div>
       {p.caption && (
