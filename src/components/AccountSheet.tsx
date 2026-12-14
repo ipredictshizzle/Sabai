@@ -97,7 +97,17 @@ function SignIn() {
         </button>
       </form>
       {state.status === 'error' && <p className="form-error">{state.message}</p>}
-      <p className="fine-print">No password needed. We only use your email to sign you in.</p>
+      <p className="fine-print">
+        No password needed. By signing in you agree to our{' '}
+        <a href={`${import.meta.env.BASE_URL}terms.html`} target="_blank" rel="noreferrer">
+          terms
+        </a>{' '}
+        and{' '}
+        <a href={`${import.meta.env.BASE_URL}privacy.html`} target="_blank" rel="noreferrer">
+          privacy policy
+        </a>
+        .
+      </p>
     </div>
   );
 }
