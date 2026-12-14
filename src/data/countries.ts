@@ -36,7 +36,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Pubs, Premier League football, history and royal palaces',
   },
   {
-    id: 'usa', name: 'United States', flag: '🇺🇸', at: [-98.5, 39.5], tier: 1,
+    id: 'usa', name: 'United States', flag: '🇺🇸', at: [-98.5, 39.5], tier: 1, live: true,
     topPlaces: ['New York', 'Las Vegas', 'Los Angeles', 'Miami', 'Orlando'],
     mustSee: ['Statue of Liberty', 'Grand Canyon', 'Times Square', 'Golden Gate Bridge'],
     bestTime: 'April – June, September – October', money: 'US dollar ($)', language: 'English',
@@ -113,7 +113,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Bazaars, kebabs, beaches and ancient ruins',
   },
   {
-    id: 'uae', name: 'UAE', flag: '🇦🇪', at: [54.3, 24.0], tier: 2,
+    id: 'uae', name: 'UAE', flag: '🇦🇪', at: [54.3, 24.0], tier: 2, live: true,
     topPlaces: ['Dubai', 'Abu Dhabi', 'Ras Al Khaimah'],
     mustSee: ['Burj Khalifa', 'Sheikh Zayed Grand Mosque', 'Desert safari', 'Palm Jumeirah'],
     bestTime: 'November – March', money: 'UAE dirham (AED)', language: 'Arabic (English widely spoken)',

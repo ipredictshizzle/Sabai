@@ -4319,3 +4319,8 @@ img.flag {
 /* Report links (open the founder's Telegram) */
 a.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
 .post__report { font-size: 13px; opacity: 0.75; }
+
+/* Town labels that would overlap a more important one show just their emoji (name on hover/tap). */
+.pin--compact .pin__name { display: none; }
+.pin--compact { padding-right: 6px; }
+.pin--compact:hover .pin__name { display: inline; }

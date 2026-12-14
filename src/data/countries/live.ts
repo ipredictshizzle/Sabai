@@ -1,12 +1,24 @@
 // Every live country outside Thailand. To add a country: write its module here
-// (cities, regions, events), add its settings to ../lands.ts, and list it below.
+// (cities, regions, events), add its settings to ../lands.ts, list it below and
+// set `live: true` on it in ../countries.ts.
 
 import type { City } from '../cities';
 import type { Region } from '../regions';
 import type { SabaiEvent } from '../events';
-import { POLAND_CITIES, POLAND_EVENTS, POLAND_REGIONS } from './poland';
+import { ENGLAND_CITIES, ENGLAND_EVENTS, ENGLAND_REGIONS } from './england';
 import { SCOTWALES_CITIES, SCOTWALES_EVENTS, SCOTWALES_REGIONS } from './scotwales';
+import { POLAND_CITIES, POLAND_EVENTS, POLAND_REGIONS } from './poland';
+import { UAE_CITIES, UAE_EVENTS, UAE_REGIONS } from './uae';
+import { USA_CITIES, USA_EVENTS, USA_REGIONS } from './usa';
 
-export const ABROAD_CITIES: City[] = [...SCOTWALES_CITIES, ...POLAND_CITIES];
-export const ABROAD_REGIONS: Region[] = [...SCOTWALES_REGIONS, ...POLAND_REGIONS];
-export const ABROAD_EVENTS: SabaiEvent[] = [...SCOTWALES_EVENTS, ...POLAND_EVENTS];
+const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
+  { cities: ENGLAND_CITIES, regions: ENGLAND_REGIONS, events: ENGLAND_EVENTS },
+  { cities: SCOTWALES_CITIES, regions: SCOTWALES_REGIONS, events: SCOTWALES_EVENTS },
+  { cities: POLAND_CITIES, regions: POLAND_REGIONS, events: POLAND_EVENTS },
+  { cities: UAE_CITIES, regions: UAE_REGIONS, events: UAE_EVENTS },
+  { cities: USA_CITIES, regions: USA_REGIONS, events: USA_EVENTS },
+];
+
+export const ABROAD_CITIES: City[] = MODULES.flatMap((m) => m.cities);
+export const ABROAD_REGIONS: Region[] = MODULES.flatMap((m) => m.regions);
+export const ABROAD_EVENTS: SabaiEvent[] = MODULES.flatMap((m) => m.events);

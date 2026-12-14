@@ -144,8 +144,11 @@ export const SCOTWALES_REGIONS: Region[] = [
     pin: [-3.19, 55.952],
     pinAnchor: 'bottom',
     camera: { center: [-3.172, 55.954], zoom: 11.6, pitch: 55, bearing: -10 },
-    photoTitles: [],
-    fallbackPhotos: [],
+    photoTitles: ['Edinburgh Castle', 'Old Town, Edinburgh', 'Calton Hill'],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Edinburgh_Castle_from_Esplanade_20211019.jpg/960px-Edinburgh_Castle_from_Esplanade_20211019.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Old_Town_from_Princes_Street.JPG/960px-Old_Town_from_Princes_Street.JPG',
+    ],
   },
   {
     id: 'cardiff',
@@ -157,8 +160,10 @@ export const SCOTWALES_REGIONS: Region[] = [
     pin: [-3.18, 51.48],
     pinAnchor: 'bottom',
     camera: { center: [-3.19, 51.47], zoom: 12.1, pitch: 55, bearing: -10 },
-    photoTitles: [],
-    fallbackPhotos: [],
+    photoTitles: ['Cardiff Castle', 'Cardiff Bay', 'Millennium Stadium'],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Principality_Stadium_May_3%2C_2016.jpg/960px-Principality_Stadium_May_3%2C_2016.jpg',
+    ],
   },
   {
     id: 'snowdonia',
@@ -170,8 +175,10 @@ export const SCOTWALES_REGIONS: Region[] = [
     pin: [-4.076, 53.068],
     pinAnchor: 'top',
     camera: { center: [-4.04, 53.03], zoom: 9.8, pitch: 50, bearing: -5 },
-    photoTitles: [],
-    fallbackPhotos: [],
+    photoTitles: ['Snowdon', 'Caernarfon Castle', 'Llyn Padarn'],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Snowdon_massif.jpg/960px-Snowdon_massif.jpg',
+    ],
   },
 ];
 

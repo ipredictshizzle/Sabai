@@ -149,6 +149,27 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     visitRegion(region) {
       if (!region.camera) return;
       const cam = region.camera;
+      const map = mapRef.current;
+      // Outside Thailand: frame all of the city's towns between the top bar and the bottom cards.
+      const towns = landOf(region) === 'thailand' ? [] : ALL_ZONES.filter((z) => z.level === 'town' && cityOfZone(z.id)?.id === region.id);
+      if (map && towns.length > 1) {
+        const b = new mapboxgl.LngLatBounds();
+        for (const t of towns) {
+          const r = circlePolygon(t.center, t.radiusKm * 0.6, 8);
+          r.forEach((p) => b.extend(p as [number, number]));
+        }
+        const small = isSmallScreen();
+        const fit = map.cameraForBounds(b, {
+          padding: small ? { top: 140, bottom: 240, left: 20, right: 20 } : { top: 140, bottom: 230, left: 80, right: 80 },
+          // Fit flat, then tilt: the tilt squeezes the far side, so zoom in a little to keep names readable.
+          pitch: 0,
+          bearing: cam.bearing,
+        });
+        if (fit?.center && fit.zoom != null) {
+          map.flyTo({ center: fit.center, zoom: Math.min(fit.zoom + 0.45, SPOT_ZOOM - 0.1), pitch: cam.pitch, bearing: cam.bearing, padding: NO_PADDING, duration: 3800, curve: 1.6, essential: true });
+          return;
+        }
+      }
       mapRef.current?.flyTo({
         ...cam,
         // Stay below SPOT_ZOOM so the city opens on its towns, not its spots.
@@ -688,6 +709,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     });
 
     map.on('zoom', () => updateZoneLabels(map));
+    map.on('moveend', () => viewRef.current === 'city' && declutterLabels());
     map.on('move', () => updateCountryPins(map));
 
     // Inside a country: if you drag outside it, glide back.
@@ -856,6 +878,23 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       const show = inCity && cityOfZone(z.id)?.id === cityRef.current && (z.level === 'spot' ? spots : !spots);
       m.getElement().style.display = show ? '' : 'none';
     });
+    declutterLabels();
+  }
+
+  /** Where labels collide, later (less important) ones shrink to just their emoji. */
+  function declutterLabels() {
+    const placed: DOMRect[] = [];
+    for (const m of zoneMarkers.current) {
+      const el = m.getElement();
+      if (el.style.display === 'none') continue;
+      const btn = el.firstElementChild as HTMLElement | null;
+      if (!btn) continue;
+      btn.classList.remove('pin--compact');
+      const r = btn.getBoundingClientRect();
+      const hit = placed.some((p) => r.left < p.right - 4 && r.right > p.left + 4 && r.top < p.bottom - 4 && r.bottom > p.top + 4);
+      if (hit) btn.classList.add('pin--compact');
+      placed.push(btn.getBoundingClientRect());
+    }
   }
 
   return <div ref={container} className="map" />;
