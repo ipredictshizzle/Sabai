@@ -4,7 +4,7 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { REGIONS, circlePolygon, type Region } from '../data/regions';
 import { CATEGORY_COLORS, CATEGORY_ICONS, SPOT_ZOOM, type Zone } from '../data/phuketZones';
-import { ALL_ZONES, cityOfZone } from '../data/cities';
+import { ALL_ZONES, LIVE_LANDS, cityOfZone } from '../data/cities';
 import type { Place } from '../lib/places';
 import type { Plan } from '../lib/plans';
 import { EVENT_ICON, eventTiming, type SabaiEvent } from '../data/events';
@@ -151,7 +151,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       const cam = region.camera;
       mapRef.current?.flyTo({
         ...cam,
-        zoom: isSmallScreen() ? cam.zoom - 0.5 : cam.zoom,
+        // Stay below SPOT_ZOOM so the city opens on its towns, not its spots.
+        zoom: Math.min(isSmallScreen() ? cam.zoom - 0.5 : cam.zoom, SPOT_ZOOM - 0.1),
         padding: NO_PADDING,
         duration: 3800,
         curve: 1.6,
@@ -189,7 +190,13 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     setLight(preset) {
       lightRef.current = preset;
       const map = mapRef.current;
-      if (map?.isStyleLoaded()) map.setConfigProperty('basemap', 'lightPreset', preset);
+      if (!map) return;
+      // isStyleLoaded() is false while tiles load (e.g. mid-flight), but the light can still change.
+      try {
+        map.setConfigProperty('basemap', 'lightPreset', preset);
+      } catch {
+        map.once('style.load', () => map.setConfigProperty('basemap', 'lightPreset', lightRef.current));
+      }
     },
     showPlans(plans) {
       const map = mapRef.current;
@@ -352,7 +359,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       // Other live countries: Mapbox's own country boundaries do the mask, outline and globe glow.
       map.addSource('countries', { type: 'vector', url: 'mapbox://mapbox.country-boundaries-v1' });
       const worldview: mapboxgl.FilterSpecification = ['any', ['==', ['get', 'worldview'], 'all'], ['in', 'US', ['get', 'worldview']]];
-      const otherLive = LANDS.filter((l) => l.id !== 'thailand').map((l) => l.iso);
+      const otherLive = LANDS.filter((l) => l.id !== 'thailand' && LIVE_LANDS.has(l.id)).map((l) => l.iso);
       map.addLayer({
         id: 'land-mask',
         type: 'fill',
@@ -688,8 +695,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       if (viewRef.current === 'world' || map.isEasing()) return;
       const c = map.getCenter();
       const [[w, s], [e, n]] = landById(countryRef.current).bounds;
-      const lng = Math.min(e - 2, Math.max(w + 2, c.lng));
-      const lat = Math.min(n - 2, Math.max(s + 2, c.lat));
+      const lng = Math.min(e, Math.max(w, c.lng));
+      const lat = Math.min(n, Math.max(s, c.lat));
       if (lng !== c.lng || lat !== c.lat) map.easeTo({ center: [lng, lat], duration: 600 });
     });
 

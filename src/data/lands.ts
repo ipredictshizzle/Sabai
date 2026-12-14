@@ -13,7 +13,7 @@ export interface Land {
   /** ISO 3166-1 code in Mapbox's country boundaries. */
   iso: string;
   flag: string;
-  /** The camera can't wander outside this box in the country view. [[w, s], [e, n]] */
+  /** The camera centre can't wander outside this box inside the country. [[w, s], [e, n]] */
   bounds: [[number, number], [number, number]];
   /** Camera on phones (narrow screens). */
   phoneCamera: { center: [number, number]; zoom: number };
@@ -67,13 +67,22 @@ const EUROPE_WHATS: Partial<Record<WhatId, string>> = {
   party: '🍻 Pubs & nights out',
 };
 
+const EURO_BUDGETS: Land['currency']['budgets'] = [
+  { id: 'any', label: 'Any budget', range: [0, Infinity] },
+  { id: 'free', label: 'Free', range: [0, 0] },
+  { id: 'low', label: 'Under €10', range: [1, 10] },
+  { id: 'mid', label: '€10 – 30', range: [10, 30] },
+  { id: 'high', label: '€30 – 75', range: [30, 75] },
+  { id: 'top', label: '€75+', range: [75, Infinity] },
+];
+
 export const LANDS: Land[] = [
   {
     id: 'thailand',
     name: 'Thailand',
     iso: 'TH',
     flag: '🇹🇭',
-    bounds: [[95.0, 3.5], [108.0, 22.5]],
+    bounds: [[97.0, 5.5], [106.0, 20.5]],
     phoneCamera: { center: [100.1, 10.8], zoom: 4.7 },
     tz: 'Asia/Bangkok',
     camera: { center: [100.5, 12.4], zoom: 5.3, pitch: 40, bearing: 0 },
@@ -134,6 +143,84 @@ export const LANDS: Land[] = [
     },
     ...EUROPE,
     whatLabels: { ...EUROPE_WHATS, temples: '⛪ Old Town & landmarks', party: '🍻 Bars & nights out' },
+  },
+  {
+    id: 'netherlands',
+    name: 'Netherlands',
+    iso: 'NL',
+    flag: '🇳🇱',
+    bounds: [[2.8, 50.5], [7.6, 53.8]],
+    phoneCamera: { center: [5.2, 52.1], zoom: 6.0 },
+    tz: 'Europe/Amsterdam',
+    camera: { center: [5.3, 52.2], zoom: 6.7, pitch: 35, bearing: 0 },
+    currency: { format: (n) => `€${num(n)}`, budgets: EURO_BUDGETS },
+    ...EUROPE,
+    whatLabels: { ...EUROPE_WHATS, bike: '🚲 Hire a bike', trips: '🚤 Canal boats & tours' },
+  },
+  {
+    id: 'spain',
+    name: 'Spain',
+    iso: 'ES',
+    flag: '🇪🇸',
+    bounds: [[-10.0, 35.0], [5.0, 44.5]],
+    phoneCamera: { center: [-2.4, 39.2], zoom: 4.6 },
+    tz: 'Europe/Madrid',
+    camera: { center: [-3.0, 39.8], zoom: 5.3, pitch: 35, bearing: 0 },
+    currency: { format: (n) => `€${num(n)}`, budgets: EURO_BUDGETS },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍸 Bars & clubs' },
+    categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍸' },
+    whatLabels: { ...EUROPE_WHATS, party: '🎉 Clubs & nights out', temples: '🏛️ Landmarks' },
+  },
+  {
+    id: 'uae',
+    name: 'UAE',
+    iso: 'AE',
+    flag: '🇦🇪',
+    bounds: [[51.0, 22.5], [56.6, 26.5]],
+    phoneCamera: { center: [55.0, 24.6], zoom: 6.3 },
+    tz: 'Asia/Dubai',
+    camera: { center: [54.8, 24.5], zoom: 6.9, pitch: 35, bearing: 0 },
+    currency: {
+      format: (n) => `AED ${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under AED 50', range: [1, 50] },
+        { id: 'mid', label: 'AED 50 – 150', range: [50, 150] },
+        { id: 'high', label: 'AED 150 – 400', range: [150, 400] },
+        { id: 'top', label: 'AED 400+', range: [400, Infinity] },
+      ],
+    },
+    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍸 Bars & clubs', temples: '🕌 Landmarks', rentals: '🚗 Car hire' },
+    categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍸', temples: '🕌', rentals: '🚗' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub'], temples: ['historic_site', 'monument', 'museum', 'mosque'], rentals: ['car_rental', 'boat_rental'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '🕌 Landmarks & mosques', party: '🎉 Clubs & nights out', bike: '🚗 Hire a car', trips: '🏜️ Desert & boat trips' },
+  },
+  {
+    id: 'usa',
+    name: 'United States',
+    iso: 'US',
+    flag: '🇺🇸',
+    bounds: [[-126.0, 23.0], [-65.0, 50.5]],
+    phoneCamera: { center: [-100.0, 37.5], zoom: 2.4 },
+    tz: 'America/Los_Angeles',
+    camera: { center: [-98.5, 38.5], zoom: 3.4, pitch: 30, bearing: 0 },
+    currency: {
+      format: (n) => `$${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under $15', range: [1, 15] },
+        { id: 'mid', label: '$15 – 40', range: [15, 40] },
+        { id: 'high', label: '$40 – 100', range: [40, 100] },
+        { id: 'top', label: '$100+', range: [100, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍸 Bars & clubs', temples: '🏛️ Landmarks', rentals: '🚗 Car & bike hire' },
+    categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍸', temples: '🏛️', rentals: '🚗' },
+    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Landmarks', party: '🎉 Bars & nights out', bike: '🚗 Hire a car or bike' },
   },
 ];
 

@@ -19,7 +19,7 @@ import {
   type ChatSummary,
 } from '../lib/chat';
 import { createPost, deletePost, fetchPosts, setLike, type Post } from '../lib/posts';
-import { CITIES, cityOfZone, townsOf, zoneById } from '../data/cities';
+import { CITIES, LIVE_LANDS, cityOfZone, townsOf, zoneById } from '../data/cities';
 import { Avatar } from './AccountSheet';
 import TelegramJoin from './TelegramJoin';
 import { TELEGRAM_URL, reportUrl } from '../config/contact';
@@ -113,7 +113,7 @@ function ChatsTab({ userId, social, onChat, onFriends }: { userId: string; socia
 
   return (
     <>
-      {LANDS.map((l) => (
+      {LANDS.filter((l) => LIVE_LANDS.has(l.id)).map((l) => (
         <button key={l.id} className="public-chat" onClick={() => openCountry(l.id)} disabled={busy}>
           <Flag emoji={l.flag} size={30} className="public-chat__flag" />
           <span className="public-chat__text">

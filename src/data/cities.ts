@@ -10,6 +10,7 @@ import { PATTAYA_ZONES } from './cities/pattaya';
 import { CHIANGMAI_ZONES } from './cities/chiangmai';
 import { KRABI_ZONES } from './cities/krabi';
 import { IDEAS as PHUKET_IDEAS, type Idea } from './ideas';
+import { ABROAD_CITIES } from './countries/live';
 import { BANGKOK_IDEAS, CHIANGMAI_IDEAS, KRABI_IDEAS, PATTAYA_IDEAS, SAMUI_IDEAS } from './cityIdeas';
 
 export interface Mood {
@@ -130,7 +131,11 @@ export const CITIES: City[] = [
       { label: '🛵 Rent a bike', town: 'ao-nang', category: 'rentals' },
     ],
   },
+  ...ABROAD_CITIES,
 ];
+
+/** Countries with at least one live city. */
+export const LIVE_LANDS = new Set(CITIES.map((c) => c.country ?? 'thailand'));
 
 export const ALL_ZONES: Zone[] = CITIES.flatMap((c) => c.zones);
 

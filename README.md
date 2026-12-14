@@ -1,7 +1,7 @@
 # Sabai
 
 Explore Thailand in 3D and find things to do, and people to do them with.
-Live cities: Phuket, Koh Samui, Bangkok, Pattaya, Chiang Mai and Krabi. Each city is defined in `src/data/cities.ts` (towns and spots in `src/data/cities/`, filter ideas in `src/data/cityIdeas.ts`), so adding a city means adding a data file.
+Live countries: Thailand (Phuket, Koh Samui, Bangkok, Pattaya, Chiang Mai, Krabi), the UK and Poland, with the Netherlands, Spain, the UAE and the USA being added. Each country's camera, time zone, currency, budget bands and category labels live in `src/data/lands.ts`; cities outside Thailand live in `src/data/countries/<country>.ts` and are listed in `src/data/countries/live.ts`. Thai cities: Each city is defined in `src/data/cities.ts` (towns and spots in `src/data/cities/`, filter ideas in `src/data/cityIdeas.ts`), so adding a city means adding a data file.
 
 ## Run it
 

@@ -1,5 +1,7 @@
 // Regions shown on the country map. Live regions open as a city (see src/data/cities.ts).
 
+import { ABROAD_REGIONS } from './countries/live';
+
 export type RegionStatus = 'live' | 'coming-soon';
 
 export interface Region {
@@ -107,6 +109,7 @@ export const REGIONS: Region[] = [
     photoTitles: ['Wat Phra That Doi Suthep', 'Chiang Mai', 'Wat Chedi Luang'],
     fallbackPhotos: [],
   },
+  ...ABROAD_REGIONS,
 ];
 
 export const THAILAND_CAMERA = {

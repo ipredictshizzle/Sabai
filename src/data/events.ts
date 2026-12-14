@@ -3,6 +3,7 @@
 // shown with "dates to be confirmed". Check and update this list every month or two.
 
 import { tzOffsetMs } from '../lib/land';
+import { ABROAD_EVENTS } from './countries/live';
 import { landById } from './lands';
 import { cityOfZone, cityById } from './cities';
 
@@ -443,6 +444,7 @@ export const EVENTS: SabaiEvent[] = [
     source: { label: 'Thailand festivals guide', url: 'https://www.visitthailandtoday.com/guides/thailand-festivals' },
     planTitle: 'Yi Peng in Chiang Mai',
   },
+  ...ABROAD_EVENTS,
 ];
 
 /** Time zone of the country an event is in. */

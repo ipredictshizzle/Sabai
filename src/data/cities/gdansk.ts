@@ -1,0 +1,58 @@
+// Gdańsk and the Tricity (Gdańsk, Sopot, Gdynia): areas (level 1) and spots (level 2).
+// Coordinates checked against Mapbox search. Cannabis is illegal in Poland: never listed here.
+
+import { NO_CANNABIS, type Zone } from '../phuketZones';
+
+export const GDANSK_TOWNS: Zone[] = [
+  { id: 'gdn-old-town', level: 'town', name: 'Old Town', emoji: '⚓', vibes: ['Długi Targ', 'Amber', 'Riverside'], blurb: 'The Main Town: Długi Targ, Neptune’s Fountain, St Mary’s Church and the old Crane on the Motława.', center: [18.6525, 54.3492], radiusKm: 0.8, wiki: ['Długi Targ', 'Gdańsk Crane', 'Gdańsk'], categories: ['food', 'nightlife', 'activities', 'temples', 'viewpoints', 'rentals'], pinAnchor: 'bottom' },
+  { id: 'gdn-shipyard', level: 'town', name: 'Shipyard', emoji: '✊', vibes: ['Solidarity', 'History', 'Cranes'], blurb: 'Where Solidarity began: the European Solidarity Centre, the WWII museum and the football stadium.', center: [18.649, 54.362], radiusKm: 1.0, wiki: ['European Solidarity Centre', 'Gdańsk Shipyard'], categories: ['temples', 'activities', 'food', 'viewpoints'], pinAnchor: 'top' },
+  { id: 'gdn-wrzeszcz', level: 'town', name: 'Wrzeszcz', emoji: '🎸', vibes: ['Local', 'Bars', 'Shopping'], blurb: 'Lively district between the centre and Oliwa: Garnizon’s bars, a big mall and leafy parks.', center: [18.6, 54.381], radiusKm: 1.3, wiki: ['Wrzeszcz'], categories: ['food', 'nightlife', 'activities', 'fitness', 'viewpoints', 'rentals'], pinAnchor: 'left' },
+  { id: 'gdn-westerplatte', level: 'town', name: 'Westerplatte', emoji: '🕯️', vibes: ['WWII', 'Memorial', 'Sea air'], blurb: 'The peninsula where the Second World War began on 1 September 1939. Monument, ruins and an old fortress.', center: [18.672, 54.403], radiusKm: 1.0, wiki: ['Westerplatte', 'Battle of Westerplatte'], categories: ['temples', 'viewpoints', 'activities'], pinAnchor: 'right' },
+  { id: 'gdn-brzezno', level: 'town', name: 'Brzeźno', emoji: '🏖️', vibes: ['Beach', 'Pier', 'Easy-going'], blurb: 'Gdańsk’s closest beach to the centre, with a wooden pier and the old Nowy Port lighthouse.', center: [18.632, 54.412], radiusKm: 1.0, wiki: ['Brzeźno'], categories: ['beaches', 'food', 'viewpoints', 'activities', 'nightlife'], pinAnchor: 'top' },
+  { id: 'gdn-jelitkowo', level: 'town', name: 'Jelitkowo', emoji: '🚲', vibes: ['Beach', 'Bike path', 'Families'], blurb: 'Wide sandy beach on the Sopot border, Reagan Park and the seaside cycle path.', center: [18.603, 54.419], radiusKm: 1.1, wiki: ['Jelitkowo'], categories: ['beaches', 'food', 'viewpoints', 'activities', 'fitness', 'rentals'], pinAnchor: 'right' },
+  { id: 'gdn-oliwa', level: 'town', name: 'Oliwa', emoji: '🎶', vibes: ['Cathedral', 'Parks', 'Forest'], blurb: 'Green and calm: the cathedral with its famous organ, the palace park, the zoo and forest hills.', center: [18.553, 54.411], radiusKm: 1.4, wiki: ['Oliwa', 'Oliwa Cathedral'], categories: ['temples', 'viewpoints', 'food', 'activities'], pinAnchor: 'left' },
+  { id: 'gdn-sopot', level: 'town', name: 'Sopot', emoji: '🌊', vibes: ['Seaside', 'Pier', 'Nightlife'], blurb: 'The spa town between Gdańsk and Gdynia: Europe’s longest wooden pier, beaches and the Monciak party street.', center: [18.569, 54.445], radiusKm: 1.5, wiki: ['Sopot', 'Sopot Pier'], categories: NO_CANNABIS, pinAnchor: 'left' },
+  { id: 'gdn-gdynia', level: 'town', name: 'Gdynia', emoji: '⛵', vibes: ['Port', 'Ships', 'Modernist'], blurb: 'Young port city: museum ships, a city beach, the Kamienna Góra viewpoint and Open’er Festival.', center: [18.543, 54.518], radiusKm: 2.0, wiki: ['Gdynia'], categories: NO_CANNABIS, pinAnchor: 'right' },
+];
+
+export const GDANSK_SPOTS: Zone[] = [
+  { id: 'gdn-dlugi-targ', level: 'spot', townId: 'gdn-old-town', name: 'Długi Targ & Neptune’s Fountain', blurb: 'The grand main square, lined with tall painted merchants’ houses. Lovely when lit up at night.', center: [18.6534, 54.3486], radiusKm: 0.25, wiki: ['Długi Targ', "Neptune's Fountain, Gdańsk"], categories: ['temples', 'food', 'activities'] },
+  { id: 'gdn-st-marys', level: 'spot', townId: 'gdn-old-town', name: 'St Mary’s Church', blurb: 'One of the biggest brick churches in the world. Climb the 400-odd tower steps for the view.', center: [18.6535, 54.3498], radiusKm: 0.15, wiki: ["St. Mary's Church, Gdańsk"], categories: ['temples', 'viewpoints'] },
+  { id: 'gdn-mariacka', level: 'spot', townId: 'gdn-old-town', name: 'Mariacka Street', blurb: 'Pretty cobbled lane of stone terraces and amber shops behind St Mary’s.', center: [18.6553, 54.3496], radiusKm: 0.12, categories: ['activities', 'food'] },
+  { id: 'gdn-crane', level: 'spot', townId: 'gdn-old-town', name: 'The Crane (Żuraw)', blurb: 'Medieval harbour crane on the riverside. Boats to Westerplatte leave nearby.', center: [18.6575, 54.3506], radiusKm: 0.2, wiki: ['Gdańsk Crane'], categories: ['temples', 'activities', 'food'] },
+
+  { id: 'gdn-ecs', level: 'spot', townId: 'gdn-shipyard', name: 'European Solidarity Centre', blurb: 'Excellent museum of the Solidarity movement, at the shipyard gate. Free roof terrace.', center: [18.6494, 54.3613], radiusKm: 0.25, wiki: ['European Solidarity Centre', 'Gdańsk Shipyard'], categories: ['temples', 'viewpoints'] },
+  { id: 'gdn-ww2-museum', level: 'spot', townId: 'gdn-shipyard', name: 'Museum of the Second World War', blurb: 'Huge, powerful museum by the river. Allow at least three hours.', center: [18.6606, 54.3558], radiusKm: 0.2, wiki: ['Museum of the Second World War'], categories: ['temples'] },
+  { id: 'gdn-stadium', level: 'spot', townId: 'gdn-shipyard', name: 'Polsat Plus Arena', blurb: 'Amber-coloured stadium of Lechia Gdańsk, also used for big concerts. Tram from the centre.', center: [18.6404, 54.3899], radiusKm: 0.3, wiki: ['Gdańsk Stadium'], categories: ['activities'] },
+
+  { id: 'gdn-garnizon', level: 'spot', townId: 'gdn-wrzeszcz', name: 'Garnizon', blurb: 'Old barracks turned into a quarter of bars, restaurants and a cinema.', center: [18.5894, 54.3845], radiusKm: 0.3, categories: ['food', 'nightlife'] },
+  { id: 'gdn-galeria-baltycka', level: 'spot', townId: 'gdn-wrzeszcz', name: 'Galeria Bałtycka', blurb: 'Big shopping centre next to Wrzeszcz station.', center: [18.6003, 54.3831], radiusKm: 0.2, categories: ['activities', 'food'] },
+  { id: 'gdn-jaskowa-dolina', level: 'spot', townId: 'gdn-wrzeszcz', name: 'Jaśkowa Dolina Park', blurb: 'Wooded valley park with walking paths up into the hills.', center: [18.603, 54.374], radiusKm: 0.4, categories: ['viewpoints'] },
+
+  { id: 'gdn-westerplatte-monument', level: 'spot', townId: 'gdn-westerplatte', name: 'Westerplatte Monument', blurb: 'The tall memorial on a mound, plus the ruined barracks and guardhouse along a short trail.', center: [18.6672, 54.4067], radiusKm: 0.3, wiki: ['Westerplatte Monument', 'Battle of Westerplatte'], categories: ['temples', 'viewpoints'] },
+  { id: 'gdn-wisloujscie', level: 'spot', townId: 'gdn-westerplatte', name: 'Wisłoujście Fortress', blurb: 'Star-shaped fortress guarding the old river mouth. Open in summer.', center: [18.6792, 54.3958], radiusKm: 0.3, wiki: ['Wisłoujście Fortress'], categories: ['temples', 'activities'] },
+
+  { id: 'gdn-brzezno-beach', level: 'spot', townId: 'gdn-brzezno', name: 'Brzeźno Beach', blurb: 'Wide sandy beach with lifeguards in July and August.', center: [18.63, 54.413], radiusKm: 0.6, wiki: ['Brzeźno'], categories: ['beaches', 'food'] },
+  { id: 'gdn-brzezno-pier', level: 'spot', townId: 'gdn-brzezno', name: 'Brzeźno Pier', blurb: 'Free wooden pier, good at sunset.', center: [18.6265, 54.4148], radiusKm: 0.2, categories: ['viewpoints', 'food'] },
+  { id: 'gdn-nowy-port-lighthouse', level: 'spot', townId: 'gdn-brzezno', name: 'Nowy Port Lighthouse', blurb: 'Old lighthouse across the water from Westerplatte, with a viewing gallery in season.', center: [18.661, 54.4063], radiusKm: 0.15, categories: ['viewpoints', 'activities'] },
+
+  { id: 'gdn-jelitkowo-beach', level: 'spot', townId: 'gdn-jelitkowo', name: 'Jelitkowo Beach', blurb: 'Clean, wide beach with fish restaurants and bike hire behind it.', center: [18.6038, 54.4229], radiusKm: 0.6, wiki: ['Jelitkowo'], categories: ['beaches', 'food', 'rentals'] },
+  { id: 'gdn-reagan-park', level: 'spot', townId: 'gdn-jelitkowo', name: 'Reagan Park', blurb: 'Big seaside park for runs, picnics and outdoor gym kit.', center: [18.6113, 54.4133], radiusKm: 0.5, categories: ['viewpoints', 'fitness'] },
+  { id: 'gdn-ergo-arena', level: 'spot', townId: 'gdn-jelitkowo', name: 'Ergo Arena', blurb: 'Indoor arena for concerts and volleyball, right on the Gdańsk–Sopot border.', center: [18.5802, 54.4264], radiusKm: 0.2, wiki: ['Ergo Arena'], categories: ['activities'] },
+
+  { id: 'gdn-oliwa-cathedral', level: 'spot', townId: 'gdn-oliwa', name: 'Oliwa Cathedral & Park', blurb: 'Cathedral with a famous rococo organ, next to the palace park and its palm house.', center: [18.558, 54.4109], radiusKm: 0.3, wiki: ['Oliwa Cathedral'], categories: ['temples', 'viewpoints'] },
+  { id: 'gdn-pacholek', level: 'spot', townId: 'gdn-oliwa', name: 'Pachołek Hill', blurb: 'Short forest climb to a viewing tower over the whole bay.', center: [18.5497, 54.414], radiusKm: 0.25, categories: ['viewpoints'] },
+  { id: 'gdn-zoo', level: 'spot', townId: 'gdn-oliwa', name: 'Gdańsk Zoo', blurb: 'Large forest zoo, a good half day with children.', center: [18.5348, 54.4129], radiusKm: 0.5, wiki: ['Gdańsk Zoo'], categories: ['activities'] },
+
+  { id: 'gdn-sopot-pier', level: 'spot', townId: 'gdn-sopot', name: 'Sopot Pier (Molo)', blurb: 'Europe’s longest wooden pier, about 500 m out into the bay.', center: [18.575, 54.4475], radiusKm: 0.3, wiki: ['Sopot Pier'], categories: ['viewpoints', 'activities'] },
+  { id: 'gdn-monciak', level: 'spot', townId: 'gdn-sopot', name: 'Monte Cassino Street', blurb: '“Monciak”: the pedestrian street of cafés, bars and the Crooked House, busy late in summer.', center: [18.565, 54.4436], radiusKm: 0.35, wiki: ['Bohaterów Monte Cassino Street'], categories: ['nightlife', 'food', 'activities'] },
+  { id: 'gdn-sopot-beach', level: 'spot', townId: 'gdn-sopot', name: 'Sopot Beach', blurb: 'Long sandy beach either side of the pier, with beach bars in summer.', center: [18.575, 54.443], radiusKm: 0.6, categories: ['beaches', 'food', 'nightlife'] },
+  { id: 'gdn-forest-opera', level: 'spot', townId: 'gdn-sopot', name: 'Forest Opera', blurb: 'Open-air amphitheatre in the woods, used for summer concerts.', center: [18.5447, 54.4446], radiusKm: 0.25, wiki: ['Forest Opera'], categories: ['activities'] },
+
+  { id: 'gdn-gdynia-waterfront', level: 'spot', townId: 'gdn-gdynia', name: 'Gdynia waterfront', blurb: 'Skwer Kościuszki and the pier, with the tall ship Dar Pomorza and the destroyer Błyskawica to visit.', center: [18.548, 54.519], radiusKm: 0.4, wiki: ['Dar Pomorza', 'ORP Błyskawica'], categories: ['temples', 'activities', 'food', 'viewpoints'] },
+  { id: 'gdn-kamienna-gora', level: 'spot', townId: 'gdn-gdynia', name: 'Kamienna Góra', blurb: 'Hill above the centre with the best view of the port and bay.', center: [18.5461, 54.5122], radiusKm: 0.3, wiki: ['Kamienna Góra'], categories: ['viewpoints'] },
+  { id: 'gdn-gdynia-beach', level: 'spot', townId: 'gdn-gdynia', name: 'Gdynia City Beach', blurb: 'Central beach next to the marina and the seafront promenade.', center: [18.5503, 54.5153], radiusKm: 0.4, categories: ['beaches', 'food'] },
+  { id: 'gdn-emigration-museum', level: 'spot', townId: 'gdn-gdynia', name: 'Emigration Museum', blurb: 'In the old ocean liner terminal: the story of Poles who left by sea.', center: [18.548, 54.533], radiusKm: 0.2, categories: ['temples'] },
+];
+
+export const GDANSK_ZONES: Zone[] = [...GDANSK_TOWNS, ...GDANSK_SPOTS];
