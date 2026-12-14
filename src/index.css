@@ -4299,3 +4299,19 @@ img.flag {
   width: 28px;
   height: 21px;
 }
+
+.story-btn {
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 11px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #feda75, #fa7e1e 30%, #d62976 60%, #962fbf 85%, #4f5bd5);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.story-btn:disabled {
+  opacity: 0.7;
+}

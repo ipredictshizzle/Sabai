@@ -5,6 +5,7 @@ import { deletePlan, inWindow, joinPlan, leavePlan, planUrl, shareText, whenLabe
 import { TELEGRAM_URL } from '../config/contact';
 import { Avatar } from './AccountSheet';
 import TelegramIcon from './TelegramIcon';
+import { shareStory } from '../lib/storyCard';
 
 interface Props {
   plans: Plan[];
@@ -139,6 +140,7 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [story, setStory] = useState<'idle' | 'making' | 'downloaded'>('idle');
   const town = zoneById(plan.zone_id);
   const going = Boolean(userId && plan.going.some((g) => g.id === userId));
   const mine = userId === plan.created_by;
@@ -156,6 +158,23 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
       setError((e as Error).message);
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function storyCard() {
+    setStory('making');
+    try {
+      const r = await shareStory({
+        emoji: planEmoji(plan),
+        title: plan.title,
+        when: whenLabel(plan.starts_at),
+        where: [plan.place_name, town?.name, 'Phuket'].filter(Boolean).join(', '),
+        going: plan.going.length,
+        url,
+      });
+      setStory(r === 'downloaded' ? 'downloaded' : 'idle');
+    } catch {
+      setStory('idle');
     }
   }
 
@@ -246,6 +265,9 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
             💬 WhatsApp
           </a>
         </div>
+        <button className="story-btn" onClick={storyCard} disabled={story === 'making'}>
+          📸 {story === 'making' ? 'Making your picture…' : story === 'downloaded' ? 'Saved! Post it to your story' : 'Share to Instagram / TikTok story'}
+        </button>
 
         {mine && (
           <button
