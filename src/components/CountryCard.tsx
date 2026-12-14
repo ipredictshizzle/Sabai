@@ -1,0 +1,90 @@
+import type { Country } from '../data/countries';
+import { COUNTRIES } from '../data/countries';
+import { TELEGRAM_URL } from '../config/contact';
+
+/** Quick facts for a country on the globe. Thailand is live; the rest are coming soon. */
+export default function CountryCard({ country: c, onEnter, onClose }: { country: Country; onEnter: () => void; onClose: () => void }) {
+  return (
+    <div className="card sheet country-card" role="dialog" aria-label={c.name}>
+      <button className="card__close" onClick={onClose} aria-label="Close">
+        ×
+      </button>
+      <div className={`country-card__hero ${c.live ? 'country-card__hero--live' : ''}`}>
+        <span className="country-card__flag">{c.flag}</span>
+        <span className={`country-card__status ${c.live ? 'is-live' : ''}`}>{c.live ? '● Live on Sabai' : 'Coming soon'}</span>
+        <h2>{c.name}</h2>
+        <p>{c.knownFor}</p>
+      </div>
+      <div className="card__body">
+        {c.live ? (
+          <button className="btn btn--sunset country-card__cta" onClick={onEnter}>
+            Explore {c.name} →
+          </button>
+        ) : (
+          <p className="notice country-card__soon">
+            <strong>🚧 {c.name} is coming soon</strong>
+            <span>
+              We’re starting with Thailand.{' '}
+              <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">
+                Join our Telegram
+              </a>{' '}
+              to hear when {c.name} goes live.
+            </span>
+          </p>
+        )}
+        <dl className="facts-grid">
+          <div>
+            <dt>📍 Most visited</dt>
+            <dd>{c.topPlaces.join(' · ')}</dd>
+          </div>
+          <div>
+            <dt>⭐ Must-see</dt>
+            <dd>
+              <ul>
+                {c.mustSee.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div className="facts-grid__row">
+            <div>
+              <dt>🌤️ Best time</dt>
+              <dd>{c.bestTime}</dd>
+            </div>
+            <div>
+              <dt>💰 Money</dt>
+              <dd>{c.money}</dd>
+            </div>
+          </div>
+          <div>
+            <dt>🗣️ Language</dt>
+            <dd>{c.language}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  );
+}
+
+/** Bottom of the globe: Thailand first, then the rest (coming soon). */
+export function WorldDeck({ onOpen }: { onOpen: (c: Country) => void }) {
+  return (
+    <div className="deck deck--world">
+      <div className="deck__hint">
+        <span className="guide__hand">👆</span> Pick a country to start
+      </div>
+      <div className="deck__cards" role="list" aria-label="Countries">
+        {COUNTRIES.map((c) => (
+          <button key={c.id} role="listitem" className={`country-tile ${c.live ? 'country-tile--live' : ''}`} onClick={() => onOpen(c)}>
+            <span className="country-tile__flag">{c.flag}</span>
+            <span className="country-tile__text">
+              <strong>{c.name}</strong>
+              <small>{c.live ? '● Live now' : 'Coming soon'}</small>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

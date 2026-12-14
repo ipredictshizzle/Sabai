@@ -6,6 +6,7 @@ import { CATEGORY_COLORS, CATEGORY_ICONS, PHUKET_ZONES, SPOT_ZOOM, type Zone } f
 import type { Place } from '../lib/places';
 import type { Plan } from '../lib/plans';
 import { EVENT_ICON, eventTiming, type SabaiEvent } from '../data/events';
+import { COUNTRIES } from '../data/countries';
 
 export type LightPreset = 'dawn' | 'day' | 'dusk' | 'night';
 
@@ -29,10 +30,12 @@ export interface MapPoi {
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN as string;
 
-export type View = 'country' | 'phuket';
+export type View = 'world' | 'country' | 'phuket';
 
 export interface SabaiMapHandle {
   showCountry: () => void;
+  showWorld: () => void;
+  focusCountry: (lngLat: [number, number]) => void;
   visitRegion: (region: Region) => void;
   focusZone: (zone: Zone) => void;
   showPlaces: (places: Place[], selectedId?: string | null) => void;
@@ -53,6 +56,7 @@ interface Props {
   onPoiClick: (poi: MapPoi) => void;
   onPlanClick: (planId: string) => void;
   onEventClick: (eventId: string) => void;
+  onCountryClick: (countryId: string) => void;
   light: LightPreset;
 }
 
@@ -81,11 +85,26 @@ function sheetPadding() {
   return isSmallScreen() ? { top: 60, bottom: Math.round(window.innerHeight * 0.5), left: 0, right: 0 } : { top: 0, bottom: 0, left: 0, right: 380 };
 }
 
-function countryCamera() {
-  return isSmallScreen() ? { ...THAILAND_CAMERA, center: [100.1, 12.9] as [number, number], zoom: THAILAND_CAMERA.zoom - 0.6 } : THAILAND_CAMERA;
+const WORLD_MIN_ZOOM = 0.6;
+
+/** The globe you start on, turned towards Thailand. */
+function worldCamera() {
+  return { center: [100.5, 14] as [number, number], zoom: isSmallScreen() ? 0.95 : 1.65, pitch: 0, bearing: 0 };
 }
 
-const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, light }, ref) {
+/** Keep a tapped country visible above the phone sheet / left of the desktop card. */
+function worldCardPadding() {
+  return isSmallScreen() ? { top: 40, bottom: Math.round(window.innerHeight * 0.45), left: 0, right: 0 } : { top: 0, bottom: 0, left: 0, right: 380 };
+}
+
+/** Inside Thailand you can pan, zoom and rotate, but the camera stays over Thailand. */
+const THAILAND_MIN_ZOOM = () => (isSmallScreen() ? 4.6 : 4.9);
+
+function countryCamera() {
+  return isSmallScreen() ? { ...THAILAND_CAMERA, center: [100.1, 10.8] as [number, number], zoom: THAILAND_CAMERA.zoom - 0.6 } : THAILAND_CAMERA;
+}
+
+const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, light }, ref) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const viewRef = useRef<View>(view);
@@ -96,12 +115,26 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
   const eventMarkers = useRef<{ marker: mapboxgl.Marker; at: [number, number]; always: boolean; shown: boolean }[]>([]);
   const cursor = useRef<{ x: number; y: number } | null>(null);
   const passing = useRef(false);
-  const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick });
-  callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick };
+  const countryMarkers = useRef<{ marker: mapboxgl.Marker; tier: number; at: [number, number] }[]>([]);
+  const spinning = useRef(true);
+  const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick });
+  callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick };
 
   useImperativeHandle(ref, () => ({
     showCountry() {
-      mapRef.current?.flyTo({ ...countryCamera(), padding: NO_PADDING, duration: 2600, essential: true });
+      mapRef.current?.flyTo({ ...countryCamera(), padding: NO_PADDING, duration: 3200, curve: 1.5, essential: true });
+    },
+    showWorld() {
+      const map = mapRef.current;
+      if (!map) return;
+      map.setMinZoom(WORLD_MIN_ZOOM);
+      map.flyTo({ ...worldCamera(), padding: NO_PADDING, duration: 3000, curve: 1.4, essential: true });
+    },
+    focusCountry(lngLat) {
+      const map = mapRef.current;
+      if (!map) return;
+      spinning.current = false;
+      map.easeTo({ center: lngLat, zoom: Math.max(map.getZoom(), isSmallScreen() ? 1.9 : 2.3), padding: worldCardPadding(), duration: 1400, essential: true });
     },
     visitRegion(region) {
       if (!region.camera) return;
@@ -238,12 +271,10 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     const map = new mapboxgl.Map({
       container: container.current,
       style: 'mapbox://styles/mapbox/standard',
-      // Flat (Mercator) 3D map: the globe view ignores the Thailand-only bounds.
-      projection: 'mercator',
-      ...countryCamera(),
-      // Thailand only: you can pan, zoom, tilt and rotate, but not leave the country.
-      maxBounds: THAILAND_BOUNDS,
-      minZoom: isSmallScreen() ? 4.6 : 4.9,
+      // 3D globe: start on the whole world, fly smoothly into Thailand.
+      projection: 'globe',
+      ...(viewRef.current === 'world' ? worldCamera() : countryCamera()),
+      minZoom: viewRef.current === 'world' ? WORLD_MIN_ZOOM : THAILAND_MIN_ZOOM(),
       antialias: true,
       attributionControl: true,
     });
@@ -291,6 +322,23 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
       const base = import.meta.env.BASE_URL;
       map.addSource('outside', { type: 'geojson', data: `${base}data/outside-thailand.geojson` });
       map.addSource('thailand', { type: 'geojson', data: `${base}data/thailand-outline.geojson` });
+      // On the globe the whole rest of the world is greyed: wide bands with a Thailand-shaped hole.
+      map.addSource('world-mask', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      fetch(`${base}data/outside-thailand.geojson`)
+        .then((r) => r.json())
+        .then((fc: GeoJSON.FeatureCollection<GeoJSON.Polygon>) => {
+          const holes = fc.features[0].geometry.coordinates.slice(1);
+          const band = (w: number, e: number, rings: GeoJSON.Position[][] = []): GeoJSON.Feature => ({
+            type: 'Feature',
+            properties: {},
+            geometry: { type: 'Polygon', coordinates: [[[w, -85], [e, -85], [e, 85], [w, 85], [w, -85]], ...rings] },
+          });
+          const features: GeoJSON.Feature[] = [];
+          for (let w = -180; w < 60; w += 40) features.push(band(w, Math.min(w + 40, 60)));
+          features.push(band(60, 150, holes), band(150, 180));
+          (map.getSource('world-mask') as mapboxgl.GeoJSONSource).setData({ type: 'FeatureCollection', features });
+        })
+        .catch(() => {});
       map.addLayer({
         id: 'outside-mask',
         type: 'fill',
@@ -301,6 +349,14 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
           'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.78, 8.5, 0.45, 10.5, 0],
           'fill-emissive-strength': 1,
         },
+      });
+      map.addLayer({
+        id: 'world-mask',
+        type: 'fill',
+        source: 'world-mask',
+        slot: 'top',
+        layout: { visibility: viewRef.current === 'world' ? 'visible' : 'none' },
+        paint: { 'fill-color': '#3d4356', 'fill-opacity': 0.55, 'fill-emissive-strength': 1 },
       });
       map.addLayer({
         id: 'thailand-outline',
@@ -314,6 +370,36 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
           'line-emissive-strength': 1,
         },
       });
+      map.addLayer({
+        id: 'thailand-glow',
+        type: 'fill',
+        source: 'thailand',
+        slot: 'top',
+        layout: { visibility: 'none' },
+        paint: { 'fill-color': '#ff6b4a', 'fill-opacity': 0.45, 'fill-emissive-strength': 1 },
+      });
+      map.on('click', 'thailand-glow', () => {
+        if (viewRef.current === 'world') callbacks.current.onCountryClick('thailand');
+      });
+      map.on('mouseenter', 'thailand-glow', () => viewRef.current === 'world' && (map.getCanvas().style.cursor = 'pointer'));
+      map.on('mouseleave', 'thailand-glow', () => (map.getCanvas().style.cursor = ''));
+
+      // Country pins on the globe: flag + name (more appear as you zoom in).
+      countryMarkers.current = COUNTRIES.map((c) => {
+        const at = c.at;
+        const el = document.createElement('div');
+        el.className = `country-pin-wrap${c.live ? ' country-pin-wrap--live' : ''}`;
+        el.innerHTML = c.live
+          ? `<button class="country-pin country-pin--live" aria-label="${c.name}: live now"><span class="country-pin__flag">${c.flag}</span><span class="country-pin__name">${c.name}</span><span class="country-pin__tag">● Live</span></button>`
+          : `<button class="country-pin" aria-label="${c.name}: coming soon"><span class="country-pin__flag">${c.flag}</span><span class="country-pin__name">${c.name}</span></button>`;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          callbacks.current.onCountryClick(c.id);
+        });
+        el.style.display = 'none';
+        return { marker: new mapboxgl.Marker({ element: el, anchor: c.live ? 'bottom' : 'center', occludedOpacity: 1 }).setLngLat(at).addTo(map), tier: c.tier, at };
+      });
+
       map.addLayer({
         id: 'province-lines',
         type: 'line',
@@ -535,6 +621,30 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     });
 
     map.on('zoom', () => updateZoneLabels(map));
+    map.on('move', () => updateCountryPins(map));
+
+    // Inside Thailand: if you drag outside it, glide back.
+    map.on('moveend', () => {
+      if (viewRef.current === 'world' || map.isEasing()) return;
+      const c = map.getCenter();
+      const [[w, s], [e, n]] = THAILAND_BOUNDS;
+      const lng = Math.min(e - 2, Math.max(w + 2, c.lng));
+      const lat = Math.min(n - 2, Math.max(s + 2, c.lat));
+      if (lng !== c.lng || lat !== c.lat) map.easeTo({ center: [lng, lat], duration: 600 });
+    });
+
+    // The globe turns slowly until you touch it.
+    const spin = () => {
+      if (!spinning.current || viewRef.current !== 'world' || map.isMoving() || map.getZoom() > 3) return;
+      const c = map.getCenter();
+      map.easeTo({ center: [c.lng - 6, c.lat], duration: 1000, easing: (t) => t });
+    };
+    const stopSpin = () => (spinning.current = false);
+    map.on('mousedown', stopSpin);
+    map.on('touchstart', stopSpin);
+    map.on('wheel', stopSpin);
+    map.on('moveend', spin);
+    map.once('idle', spin);
 
     // Reveal nearby event pins on hover (computers) and while dragging / rotating past them (phones too).
     let passTimer = 0;
@@ -582,8 +692,16 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
 
   function applyView(map: mapboxgl.Map, v: View) {
     const inPhuket = v === 'phuket';
-    map.setLayoutProperty('regions-fill', 'visibility', inPhuket ? 'none' : 'visible');
-    map.setLayoutProperty('province-lines', 'visibility', inPhuket ? 'none' : 'visible');
+    const inWorld = v === 'world';
+    map.setLayoutProperty('thailand-glow', 'visibility', inWorld ? 'visible' : 'none');
+    for (const id of ['regions-line']) map.setLayoutProperty(id, 'visibility', inWorld ? 'none' : 'visible');
+    // The rest of the world is softly greyed on the globe, darker once you're inside Thailand.
+    map.setLayoutProperty('world-mask', 'visibility', inWorld ? 'visible' : 'none');
+    map.setLayoutProperty('outside-mask', 'visibility', inWorld ? 'none' : 'visible');
+    updateCountryPins(map);
+    if (!inWorld) lockToThailand(map);
+    map.setLayoutProperty('regions-fill', 'visibility', inPhuket || inWorld ? 'none' : 'visible');
+    map.setLayoutProperty('province-lines', 'visibility', inPhuket || inWorld ? 'none' : 'visible');
     map.setFilter('regions-line', inPhuket ? ['==', ['get', 'id'], 'phuket'] : null);
     for (const id of ['towns-fill', 'towns-line', 'spots-fill', 'spots-line']) map.setLayoutProperty(id, 'visibility', inPhuket ? 'visible' : 'none');
     map.setConfigProperty('basemap', 'showPointOfInterestLabels', inPhuket);
@@ -591,10 +709,36 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     map.setConfigProperty('basemap', 'showPlaceLabels', false);
     map.setConfigProperty('basemap', 'showRoadLabels', inPhuket);
     for (const id of ['places-dot', 'places-label', 'route-line']) map.setLayoutProperty(id, 'visibility', inPhuket ? 'visible' : 'none');
-    regionMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? 'none' : ''));
+    regionMarkers.current.forEach((m) => (m.getElement().style.display = v === 'country' ? '' : 'none'));
     planMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? '' : 'none'));
     updateEventPins(map);
     updateZoneLabels(map);
+  }
+
+  function updateCountryPins(map: mapboxgl.Map) {
+    const inWorld = viewRef.current === 'world';
+    const z = map.getZoom();
+    const maxTier = z >= 3 ? 3 : z >= 2.2 ? 2 : 1;
+    // Only pins on the side of the globe facing you (Mapbox's own terrain check dims pins at random angles).
+    const { lng, lat } = map.getCenter();
+    const rad = Math.PI / 180;
+    for (const c of countryMarkers.current) {
+      const cos = Math.sin(lat * rad) * Math.sin(c.at[1] * rad) + Math.cos(lat * rad) * Math.cos(c.at[1] * rad) * Math.cos((c.at[0] - lng) * rad);
+      const facing = z > 4 || cos > 0.2;
+      const show = inWorld && c.tier <= maxTier && facing;
+      const el = c.marker.getElement();
+      if (el.style.display !== (show ? '' : 'none')) el.style.display = show ? '' : 'none';
+    }
+  }
+
+  /** Once the camera has arrived in Thailand, stop zooming out to the globe and keep it over Thailand. */
+  function lockToThailand(map: mapboxgl.Map) {
+    const apply = () => {
+      if (viewRef.current === 'world') return;
+      map.setMinZoom(THAILAND_MIN_ZOOM());
+    };
+    if (map.getZoom() >= THAILAND_MIN_ZOOM() && !map.isMoving()) apply();
+    else map.once('moveend', apply);
   }
 
   /**

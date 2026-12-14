@@ -8,6 +8,8 @@ import { fetchPlan, inWindow, thaiInputToIso, usePlans, type Plan } from './lib/
 import { EventToast, EventsSheet } from './components/Events';
 import { EVENTS, announceable, eventTiming, upcomingEvents, type SabaiEvent } from './data/events';
 import { REGIONS } from './data/regions';
+import CountryCard, { WorldDeck } from './components/CountryCard';
+import { countryById, type Country } from './data/countries';
 import RegionCard from './components/RegionCard';
 import ZonePanel, { type ListState } from './components/ZonePanel';
 import PlaceCard from './components/PlaceCard';
@@ -83,7 +85,8 @@ export default function App() {
   }, []);
 
   const mapApi = useRef<SabaiMapHandle>(null);
-  const [view, setView] = useState<View>('country');
+  const [view, setView] = useState<View>('world');
+  const [country, setCountry] = useState<Country | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
   const [zone, setZone] = useState<Zone | null>(null);
   const [category, setCategory] = useState<Category | null>(null);
@@ -155,6 +158,25 @@ export default function App() {
     mapApi.current?.showCountry();
   }, [focusZone]);
 
+  const openCountry = useCallback((c: Country) => {
+    setCountry(c);
+    mapApi.current?.focusCountry(c.at);
+  }, []);
+
+  const enterThailand = useCallback(() => {
+    setCountry(null);
+    setView('country');
+    mapApi.current?.showCountry();
+  }, []);
+
+  const backToWorld = useCallback(() => {
+    focusZone(null);
+    setRegion(null);
+    setView('world');
+    mapApi.current?.showPlaces([]);
+    mapApi.current?.showWorld();
+  }, [focusZone]);
+
   const selectPlace = useCallback((p: Place) => {
     setPlace(p);
     mapApi.current?.showRoute(null);
@@ -195,6 +217,7 @@ export default function App() {
       if (view !== 'phuket') {
         setView('phuket');
         setRegion(null);
+        setCountry(null);
       }
       setOpenPlan(p);
       setEventsOpen(false);
@@ -232,9 +255,10 @@ export default function App() {
     setPlanForm(true);
   }, [userId, needSignIn]);
 
-  // Pop-up for the next big event (once per event), a few seconds after the map appears.
+  // Pop-up for the next big event (once per event), a few seconds after you enter Thailand.
+  const inThailand = view !== 'world';
   useEffect(() => {
-    if (showWelcome) return;
+    if (showWelcome || !inThailand) return;
     // At most one pop-up a day, and never the same event twice.
     const today = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
     try {
@@ -246,7 +270,7 @@ export default function App() {
     if (!next) return;
     const t = window.setTimeout(() => setToast(next), 2500);
     return () => window.clearTimeout(t);
-  }, [showWelcome]);
+  }, [showWelcome, inThailand]);
 
   const dismissToast = useCallback(() => {
     setToast((cur) => {
@@ -263,6 +287,7 @@ export default function App() {
 
   const goPhuket = useCallback(() => {
     if (view === 'phuket') return;
+    setCountry(null);
     const phuket = REGIONS.find((r) => r.id === 'phuket');
     setRegion(null);
     setView('phuket');
@@ -329,6 +354,10 @@ export default function App() {
         onPlaceClick={onPlaceClick}
         onPoiClick={onPoiClick}
         onPlanClick={onPlanClick}
+        onCountryClick={(id) => {
+          const c = countryById(id);
+          if (c) openCountry(c);
+        }}
         onEventClick={(id) => {
           // '' = several events at one spot: open the list.
           showEvent(EVENTS.find((x) => x.id === id) ?? null);
@@ -343,12 +372,19 @@ export default function App() {
           {view === 'phuket' ? (
             <>
               <button className="crumb-btn" onClick={backToThailand}>
-                ← Thailand
+                ← 🇹🇭 Thailand
               </button>
               <span className="crumb-current">Phuket</span>
             </>
+          ) : view === 'country' ? (
+            <>
+              <button className="crumb-btn" onClick={backToWorld}>
+                ← 🌍 World
+              </button>
+              <span className="crumb-current">🇹🇭 Thailand</span>
+            </>
           ) : (
-            <span className="crumb-current">Thailand</span>
+            <span className="crumb-current">🌍 World</span>
           )}
         </nav>
         <div className="topbar__actions">
@@ -382,6 +418,8 @@ export default function App() {
       >
         {{ day: '☀️', dusk: '🌇', night: '🌙', dawn: '🌅' }[light]}
       </button>
+      {!showWelcome && view === 'world' && !country && <WorldDeck onOpen={openCountry} />}
+      {view === 'world' && country && <CountryCard key={country.id} country={country} onEnter={enterThailand} onClose={() => setCountry(null)} />}
       {!showWelcome && view === 'country' && !region && <CountryDeck onOpenRegion={setRegion} />}
       {toast && !showWelcome && (
         <EventToast
