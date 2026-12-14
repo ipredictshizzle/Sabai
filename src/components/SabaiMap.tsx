@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { REGIONS, THAILAND_CAMERA, circlePolygon, type Region } from '../data/regions';
-import { PHUKET_ZONES, SPOT_ZOOM, type Zone } from '../data/phuketZones';
+import { CATEGORY_COLORS, PHUKET_ZONES, SPOT_ZOOM, type Zone } from '../data/phuketZones';
 import type { Place } from '../lib/places';
 
 /** A point of interest tapped on the basemap itself. */
@@ -267,18 +267,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
         slot: 'top',
         paint: {
           'circle-radius': ['case', ['get', 'selected'], 11, 7],
-          'circle-color': [
-            'match',
-            ['get', 'category'],
-            'food', '#ff6b4a',
-            'nightlife', '#b44cf0',
-            'fitness', '#e0342b',
-            'temples', '#e0a400',
-            'viewpoints', '#1ba1a8',
-            'beaches', '#2f9fe8',
-            'medical-cannabis', '#2e9e4f',
-            '#555b6e',
-          ],
+          'circle-color': ['match', ['get', 'category'], ...Object.entries(CATEGORY_COLORS).flat(), '#555b6e'] as mapboxgl.ExpressionSpecification,
           'circle-stroke-color': '#ffffff',
           'circle-stroke-width': ['case', ['get', 'selected'], 3, 2],
           'circle-emissive-strength': 1,

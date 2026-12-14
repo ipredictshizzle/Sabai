@@ -34,3 +34,9 @@ export async function getRoute(from: [number, number], to: [number, number]): Pr
 export function googleMapsUrl(lat: number, lng: number) {
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 }
+
+/** Google Maps page for a place by name (photos, menu, reviews), near its location. */
+export function googlePlaceUrl(name: string, address?: string) {
+  const q = address ? `${name}, ${address}` : `${name}, Phuket`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}

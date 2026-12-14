@@ -1,6 +1,9 @@
-import { CATEGORY_LABELS, spotsInTown, zoneById, type Category, type Zone } from '../data/phuketZones';
-import type { Place } from '../lib/places';
+import { useEffect, useState } from 'react';
+import { CATEGORY_COLORS, CATEGORY_ICONS, CATEGORY_LABELS, spotsInTown, zoneById, type Category, type Zone } from '../data/phuketZones';
+import { distanceKm, type Place } from '../lib/places';
 import { openState } from '../lib/hours';
+import { fetchAreaPhotos, satellitePhoto, type Photo } from '../lib/photos';
+import PhotoStrip from './PhotoStrip';
 
 export type ListState =
   | { status: 'loading' }
@@ -19,92 +22,141 @@ interface Props {
   onClose: () => void;
 }
 
+function useAreaPhotos(zone: Zone) {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    setPhotos([]);
+    fetchAreaPhotos(zone.id, zone.center, zone.radiusKm, zone.wiki).then((p) => !cancelled && setPhotos(p));
+    return () => {
+      cancelled = true;
+    };
+  }, [zone]);
+  return photos;
+}
+
 export default function ZonePanel({ zone, category, list, onCategory, onSelectPlace, onFlyTo, onOpenZone, onClose }: Props) {
   const town = zone.townId ? zoneById(zone.townId) : undefined;
   const spots = zone.level === 'town' ? spotsInTown(zone.id) : [];
+  const photos = useAreaPhotos(zone);
+  const fallback = satellitePhoto(zone.center[0], zone.center[1], zone.level === 'town' ? 13.5 : 15.5, `${zone.name} from above`);
+
   return (
-    <div className="card zone-panel" role="dialog" aria-label={zone.name}>
+    <div className="card sheet zone-panel" role="dialog" aria-label={zone.name}>
       <button className="card__close" onClick={onClose} aria-label="Close">
         ×
       </button>
-      <div className="card__body">
+      <PhotoStrip photos={photos} fallback={fallback}>
         {town ? (
-          <button className="zone-panel__crumb" onClick={() => onOpenZone(town)}>
+          <button className="hero__crumb" onClick={() => onOpenZone(town)}>
             ← {town.name}
           </button>
         ) : (
-          <span className="zone-panel__area">Phuket</span>
+          <span className="hero__crumb">Phuket</span>
         )}
-        <h2>{zone.name}</h2>
-        <p>{zone.blurb}</p>
-        <button className="btn btn--ghost" onClick={onFlyTo}>
-          Look around in 3D
+        <h2 className="hero__title">{zone.name}</h2>
+      </PhotoStrip>
+
+      <div className="card__body">
+        <p className="zone-panel__blurb">{zone.blurb}</p>
+        <button className="pill-btn" onClick={onFlyTo}>
+          🧭 Look around in 3D
         </button>
 
         {spots.length > 0 && (
-          <div className="spots">
-            <span className="spots__label">Spots in {zone.name}</span>
-            <div className="spots__row">
+          <section className="section">
+            <h3 className="section__title">Spots in {zone.name}</h3>
+            <div className="scroll-row">
               {spots.map((s) => (
                 <button key={s.id} className="spot-chip" onClick={() => onOpenZone(s)}>
                   📍 {s.name}
                 </button>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        <div className="chips" role="tablist">
-          {zone.categories.map((c) => (
-            <button
-              key={c}
-              role="tab"
-              aria-selected={c === category}
-              className={`chip chip--${c} ${c === category ? 'is-active' : ''}`}
-              onClick={() => onCategory(c)}
-            >
-              {CATEGORY_LABELS[c]}
-            </button>
-          ))}
-        </div>
+        <section className="section">
+          <h3 className="section__title">What's here</h3>
+          <div className="scroll-row" role="tablist">
+            {zone.categories.map((c) => (
+              <button
+                key={c}
+                role="tab"
+                aria-selected={c === category}
+                className={`chip ${c === category ? 'is-active' : ''}`}
+                style={c === category ? { background: CATEGORY_COLORS[c], borderColor: CATEGORY_COLORS[c] } : undefined}
+                onClick={() => onCategory(c)}
+              >
+                {CATEGORY_LABELS[c]}
+              </button>
+            ))}
+          </div>
+        </section>
 
         {category === 'medical-cannabis' && (
-          <p className="zone-panel__note">
-            🌿 Only clinics we have checked on Thailand's official DTAM licence map are shown. Cannabis in Thailand is
-            medical-only: you need a prescription, and bringing it into or out of the country is illegal.
+          <p className="notice notice--green">
+            🌿 Only licensed shops are listed. Thai rules require a medical certificate or prescription to buy (the shop can arrange
+            one). No smoking in public, and never take cannabis out of Thailand.
           </p>
         )}
 
-        <PlaceList list={list} category={category} onSelectPlace={onSelectPlace} />
+        <PlaceList list={list} zone={zone} category={category} onSelectPlace={onSelectPlace} />
       </div>
     </div>
   );
 }
 
-function PlaceList({ list, category, onSelectPlace }: { list: ListState; category: Category; onSelectPlace: (p: Place) => void }) {
-  if (list.status === 'loading') return <p className="zone-panel__status">Finding places…</p>;
-  if (list.status === 'error') return <p className="zone-panel__status">{list.message}</p>;
+function PlaceList({ list, zone, category, onSelectPlace }: { list: ListState; zone: Zone; category: Category; onSelectPlace: (p: Place) => void }) {
+  if (list.status === 'loading')
+    return (
+      <ul className="place-list" aria-busy="true">
+        {[0, 1, 2, 3].map((i) => (
+          <li key={i} className="place-row place-row--skeleton">
+            <span className="place-row__icon" />
+            <span className="place-row__text">
+              <span />
+              <span />
+            </span>
+          </li>
+        ))}
+      </ul>
+    );
+  if (list.status === 'error') return <p className="empty">{list.message}</p>;
   if (list.status === 'clinics-not-set-up' || (list.status === 'ready' && !list.places.length && category === 'medical-cannabis'))
-    return <p className="zone-panel__status">No licensed clinics verified in this area yet.</p>;
-  if (!list.places.length) return <p className="zone-panel__status">Nothing listed here yet.</p>;
+    return <p className="empty">No licensed cannabis shops listed in this area yet.</p>;
+  if (!list.places.length) return <p className="empty">Nothing listed here yet.</p>;
 
   return (
-    <ul className="place-list">
-      {list.places.map((p) => {
-        const st = openState(p.hours);
-        return (
-          <li key={p.id}>
-            <button onClick={() => onSelectPlace(p)}>
-              <span className="place-list__name">{p.name}</span>
-              <span className="place-list__meta">
-                <span className="place-list__kind">{p.kind}</span>
-                {st && <span className={st.open ? 'is-open' : 'is-closed'}>{st.open ? 'Open' : 'Closed'}</span>}
-                {p.licence && <span className="is-open">Licensed</span>}
-              </span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <p className="list-count">
+        {list.places.length} {list.places.length === 1 ? 'place' : 'places'}
+      </p>
+      <ul className="place-list">
+        {list.places.map((p) => {
+          const st = openState(p.hours);
+          const km = distanceKm(zone.center, [p.lng, p.lat]);
+          return (
+            <li key={p.id}>
+              <button className="place-row" onClick={() => onSelectPlace(p)}>
+                <span className="place-row__icon" style={{ background: `${CATEGORY_COLORS[p.category]}1f`, color: CATEGORY_COLORS[p.category] }}>
+                  {CATEGORY_ICONS[p.category]}
+                </span>
+                <span className="place-row__text">
+                  <span className="place-row__name">{p.name}</span>
+                  <span className="place-row__meta">
+                    {p.kind && <span className="place-row__kind">{p.kind}</span>}
+                    {st && <span className={st.open ? 'is-open' : 'is-closed'}>{st.open ? 'Open' : 'Closed'}</span>}
+                    {p.source !== 'mapbox' && <span className="tag tag--green">{p.licence ? 'DTAM licensed' : 'Sabai pick'}</span>}
+                    {zone.level === 'town' && <span>{km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}</span>}
+                  </span>
+                </span>
+                <span className="place-row__chev">›</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }

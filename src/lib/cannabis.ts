@@ -1,11 +1,13 @@
-// Licensed medical cannabis clinics. These come ONLY from Sabai's own Supabase table,
-// where each row was checked by a person against Thailand's official DTAM
-// Medical Cannabis GIS map (licence code + expiry). Nothing from general place
-// search is ever shown in this category, because a listing there says nothing
-// about whether a shop is licensed.
+// Licensed cannabis. Two sources only:
+//  1. Sabai's Supabase table, where each row was checked against Thailand's official DTAM
+//     Medical Cannabis GIS map (licence code + expiry).
+//  2. Shops listed by the Sabai team (src/data/cannabisShops.ts).
+// Nothing from general place search is ever shown in this category.
 
 import { supabase } from './supabase';
 import type { Zone } from '../data/phuketZones';
+import { LISTED_CANNABIS_SHOPS } from '../data/cannabisShops';
+import { distanceKm } from './places';
 import type { Place } from './places';
 
 interface ClinicRow {
@@ -23,7 +25,33 @@ interface ClinicRow {
 
 export type ClinicResult = { places: Place[]; status: 'ok' | 'not-set-up' | 'error' };
 
+function listedShops(zone: Zone): Place[] {
+  return LISTED_CANNABIS_SHOPS.filter((s) =>
+    zone.level === 'town' ? s.towns.includes(zone.id) : distanceKm(zone.center, [s.lng, s.lat]) <= zone.radiusKm * 1.5,
+  ).map((s) => ({
+    id: s.id,
+    name: s.name,
+    kind: s.kind,
+    lng: s.lng,
+    lat: s.lat,
+    address: s.address,
+    phone: s.phone,
+    website: s.website,
+    hours: s.hours,
+    photos: s.photos,
+    category: 'medical-cannabis' as const,
+    source: 'sabai-listed' as const,
+  }));
+}
+
 export async function getLicensedClinics(zone: Zone): Promise<ClinicResult> {
+  const listed = listedShops(zone);
+  const fromDb = await getCheckedClinics(zone);
+  const places = [...fromDb.places, ...listed];
+  return { places, status: fromDb.status === 'ok' || listed.length ? 'ok' : fromDb.status };
+}
+
+async function getCheckedClinics(zone: Zone): Promise<ClinicResult> {
   if (!supabase) return { places: [], status: 'not-set-up' };
   const { data, error } = await supabase
     .from('licensed_cannabis_clinics')

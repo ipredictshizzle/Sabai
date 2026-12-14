@@ -4,6 +4,7 @@
 
 import type { Category, Zone } from '../data/phuketZones';
 import { circlePolygon } from '../data/regions';
+import type { Photo } from './photos';
 
 const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN as string;
 
@@ -35,7 +36,9 @@ export interface Place {
   phone?: string;
   website?: string;
   hours?: OpenPeriod[];
-  source: 'mapbox' | 'sabai-verified';
+  source: 'mapbox' | 'sabai-verified' | 'sabai-listed';
+  /** Photos supplied by the place (shown before the satellite view). */
+  photos?: Photo[];
   licence?: { code: string; expires: string; verifiedAt: string };
 }
 
@@ -96,6 +99,22 @@ function toPlace(f: MapboxFeature, category: Category): Place {
   };
 }
 
+async function searchLandmark(zone: Zone, category: Category): Promise<Place[]> {
+  const params = new URLSearchParams({
+    access_token: TOKEN,
+    q: zone.name,
+    language: 'en',
+    limit: '3',
+    types: 'poi',
+    bbox: zoneBbox(zone),
+    proximity: zone.center.join(','),
+  });
+  const res = await fetch(`https://api.mapbox.com/search/searchbox/v1/forward?${params}`);
+  if (!res.ok) return [];
+  const data = (await res.json()) as { features?: MapboxFeature[] };
+  return (data.features ?? []).map((f) => toPlace(f, category));
+}
+
 /** Guess a Sabai category from Mapbox POI category names (used for places tapped on the map). */
 function guessCategory(cats: string[] = []): Category | null {
   const s = cats.join(' ').toLowerCase();
@@ -138,7 +157,7 @@ export async function lookupMapPoi(name: string, lng: number, lat: number, hints
   return { id: `map:${name}:${lng.toFixed(5)},${lat.toFixed(5)}`, name, category, kind: describe(hintWords.slice(1)), lng, lat, source: 'mapbox' };
 }
 
-function distanceKm(a: [number, number], b: [number, number]) {
+export function distanceKm(a: [number, number], b: [number, number]) {
   const toRad = (d: number) => (d * Math.PI) / 180;
   const dLat = toRad(b[1] - a[1]);
   const dLng = toRad(b[0] - a[0]);
@@ -161,6 +180,9 @@ export function getZonePlaces(zone: Zone, category: Category): Promise<Place[]> 
         .filter((pl) => distanceKm(zone.center, [pl.lng, pl.lat]) <= zone.radiusKm * 1.25)
         .sort((a, b) => distanceKm(zone.center, [a.lng, a.lat]) - distanceKm(zone.center, [b.lng, b.lat]));
     })
+    // A spot that is itself the attraction (Promthep Cape, Big Buddha…) may have nothing
+    // filed under the category: show the landmark itself.
+    .then((list) => (list.length || zone.level !== 'spot' ? list : searchLandmark(zone, category)))
     .catch((err) => {
       cache.delete(key);
       throw err;
