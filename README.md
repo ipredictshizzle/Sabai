@@ -18,6 +18,9 @@ npm run dev                   # http://localhost:5173
 - Profiles (`profiles` table, created automatically on sign-up) with an editable display name
 - Telegram community / contact (https://t.me/sabaiparadise) in the top bar, welcome screen, every area panel, every place card and the account sheet. The link lives in `src/config/contact.ts`.
 - New "Bike & car rental" category
+- "Who's going" plans: post a plan at a place or town and time, others join (max people optional), share to Telegram/WhatsApp, `?plan=<id>` links open a plan
+- Tonight / This weekend / All upcoming feed, 🔥 plan pins on the map, plans shown on towns and places
+- Map page: mood buttons, town photo cards, map light follows Phuket's time of day
 
 ### Phase 2: real Phuket places
 - Tap an area → tabs per category (food, nightlife, fitness, temples, viewpoints, beaches, activities)

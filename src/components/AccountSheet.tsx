@@ -8,24 +8,26 @@ interface Props {
   profile: Profile | null;
   onProfile: (p: Profile) => void;
   onClose: () => void;
+  /** Why we're asking, e.g. "Sign in to join plans". */
+  reason?: string | null;
 }
 
 /** Sign in (Google or email link) or, when signed in, your profile. */
-export default function AccountSheet({ session, profile, onProfile, onClose }: Props) {
+export default function AccountSheet({ session, profile, onProfile, onClose, reason }: Props) {
   return (
     <div className="modal" role="dialog" aria-label={session ? 'Your account' : 'Sign in'} onClick={onClose}>
       <div className="modal__card" onClick={(e) => e.stopPropagation()}>
         <button className="card__close" onClick={onClose} aria-label="Close">
           ×
         </button>
-        {session ? <SignedIn session={session} profile={profile} onProfile={onProfile} /> : <SignIn />}
+        {session ? <SignedIn session={session} profile={profile} onProfile={onProfile} /> : <SignIn reason={reason} />}
         <TelegramCard />
       </div>
     </div>
   );
 }
 
-function SignIn() {
+function SignIn({ reason }: { reason?: string | null }) {
   const [email, setEmail] = useState('');
   const [state, setState] = useState<{ status: 'idle' | 'sending' | 'sent' } | { status: 'error'; message: string }>({ status: 'idle' });
   const [google, setGoogle] = useState<boolean | null>(null);
@@ -71,7 +73,7 @@ function SignIn() {
     <div className="account">
       <div className="account__big">👋</div>
       <h2>Join Sabai</h2>
-      <p>Sign in to see who’s going out, join plans and leave reviews. It’s free.</p>
+      <p>{reason ?? 'Sign in to see who’s going out, join plans and leave reviews. It’s free.'}</p>
 
       {google !== false && (
         <button className="btn btn--google" onClick={withGoogle} disabled={google === null}>
@@ -144,7 +146,7 @@ function SignedIn({ session, profile, onProfile }: { session: Session; profile: 
         </button>
       </form>
       {saved !== 'idle' && saved !== 'saving' && saved !== 'saved' && <p className="form-error">{saved}</p>}
-      <p className="account__soon">🙌 Coming next: post plans, see who’s going tonight and join them.</p>
+      <p className="account__soon">🙌 You can now post plans and join other people’s. Tap “Tonight in Phuket” on the map.</p>
       <button className="link-btn" onClick={() => signOut()}>
         Sign out
       </button>

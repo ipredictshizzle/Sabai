@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import SabaiMap, { type MapPoi, type SabaiMapHandle, type View } from './components/SabaiMap';
+import SabaiMap, { thaiLight, type LightPreset, type MapPoi, type SabaiMapHandle, type View } from './components/SabaiMap';
+import PlansSheet from './components/PlansSheet';
+import PlanForm from './components/PlanForm';
+import MoodBar, { type Mood } from './components/MoodBar';
+import { CountryDeck, PhuketDeck } from './components/ExploreDeck';
+import { fetchPlan, inWindow, usePlans, type Plan } from './lib/plans';
 import RegionCard from './components/RegionCard';
 import ZonePanel, { type ListState } from './components/ZonePanel';
 import PlaceCard from './components/PlaceCard';
@@ -9,7 +14,7 @@ import TelegramIcon from './components/TelegramIcon';
 import { TELEGRAM_URL } from './config/contact';
 import { useProfile, useSession } from './lib/auth';
 import type { Region } from './data/regions';
-import type { Category, Zone } from './data/phuketZones';
+import { zoneById, type Category, type Zone } from './data/phuketZones';
 import { getZonePlaces, lookupMapPoi, type Place } from './lib/places';
 import { getLicensedClinics } from './lib/cannabis';
 import type { Route } from './lib/directions';
@@ -29,6 +34,17 @@ export default function App() {
   const [showAccount, setShowAccount] = useState(false);
   const { session } = useSession();
   const [profile, setProfile] = useProfile(session?.user.id);
+  const [signInReason, setSignInReason] = useState<string | null>(null);
+  const userId = session?.user.id ?? null;
+
+  // Plans ("Who's going")
+  const { plans, status: plansStatus, refresh: refreshPlans } = usePlans();
+  const [plansOpen, setPlansOpen] = useState(false);
+  const [openPlan, setOpenPlan] = useState<Plan | null>(null);
+  const [planForm, setPlanForm] = useState(false);
+
+  // Map light follows the time of day in Phuket; the moon/sun button changes it.
+  const [light, setLight] = useState<LightPreset>(() => thaiLight());
   const closeWelcome = useCallback(() => {
     setShowWelcome(false);
     try {
@@ -45,6 +61,15 @@ export default function App() {
   const [category, setCategory] = useState<Category | null>(null);
   const [list, setList] = useState<ListState>({ status: 'loading' });
   const [place, setPlace] = useState<Place | null>(null);
+
+  const needSignIn = useCallback((reason: string) => {
+    setSignInReason(reason);
+    setShowAccount(true);
+  }, []);
+
+  useEffect(() => {
+    mapApi.current?.setLight(light);
+  }, [light]);
 
   const places = useMemo(() => (zone && list.status === 'ready' ? list.places : []), [zone, list]);
   const zoneRef = useRef<Zone | null>(null);
@@ -127,11 +152,90 @@ export default function App() {
     [selectPlace],
   );
 
+  // Keep an open plan up to date after joining / leaving.
+  useEffect(() => {
+    setOpenPlan((cur) => (cur ? (plans.find((p) => p.id === cur.id) ?? cur) : cur));
+  }, [plans]);
+
+  const upcoming = useMemo(() => plans.filter((p) => inWindow(p, 'upcoming')), [plans]);
+  useEffect(() => {
+    mapApi.current?.showPlans(upcoming);
+  }, [upcoming]);
+
+  const showPlan = useCallback(
+    (p: Plan) => {
+      if (view !== 'phuket') {
+        setView('phuket');
+        setRegion(null);
+      }
+      setOpenPlan(p);
+      setPlansOpen(true);
+      const z = zoneById(p.zone_id);
+      if (p.lng != null && p.lat != null) mapApi.current?.focusPlace({ lng: p.lng, lat: p.lat } as Place);
+      else if (z) mapApi.current?.focusZone(z);
+    },
+    [view],
+  );
+
+  const onPlanClick = useCallback(
+    (id: string) => {
+      const p = plans.find((x) => x.id === id);
+      if (p) showPlan(p);
+    },
+    [plans, showPlan],
+  );
+
+  // Shared links: ?plan=<id> opens that plan.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('plan');
+    if (!id) return;
+    fetchPlan(id).then((p) => {
+      if (!p) return;
+      setShowWelcome(false);
+      window.setTimeout(() => showPlan(p), 600);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on start
+  }, []);
+
+  const makePlan = useCallback(() => {
+    if (!userId) return needSignIn('Sign in to post a plan, so people know who they’re meeting.');
+    setPlanForm(true);
+  }, [userId, needSignIn]);
+
+  const onPlanCreated = useCallback(
+    async (id: string) => {
+      setPlanForm(false);
+      await refreshPlans();
+      const p = await fetchPlan(id);
+      if (p) showPlan(p);
+    },
+    [refreshPlans, showPlan],
+  );
+
+  const pickMood = useCallback(
+    (m: Mood) => {
+      const town = zoneById(m.town);
+      if (!town) return;
+      focusZone(town, true);
+      setCategory(m.category);
+    },
+    [focusZone],
+  );
+
   const onRoute = useCallback((r: Route | null) => mapApi.current?.showRoute(r?.geometry ?? null), []);
 
   return (
     <div className="app">
-      <SabaiMap ref={mapApi} view={view} onRegionFocus={setRegion} onZoneFocus={focusZone} onPlaceClick={onPlaceClick} onPoiClick={onPoiClick} />
+      <SabaiMap
+        ref={mapApi}
+        view={view}
+        light={light}
+        onRegionFocus={setRegion}
+        onZoneFocus={focusZone}
+        onPlaceClick={onPlaceClick}
+        onPoiClick={onPoiClick}
+        onPlanClick={onPlanClick}
+      />
 
       <header className="topbar">
         <div className="logo">
@@ -171,28 +275,53 @@ export default function App() {
         </div>
       </header>
 
-      {!showWelcome && view === 'country' && !region && (
-        <div className="guide">
-          <span className="guide__hand">👆</span>
-          <span>
-            Tap <strong>Phuket</strong> to start exploring
-          </span>
-        </div>
-      )}
-      {view === 'phuket' && !zone && !place && (
-        <div className="guide">
-          <span className="guide__hand">👆</span>
-          <span>
-            Tap a <strong>town</strong> to see what's there
-          </span>
-        </div>
+      {view === 'phuket' && !zone && !place && !plansOpen && <MoodBar onPick={pickMood} />}
+      <button
+        className={`light-btn ${view === 'phuket' && !zone && !place && !plansOpen ? 'light-btn--low' : ''}`}
+        onClick={() => setLight((l) => ({ day: 'dusk', dusk: 'night', night: 'dawn', dawn: 'day' })[l] as LightPreset)}
+        aria-label={`Map lighting: ${light}. Tap to change`}
+        title="Change the light"
+      >
+        {{ day: '☀️', dusk: '🌇', night: '🌙', dawn: '🌅' }[light]}
+      </button>
+      {!showWelcome && view === 'country' && !region && <CountryDeck onOpenRegion={setRegion} />}
+      {view === 'phuket' && !zone && !place && !plansOpen && (
+        <PhuketDeck plans={plans} onOpenTown={(z) => focusZone(z, true)} onOpenPlans={() => setPlansOpen(true)} onMakePlan={makePlan} />
       )}
       {showWelcome && <Welcome onStart={closeWelcome} />}
-      {showAccount && <AccountSheet session={session} profile={profile} onProfile={setProfile} onClose={() => setShowAccount(false)} />}
+      {showAccount && (
+        <AccountSheet
+          session={session}
+          profile={profile}
+          reason={signInReason}
+          onProfile={setProfile}
+          onClose={() => {
+            setShowAccount(false);
+            setSignInReason(null);
+          }}
+        />
+      )}
+      {planForm && userId && <PlanForm zone={zone} place={place} onCreated={onPlanCreated} onClose={() => setPlanForm(false)} />}
+      {view === 'phuket' && plansOpen && (
+        <PlansSheet
+          plans={plans}
+          status={plansStatus}
+          userId={userId}
+          selected={openPlan}
+          onSelect={setOpenPlan}
+          onMakePlan={makePlan}
+          onChanged={refreshPlans}
+          onNeedSignIn={() => needSignIn('Sign in to join plans and meet people.')}
+          onClose={() => {
+            setPlansOpen(false);
+            setOpenPlan(null);
+          }}
+        />
+      )}
 
       {view === 'country' && region && <RegionCard region={region} onVisit={() => visit(region)} onClose={() => setRegion(null)} />}
 
-      {view === 'phuket' && zone && category && !place && (
+      {view === 'phuket' && zone && category && !place && !plansOpen && (
         <ZonePanel
           zone={zone}
           category={category}
@@ -202,9 +331,12 @@ export default function App() {
           onFlyTo={() => mapApi.current?.focusZone(zone)}
           onOpenZone={(z) => focusZone(z, true)}
           onClose={() => focusZone(null)}
+          plans={upcoming.filter((p) => p.zone_id === (zone.townId ?? zone.id))}
+          onOpenPlan={showPlan}
+          onMakePlan={makePlan}
         />
       )}
-      {view === 'phuket' && place && (
+      {view === 'phuket' && place && !plansOpen && (
         <PlaceCard
           key={place.id}
           place={place}
@@ -213,6 +345,9 @@ export default function App() {
             mapApi.current?.showRoute(null);
           }}
           onRoute={onRoute}
+          plans={upcoming.filter((p) => p.place_id === place.id)}
+          onOpenPlan={showPlan}
+          onMakePlan={makePlan}
         />
       )}
     </div>

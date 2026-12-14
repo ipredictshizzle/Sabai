@@ -5,6 +5,8 @@ import { openState } from '../lib/hours';
 import { fetchAreaPhotos, satellitePhoto, type Photo } from '../lib/photos';
 import PhotoStrip from './PhotoStrip';
 import TelegramCard from './TelegramCard';
+import { PlanRow } from './PlansSheet';
+import type { Plan } from '../lib/plans';
 
 export type ListState =
   | { status: 'loading' }
@@ -21,6 +23,9 @@ interface Props {
   onFlyTo: () => void;
   onOpenZone: (z: Zone) => void;
   onClose: () => void;
+  plans: Plan[];
+  onOpenPlan: (p: Plan) => void;
+  onMakePlan: () => void;
 }
 
 function useAreaPhotos(zone: Zone) {
@@ -36,7 +41,7 @@ function useAreaPhotos(zone: Zone) {
   return photos;
 }
 
-export default function ZonePanel({ zone, category, list, onCategory, onSelectPlace, onFlyTo, onOpenZone, onClose }: Props) {
+export default function ZonePanel({ zone, category, list, onCategory, onSelectPlace, onFlyTo, onOpenZone, onClose, plans, onOpenPlan, onMakePlan }: Props) {
   const town = zone.townId ? zoneById(zone.townId) : undefined;
   const spots = zone.level === 'town' ? spotsInTown(zone.id) : [];
   const photos = useAreaPhotos(zone);
@@ -70,9 +75,27 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
 
       <div className="card__body">
         <p className="zone-panel__blurb">{zone.blurb}</p>
-        <button className="pill-btn" onClick={onFlyTo}>
-          🧭 Look around in 3D
-        </button>
+        <div className="pill-row">
+          <button className="pill-btn" onClick={onFlyTo}>
+            🧭 Look around in 3D
+          </button>
+          <button className="pill-btn pill-btn--hot" onClick={onMakePlan}>
+            🙋 Make a plan here
+          </button>
+        </div>
+
+        {plans.length > 0 && (
+          <section className="section">
+            <h3 className="section__title">🔥 Who’s going in {zone.townId ? zoneById(zone.townId)?.name : zone.name}</h3>
+            <ul className="plan-list">
+              {plans.slice(0, 3).map((p) => (
+                <li key={p.id}>
+                  <PlanRow plan={p} onOpen={() => onOpenPlan(p)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {spots.length > 0 && (
           <section className="section">

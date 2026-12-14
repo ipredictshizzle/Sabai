@@ -6,16 +6,21 @@ import { getMyLocation, getRoute, googlePlaceUrl, type Route } from '../lib/dire
 import { satellitePhoto } from '../lib/photos';
 import PhotoStrip from './PhotoStrip';
 import TelegramCard from './TelegramCard';
+import { PlanRow } from './PlansSheet';
+import type { Plan } from '../lib/plans';
 
 interface Props {
   place: Place;
   onBack: () => void;
   onRoute: (route: Route | null) => void;
+  plans: Plan[];
+  onOpenPlan: (p: Plan) => void;
+  onMakePlan: () => void;
 }
 
 const prettyUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-export default function PlaceCard({ place, onBack, onRoute }: Props) {
+export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, onMakePlan }: Props) {
   const [routeState, setRouteState] = useState<{ status: 'idle' | 'loading' } | { status: 'done'; route: Route } | { status: 'error'; message: string }>({
     status: 'idle',
   });
@@ -94,6 +99,27 @@ export default function PlaceCard({ place, onBack, onRoute }: Props) {
             </a>
           )}
         </div>
+
+        <button className="go-here" onClick={onMakePlan}>
+          <span className="go-here__emoji">🙋</span>
+          <span>
+            <strong>I’m going here</strong>
+            <small>Make a plan so others can join you</small>
+          </span>
+          <span aria-hidden>›</span>
+        </button>
+        {plans.length > 0 && (
+          <section className="section">
+            <h3 className="section__title">🔥 Who’s going here</h3>
+            <ul className="plan-list">
+              {plans.map((p) => (
+                <li key={p.id}>
+                  <PlanRow plan={p} onOpen={() => onOpenPlan(p)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {routeState.status === 'done' && (
           <p className="route-result">

@@ -1,0 +1,143 @@
+import { useMemo, useState } from 'react';
+import { PHUKET_ZONES, zoneById, type Zone } from '../data/phuketZones';
+import type { Place } from '../lib/places';
+import { createPlan, isoToThaiInput, quickTimes, thaiInputToIso } from '../lib/plans';
+
+interface Props {
+  /** Prefill from where the person was looking. */
+  zone: Zone | null;
+  place: Place | null;
+  onCreated: (planId: string) => void;
+  onClose: () => void;
+}
+
+const IDEAS: { emoji: string; text: string }[] = [
+  { emoji: '🍻', text: 'Drinks' },
+  { emoji: '🍜', text: 'Dinner' },
+  { emoji: '🥊', text: 'Muay Thai session' },
+  { emoji: '🏋️', text: 'Gym session' },
+  { emoji: '🏖️', text: 'Beach day' },
+  { emoji: '🌅', text: 'Sunset' },
+  { emoji: '🛵', text: 'Bike trip' },
+  { emoji: '🎉', text: 'Night out' },
+  { emoji: '☕', text: 'Coffee' },
+];
+
+const TOWNS = PHUKET_ZONES.filter((z) => z.level === 'town');
+
+export default function PlanForm({ zone, place, onCreated, onClose }: Props) {
+  const startTown = zone ? (zone.level === 'town' ? zone : zoneById(zone.townId ?? '')) : undefined;
+  const [townId, setTownId] = useState(startTown?.id ?? 'patong');
+  const [title, setTitle] = useState('');
+  const [details, setDetails] = useState('');
+  const times = useMemo(() => quickTimes(), []);
+  const [when, setWhen] = useState(times[1]?.iso ?? times[0].iso);
+  const [max, setMax] = useState('');
+  const [state, setState] = useState<{ status: 'idle' | 'saving' } | { status: 'error'; message: string }>({ status: 'idle' });
+
+  const where = place?.name ?? (zone && zone.level === 'spot' ? zone.name : null);
+
+  function pickIdea(text: string) {
+    setTitle(where ? `${text} at ${where}` : `${text} in ${zoneById(townId)?.name ?? 'Phuket'}`);
+  }
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const t = title.trim();
+    if (t.length < 3) return setState({ status: 'error', message: 'Give your plan a short title, like “Drinks on Bangla Road”.' });
+    if (new Date(when).getTime() < Date.now() - 15 * 60 * 1000) return setState({ status: 'error', message: 'Pick a time that hasn’t passed yet.' });
+    setState({ status: 'saving' });
+    const spot = zone?.level === 'spot' ? zone : null;
+    const centre = place ? [place.lng, place.lat] : spot ? spot.center : null;
+    try {
+      const id = await createPlan({
+        title: t.slice(0, 80),
+        details: details.trim().slice(0, 500) || undefined,
+        zone_id: townId,
+        category: place?.category ?? null,
+        place_id: place?.id ?? spot?.id ?? null,
+        place_name: where,
+        lng: centre?.[0] ?? null,
+        lat: centre?.[1] ?? null,
+        starts_at: when,
+        max_people: max ? Math.min(100, Math.max(2, Number(max))) : null,
+      });
+      onCreated(id);
+    } catch (err) {
+      setState({ status: 'error', message: (err as Error).message });
+    }
+  }
+
+  return (
+    <div className="modal" role="dialog" aria-label="Make a plan" onClick={onClose}>
+      <form className="modal__card plan-form" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
+        <button type="button" className="card__close" onClick={onClose} aria-label="Close">
+          ×
+        </button>
+        <div className="plan-form__head">
+          <span className="plan-form__badge">🙋 New plan</span>
+          <h2>What are you up to?</h2>
+          <p>Post it and people nearby can join you.{where && <> Meeting at <strong>{where}</strong>.</>}</p>
+        </div>
+
+        <div className="idea-row">
+          {IDEAS.map((i) => (
+            <button type="button" key={i.text} className="idea" onClick={() => pickIdea(i.text)}>
+              {i.emoji} {i.text}
+            </button>
+          ))}
+        </div>
+
+        <label className="field">
+          <span>Title</span>
+          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder="e.g. Drinks on Bangla Road" required />
+        </label>
+
+        <div className="field">
+          <span>When (Thailand time)</span>
+          <div className="time-row">
+            {times.map((t) => (
+              <button type="button" key={t.label} className={`idea ${when === t.iso ? 'is-active' : ''}`} onClick={() => setWhen(t.iso)}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <input type="datetime-local" value={isoToThaiInput(when)} onChange={(e) => e.target.value && setWhen(thaiInputToIso(e.target.value))} required />
+        </div>
+
+        {!where && (
+          <label className="field">
+            <span>Where</span>
+            <select value={townId} onChange={(e) => setTownId(e.target.value)}>
+              {TOWNS.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.emoji} {t.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+
+        <label className="field">
+          <span>
+            Details <em>(optional)</em>
+          </span>
+          <textarea value={details} onChange={(e) => setDetails(e.target.value)} maxLength={500} rows={2} placeholder="Meeting point, what to bring, who it's for…" />
+        </label>
+
+        <label className="field field--inline">
+          <span>
+            Max people <em>(optional)</em>
+          </span>
+          <input type="number" min={2} max={100} inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value)} placeholder="No limit" />
+        </label>
+
+        {state.status === 'error' && <p className="form-error">{state.message}</p>}
+        <button className="btn btn--sunset" type="submit" disabled={state.status === 'saving'}>
+          {state.status === 'saving' ? 'Posting…' : 'Post plan 🚀'}
+        </button>
+        <p className="fine-print">Plans are public. Meet in busy public places and look after each other.</p>
+      </form>
+    </div>
+  );
+}
