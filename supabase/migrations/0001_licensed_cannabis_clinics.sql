@@ -30,4 +30,5 @@ alter table public.licensed_cannabis_clinics enable row level security;
 drop policy if exists "Published licensed clinics are public" on public.licensed_cannabis_clinics;
 create policy "Published licensed clinics are public"
   on public.licensed_cannabis_clinics for select
+  to anon, authenticated
   using (is_published and licence_expires >= current_date);
