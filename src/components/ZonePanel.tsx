@@ -4,6 +4,7 @@ import { distanceKm, type Place } from '../lib/places';
 import { openState } from '../lib/hours';
 import { fetchAreaPhotos, satellitePhoto, type Photo } from '../lib/photos';
 import PhotoStrip from './PhotoStrip';
+import TelegramCard from './TelegramCard';
 
 export type ListState =
   | { status: 'loading' }
@@ -116,6 +117,10 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
         )}
 
         <PlaceList list={list} zone={zone} category={category} onSelectPlace={onSelectPlace} />
+
+        <div className="section">
+          <TelegramCard compact title={`Going out in ${zone.name}? Ask on Telegram`} />
+        </div>
       </div>
     </div>
   );

@@ -13,6 +13,12 @@ npm run dev                   # http://localhost:5173
 
 ## What's built
 
+### Phase 3 (started): accounts and Telegram
+- Sign in with an email link (no password) or Google (shown once Google is enabled in Supabase → Authentication → Providers)
+- Profiles (`profiles` table, created automatically on sign-up) with an editable display name
+- Telegram community / contact (https://t.me/sabaiparadise) in the top bar, welcome screen, every area panel, every place card and the account sheet. The link lives in `src/config/contact.ts`.
+- New "Bike & car rental" category
+
 ### Phase 2: real Phuket places
 - Tap an area → tabs per category (food, nightlife, fitness, temples, viewpoints, beaches, activities)
 - Live places from Mapbox place search: open/closed now (Thai time), weekly hours, address, phone, website
@@ -54,4 +60,5 @@ BASE_PATH=/Sabai/ npx vite build --outDir /tmp/sabai-site
 
 - Mapbox and Supabase keys in `.env.local` are browser-safe public keys; restrict the Mapbox token to the site URL in the Mapbox account.
 - Region photos are loaded live from Wikipedia/Wikimedia Commons.
+- Supabase Auth → URL Configuration: Site URL must be `https://ipredictshizzle.github.io/Sabai/` so sign-in links come back to the app.
 - Reviews, ratings, "Who's going" plans and the "Tonight / This weekend" feed need sign-in (next phase).

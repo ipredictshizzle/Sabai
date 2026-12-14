@@ -4,6 +4,10 @@ import RegionCard from './components/RegionCard';
 import ZonePanel, { type ListState } from './components/ZonePanel';
 import PlaceCard from './components/PlaceCard';
 import Welcome from './components/Welcome';
+import AccountSheet, { Avatar } from './components/AccountSheet';
+import TelegramIcon from './components/TelegramIcon';
+import { TELEGRAM_URL } from './config/contact';
+import { useProfile, useSession } from './lib/auth';
 import type { Region } from './data/regions';
 import type { Category, Zone } from './data/phuketZones';
 import { getZonePlaces, lookupMapPoi, type Place } from './lib/places';
@@ -22,6 +26,9 @@ function seenWelcome() {
 
 export default function App() {
   const [showWelcome, setShowWelcome] = useState(() => !seenWelcome());
+  const [showAccount, setShowAccount] = useState(false);
+  const { session } = useSession();
+  const [profile, setProfile] = useProfile(session?.user.id);
   const closeWelcome = useCallback(() => {
     setShowWelcome(false);
     try {
@@ -142,9 +149,26 @@ export default function App() {
             <span className="crumb-current">Thailand</span>
           )}
         </nav>
-        <button className="help-btn" onClick={() => setShowWelcome(true)} aria-label="How Sabai works">
-          ?
-        </button>
+        <div className="topbar__actions">
+          <a className="icon-btn icon-btn--tg" href={TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label="Sabai on Telegram">
+            <TelegramIcon size={19} />
+          </a>
+          <button className="icon-btn" onClick={() => setShowWelcome(true)} aria-label="How Sabai works">
+            ?
+          </button>
+          {session ? (
+            <button className="icon-btn icon-btn--me" onClick={() => setShowAccount(true)} aria-label="Your account">
+              <Avatar profile={profile} size={38} />
+            </button>
+          ) : (
+            <button className="signin-btn" onClick={() => setShowAccount(true)} aria-label="Sign in">
+              <span className="signin-btn__icon" aria-hidden>
+                👤
+              </span>
+              <span className="signin-btn__text">Sign in</span>
+            </button>
+          )}
+        </div>
       </header>
 
       {!showWelcome && view === 'country' && !region && (
@@ -164,6 +188,7 @@ export default function App() {
         </div>
       )}
       {showWelcome && <Welcome onStart={closeWelcome} />}
+      {showAccount && <AccountSheet session={session} profile={profile} onProfile={setProfile} onClose={() => setShowAccount(false)} />}
 
       {view === 'country' && region && <RegionCard region={region} onVisit={() => visit(region)} onClose={() => setRegion(null)} />}
 

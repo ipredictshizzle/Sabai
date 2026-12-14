@@ -5,6 +5,7 @@ import { openState, weekLines } from '../lib/hours';
 import { getMyLocation, getRoute, googlePlaceUrl, type Route } from '../lib/directions';
 import { satellitePhoto } from '../lib/photos';
 import PhotoStrip from './PhotoStrip';
+import TelegramCard from './TelegramCard';
 
 interface Props {
   place: Place;
@@ -146,6 +147,9 @@ export default function PlaceCard({ place, onBack, onRoute }: Props) {
         <div className="reviews">
           <strong>⭐ Sabai reviews</strong>
           <span>Reviews open when sign-in arrives. Be the first to rate {place.name}.</span>
+        </div>
+        <div className="section">
+          <TelegramCard compact title="Been here? Tell us on Telegram" />
         </div>
         <p className="source-note">
           {place.source === 'mapbox' ? 'Place info © Mapbox. Details can change; check before you go.' : 'Listed by Sabai.'}

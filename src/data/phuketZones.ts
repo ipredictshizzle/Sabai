@@ -13,6 +13,7 @@ export type Category =
   | 'temples'
   | 'fitness'
   | 'beaches'
+  | 'rentals'
   | 'medical-cannabis';
 
 export const CATEGORY_LABELS: Record<Category, string> = {
@@ -23,6 +24,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   temples: '🛕 Temples',
   fitness: '🥊 Fitness',
   beaches: '🏖️ Beaches',
+  rentals: '🛵 Bike & car rental',
   'medical-cannabis': '🌿 Licensed cannabis',
 };
 
@@ -34,6 +36,7 @@ export const CATEGORY_COLORS: Record<Category, string> = {
   temples: '#d99a00',
   viewpoints: '#139aa1',
   beaches: '#2f9fe8',
+  rentals: '#0f9d8a',
   activities: '#3c6df0',
   'medical-cannabis': '#2e9e4f',
 };
@@ -45,6 +48,7 @@ export const CATEGORY_ICONS: Record<Category, string> = {
   temples: '🛕',
   viewpoints: '🌅',
   beaches: '🏖️',
+  rentals: '🛵',
   activities: '🚤',
   'medical-cannabis': '🌿',
 };
@@ -69,22 +73,22 @@ export interface Zone {
   pinAnchor?: 'bottom' | 'top' | 'left' | 'right';
 }
 
-const ALL: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'beaches', 'viewpoints', 'temples', 'medical-cannabis'];
-const INLAND: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'temples', 'viewpoints', 'medical-cannabis'];
+const ALL: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'beaches', 'viewpoints', 'temples', 'rentals', 'medical-cannabis'];
+const INLAND: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'temples', 'viewpoints', 'rentals', 'medical-cannabis'];
 
 export const PHUKET_TOWNS: Zone[] = [
-  { id: 'mai-khao', level: 'town', name: 'Mai Khao', emoji: '✈️', vibes: ['Quiet', 'Beach', 'Plane spotting'], blurb: 'Quiet far north: long empty beach, planes landing overhead and the national park.', center: [98.302, 8.125], radiusKm: 3.2, wiki: ['Mai Khao Beach', 'Sirinat National Park'], categories: ['beaches', 'food', 'activities', 'viewpoints'] },
-  { id: 'thalang', level: 'town', name: 'Thalang', emoji: '🛕', vibes: ['Local', 'Temples', 'Waterfalls'], blurb: 'Local Phuket: markets, temples, waterfalls and the airport side of the island.', center: [98.338, 8.03], radiusKm: 2.4, wiki: ['Thalang district', 'Heroines Monument'], categories: ['food', 'temples', 'activities', 'fitness'], pinAnchor: 'left' },
+  { id: 'mai-khao', level: 'town', name: 'Mai Khao', emoji: '✈️', vibes: ['Quiet', 'Beach', 'Plane spotting'], blurb: 'Quiet far north: long empty beach, planes landing overhead and the national park.', center: [98.302, 8.125], radiusKm: 3.2, wiki: ['Mai Khao Beach', 'Sirinat National Park'], categories: ['beaches', 'food', 'activities', 'viewpoints', 'rentals'] },
+  { id: 'thalang', level: 'town', name: 'Thalang', emoji: '🛕', vibes: ['Local', 'Temples', 'Waterfalls'], blurb: 'Local Phuket: markets, temples, waterfalls and the airport side of the island.', center: [98.338, 8.03], radiusKm: 2.4, wiki: ['Thalang district', 'Heroines Monument'], categories: ['food', 'temples', 'activities', 'fitness', 'rentals'], pinAnchor: 'left' },
   { id: 'bang-tao', level: 'town', name: 'Bang Tao', emoji: '🏝️', vibes: ['Beach clubs', 'Foodie', 'Gyms'], blurb: 'Cherngtalay, Laguna and Boat Avenue: beach clubs, good restaurants and gyms.', center: [98.3, 8.0], radiusKm: 2.1, wiki: ['Bang Tao Beach', 'Laguna Phuket'], categories: ALL },
-  { id: 'kamala', level: 'town', name: 'Kamala', emoji: '🌅', vibes: ['Chilled', 'Sunsets', 'Seafood'], blurb: 'Relaxed beach town north of Patong with seafood and sunset bars.', center: [98.286, 7.952], radiusKm: 1.5, wiki: ['Kamala Beach'], categories: ['beaches', 'food', 'nightlife', 'activities', 'fitness', 'medical-cannabis'] },
+  { id: 'kamala', level: 'town', name: 'Kamala', emoji: '🌅', vibes: ['Chilled', 'Sunsets', 'Seafood'], blurb: 'Relaxed beach town north of Patong with seafood and sunset bars.', center: [98.286, 7.952], radiusKm: 1.5, wiki: ['Kamala Beach'], categories: ['beaches', 'food', 'nightlife', 'activities', 'fitness', 'rentals', 'medical-cannabis'] },
   { id: 'patong', level: 'town', name: 'Patong', emoji: '🎉', vibes: ['Party', 'Beach', 'Fight nights'], blurb: 'The party town: Bangla Road, the busiest beach and Muay Thai fight nights.', center: [98.3, 7.895], radiusKm: 1.9, wiki: ['Patong', 'Patong Beach'], categories: ALL, pinAnchor: 'right' },
   { id: 'kathu', level: 'town', name: 'Kathu', emoji: '🌿', vibes: ['Green', 'Waterfall', 'Golf'], blurb: 'Green inland valley between Patong and Phuket Town, with a waterfall and golf.', center: [98.334, 7.912], radiusKm: 1.7, wiki: ['Kathu district'], categories: INLAND, pinAnchor: 'bottom' },
   { id: 'phuket-town', level: 'town', name: 'Phuket Town', emoji: '🏮', vibes: ['Old Town', 'Cafés', 'Night markets'], blurb: 'Colourful Old Town streets, cafés, night markets and Khao Rang viewpoint.', center: [98.385, 7.884], radiusKm: 2.2, wiki: ['Phuket City', 'Phuket Old Town'], categories: INLAND, pinAnchor: 'top' },
-  { id: 'karon', level: 'town', name: 'Karon', emoji: '🌊', vibes: ['Big beach', 'Families', 'Relaxed'], blurb: 'Big, calm beach with family-friendly bars and restaurants.', center: [98.298, 7.845], radiusKm: 1.4, wiki: ['Karon Beach'], categories: ['beaches', 'food', 'nightlife', 'activities', 'fitness', 'medical-cannabis'], pinAnchor: 'right' },
-  { id: 'kata', level: 'town', name: 'Kata', emoji: '🏄', vibes: ['Surf', 'Beach bars', 'Laid-back'], blurb: 'Surf in low season, Kata Noi and laid-back beach bars.', center: [98.299, 7.817], radiusKm: 1.1, wiki: ['Kata Beach', 'Kata Noi Beach'], categories: ['beaches', 'food', 'nightlife', 'activities', 'viewpoints'], pinAnchor: 'right' },
+  { id: 'karon', level: 'town', name: 'Karon', emoji: '🌊', vibes: ['Big beach', 'Families', 'Relaxed'], blurb: 'Big, calm beach with family-friendly bars and restaurants.', center: [98.298, 7.845], radiusKm: 1.4, wiki: ['Karon Beach'], categories: ['beaches', 'food', 'nightlife', 'activities', 'fitness', 'rentals', 'medical-cannabis'], pinAnchor: 'right' },
+  { id: 'kata', level: 'town', name: 'Kata', emoji: '🏄', vibes: ['Surf', 'Beach bars', 'Laid-back'], blurb: 'Surf in low season, Kata Noi and laid-back beach bars.', center: [98.299, 7.817], radiusKm: 1.1, wiki: ['Kata Beach', 'Kata Noi Beach'], categories: ['beaches', 'food', 'nightlife', 'activities', 'viewpoints', 'rentals'], pinAnchor: 'right' },
   { id: 'chalong', level: 'town', name: 'Chalong', emoji: '🥊', vibes: ['Muay Thai', 'Big Buddha', 'Boats'], blurb: 'Fitness Street, Wat Chalong, the Big Buddha and boats from Chalong Pier.', center: [98.337, 7.842], radiusKm: 2.2, wiki: ['Wat Chalong', 'Big Buddha (Phuket)', 'Chalong Bay'], categories: ALL, pinAnchor: 'top' },
-  { id: 'rawai', level: 'town', name: 'Rawai', emoji: '🦐', vibes: ['Seafood', 'Islands', 'Sunsets'], blurb: 'Seafood market, longtail boats, expat cafés and Promthep Cape sunsets.', center: [98.326, 7.772], radiusKm: 1.4, wiki: ['Rawai Beach', 'Laem Phromthep'], categories: ['food', 'activities', 'viewpoints', 'beaches', 'fitness', 'nightlife', 'medical-cannabis'], pinAnchor: 'left' },
-  { id: 'nai-harn', level: 'town', name: 'Nai Harn', emoji: '🏊', vibes: ['Locals’ beach', 'Lake', 'Calm'], blurb: 'Locals’ favourite beach and lake loop in the south.', center: [98.302, 7.778], radiusKm: 0.9, wiki: ['Nai Harn Beach'], categories: ['beaches', 'food', 'fitness', 'viewpoints'], pinAnchor: 'top' },
+  { id: 'rawai', level: 'town', name: 'Rawai', emoji: '🦐', vibes: ['Seafood', 'Islands', 'Sunsets'], blurb: 'Seafood market, longtail boats, expat cafés and Promthep Cape sunsets.', center: [98.326, 7.772], radiusKm: 1.4, wiki: ['Rawai Beach', 'Laem Phromthep'], categories: ['food', 'activities', 'viewpoints', 'beaches', 'fitness', 'nightlife', 'rentals', 'medical-cannabis'], pinAnchor: 'left' },
+  { id: 'nai-harn', level: 'town', name: 'Nai Harn', emoji: '🏊', vibes: ['Locals’ beach', 'Lake', 'Calm'], blurb: 'Locals’ favourite beach and lake loop in the south.', center: [98.302, 7.778], radiusKm: 0.9, wiki: ['Nai Harn Beach'], categories: ['beaches', 'food', 'fitness', 'viewpoints', 'rentals'], pinAnchor: 'top' },
 ];
 
 export const PHUKET_SPOTS: Zone[] = [

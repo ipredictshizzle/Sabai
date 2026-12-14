@@ -1,3 +1,5 @@
+import TelegramCard from './TelegramCard';
+
 interface Props {
   onStart: () => void;
 }
@@ -18,6 +20,7 @@ export default function Welcome({ onStart }: Props) {
           Sabai<span>.</span>
         </div>
         <p className="welcome__tagline">Find things to do in Thailand, and people to do them with.</p>
+        <p className="welcome__motto">Explore · Relax · Enjoy Thailand</p>
         <ol className="welcome__steps">
           {STEPS.map((s, i) => (
             <li key={s.title} style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
@@ -32,6 +35,7 @@ export default function Welcome({ onStart }: Props) {
         <button className="btn btn--sunset" onClick={onStart}>
           Start exploring →
         </button>
+        <TelegramCard compact title="Join our Telegram community" />
       </div>
     </div>
   );

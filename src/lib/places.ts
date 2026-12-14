@@ -16,6 +16,7 @@ export const MAPBOX_CATEGORIES: Partial<Record<Category, string[]>> = {
   temples: ['buddhist_temple'],
   viewpoints: ['viewpoint'],
   beaches: ['beach'],
+  rentals: ['car_rental', 'bike_rental', 'boat_rental'],
   activities: ['tourist_attraction', 'tours', 'market'],
   // 'medical-cannabis' is deliberately NOT here: it comes only from Sabai's verified list.
 };
@@ -67,6 +68,14 @@ function describe(cats: string[] = []): string {
   return cats.find((c) => !GENERIC.has(c)) ?? cats[0] ?? '';
 }
 
+/** Mapbox calls most scooter shops "car rental"; name them by what they rent. */
+function rentalKind(name: string, kind: string): string {
+  if (!/rental/i.test(kind)) return kind;
+  if (/motor|bike|scooter|moto/i.test(name)) return 'Motorbike rental';
+  if (/jet ?ski|boat|yacht|speedboat/i.test(name)) return 'Boat & jet ski rental';
+  return kind;
+}
+
 const cache = new Map<string, Promise<Place[]>>();
 
 async function fetchCategory(mapboxId: string, zone: Zone, category: Category): Promise<Place[]> {
@@ -88,7 +97,7 @@ function toPlace(f: MapboxFeature, category: Category): Place {
     id: f.properties.mapbox_id,
     name: f.properties.name,
     category,
-    kind: describe(f.properties.poi_category),
+    kind: rentalKind(f.properties.name, describe(f.properties.poi_category)),
     lng: f.geometry.coordinates[0],
     lat: f.geometry.coordinates[1],
     address: f.properties.full_address ?? f.properties.address,
@@ -124,6 +133,7 @@ function guessCategory(cats: string[] = []): Category | null {
   if (/temple|shrine|worship/.test(s)) return 'temples';
   if (/viewpoint/.test(s)) return 'viewpoints';
   if (/beach/.test(s)) return 'beaches';
+  if (/rental/.test(s)) return 'rentals';
   if (/restaurant|cafe|coffee|food|bakery|dessert/.test(s)) return 'food';
   return 'activities';
 }
