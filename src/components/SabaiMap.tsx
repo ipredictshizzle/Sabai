@@ -45,6 +45,12 @@ function isSmallScreen() {
   return window.innerWidth < 700;
 }
 
+/** Thailand plus a margin of sea and neighbouring land. */
+const THAILAND_BOUNDS: [[number, number], [number, number]] = [
+  [95.0, 3.5],
+  [108.0, 22.5],
+];
+
 const NO_PADDING = { top: 0, bottom: 0, left: 0, right: 0 };
 
 /** On phones the bottom sheet covers the lower half: keep what we fly to in the visible part. */
@@ -53,7 +59,7 @@ function sheetPadding() {
 }
 
 function countryCamera() {
-  return { ...THAILAND_CAMERA, zoom: isSmallScreen() ? THAILAND_CAMERA.zoom - 0.8 : THAILAND_CAMERA.zoom };
+  return isSmallScreen() ? { ...THAILAND_CAMERA, center: [100.1, 12.9] as [number, number], zoom: THAILAND_CAMERA.zoom - 0.6 } : THAILAND_CAMERA;
 }
 
 const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick }, ref) {
@@ -127,8 +133,12 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     const map = new mapboxgl.Map({
       container: container.current,
       style: 'mapbox://styles/mapbox/standard',
-      projection: 'globe',
+      // Flat (Mercator) 3D map: the globe view ignores the Thailand-only bounds.
+      projection: 'mercator',
       ...countryCamera(),
+      // Thailand only: you can pan, zoom, tilt and rotate, but not leave the country.
+      maxBounds: THAILAND_BOUNDS,
+      minZoom: isSmallScreen() ? 4.6 : 4.9,
       antialias: true,
       attributionControl: true,
     });
@@ -172,6 +182,33 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
         },
       });
 
+      // Everything outside Thailand fades back, so the country stands out.
+      const base = import.meta.env.BASE_URL;
+      map.addSource('outside', { type: 'geojson', data: `${base}data/outside-thailand.geojson` });
+      map.addSource('thailand', { type: 'geojson', data: `${base}data/thailand-outline.geojson` });
+      map.addLayer({
+        id: 'outside-mask',
+        type: 'fill',
+        source: 'outside',
+        slot: 'top',
+        paint: {
+          'fill-color': '#0d1630',
+          'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.78, 8.5, 0.45, 10.5, 0],
+          'fill-emissive-strength': 1,
+        },
+      });
+      map.addLayer({
+        id: 'thailand-outline',
+        type: 'line',
+        source: 'thailand',
+        slot: 'top',
+        paint: {
+          'line-color': '#ffffff',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.6, 9, 2.5],
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.9, 11, 0],
+          'line-emissive-strength': 1,
+        },
+      });
       map.addLayer({
         id: 'province-lines',
         type: 'line',
@@ -414,8 +451,9 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     map.setFilter('regions-line', inPhuket ? ['==', ['get', 'id'], 'phuket'] : null);
     for (const id of ['towns-fill', 'towns-line', 'spots-fill', 'spots-line']) map.setLayoutProperty(id, 'visibility', inPhuket ? 'visible' : 'none');
     map.setConfigProperty('basemap', 'showPointOfInterestLabels', inPhuket);
-    // Sabai's own town/spot labels replace the basemap's place names inside Phuket.
-    map.setConfigProperty('basemap', 'showPlaceLabels', !inPhuket);
+    // Sabai's own pins replace the basemap's place names (and hide neighbouring countries' cities).
+    map.setConfigProperty('basemap', 'showPlaceLabels', false);
+    map.setConfigProperty('basemap', 'showRoadLabels', inPhuket);
     for (const id of ['places-dot', 'places-label', 'route-line']) map.setLayoutProperty(id, 'visibility', inPhuket ? 'visible' : 'none');
     regionMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? 'none' : ''));
     updateZoneLabels(map);
