@@ -8,6 +8,7 @@ import type { SabaiEvent } from '../events';
 import { ENGLAND_CITIES, ENGLAND_EVENTS, ENGLAND_REGIONS } from './england';
 import { SCOTWALES_CITIES, SCOTWALES_EVENTS, SCOTWALES_REGIONS } from './scotwales';
 import { POLAND_CITIES, POLAND_EVENTS, POLAND_REGIONS } from './poland';
+import { NETHERLANDS_CITIES, NETHERLANDS_EVENTS, NETHERLANDS_REGIONS } from './netherlands';
 import { UAE_CITIES, UAE_EVENTS, UAE_REGIONS } from './uae';
 import { USA_CITIES, USA_EVENTS, USA_REGIONS } from './usa';
 
@@ -15,6 +16,7 @@ const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
   { cities: ENGLAND_CITIES, regions: ENGLAND_REGIONS, events: ENGLAND_EVENTS },
   { cities: SCOTWALES_CITIES, regions: SCOTWALES_REGIONS, events: SCOTWALES_EVENTS },
   { cities: POLAND_CITIES, regions: POLAND_REGIONS, events: POLAND_EVENTS },
+  { cities: NETHERLANDS_CITIES, regions: NETHERLANDS_REGIONS, events: NETHERLANDS_EVENTS },
   { cities: UAE_CITIES, regions: UAE_REGIONS, events: UAE_EVENTS },
   { cities: USA_CITIES, regions: USA_REGIONS, events: USA_EVENTS },
 ];

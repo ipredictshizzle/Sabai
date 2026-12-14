@@ -184,7 +184,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Pierogi, vodka, old towns, Baltic beaches and great-value nightlife',
   },
   {
-    id: 'netherlands', name: 'Netherlands', flag: '🇳🇱', at: [5.3, 52.2], tier: 3,
+    id: 'netherlands', name: 'Netherlands', flag: '🇳🇱', at: [5.3, 52.2], tier: 2, live: true,
     topPlaces: ['Amsterdam', 'Rotterdam', 'Utrecht', 'The Hague'],
     mustSee: ['Amsterdam canals', 'Rijksmuseum', 'Keukenhof tulips', 'Windmills of Kinderdijk'],
     bestTime: 'April – May (tulips), June – August', money: 'Euro (€)', language: 'Dutch',
