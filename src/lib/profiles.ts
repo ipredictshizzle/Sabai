@@ -7,7 +7,7 @@ export interface FullProfile extends Profile {
   bio: string | null;
   home_country: string | null;
   here_until: string | null; // yyyy-mm-dd
-  instagram: string | null;
+  username: string | null;
   created_at: string;
 }
 
@@ -25,7 +25,7 @@ export interface ProfileEdit {
   bio: string | null;
   home_country: string | null;
   here_until: string | null;
-  instagram: string | null;
+  username: string | null;
 }
 
 const HOUR = 3600_000;
@@ -34,7 +34,7 @@ export async function fetchProfile(id: string): Promise<FullProfile | null> {
   if (!supabase) return null;
   const { data } = await supabase
     .from('profiles')
-    .select('id,display_name,avatar_url,bio,home_country,here_until,instagram,created_at')
+    .select('id,display_name,avatar_url,bio,home_country,here_until,username,created_at')
     .eq('id', id)
     .maybeSingle();
   return (data as FullProfile | null) ?? null;
@@ -56,20 +56,13 @@ export async function fetchProfilePlans(id: string): Promise<ProfilePlan[]> {
     .sort((a, b) => a.starts_at.localeCompare(b.starts_at));
 }
 
-/** "@name", "instagram.com/name" or a full link → "name" (or null if it isn't a valid handle). */
-export function cleanInstagram(raw: string): string | null {
-  const v = raw
-    .trim()
-    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
-    .replace(/^@/, '')
-    .replace(/[/?#].*$/, '');
-  return /^[A-Za-z0-9._]{1,30}$/.test(v) ? v : null;
-}
-
 export async function updateProfile(userId: string, edit: ProfileEdit) {
   if (!supabase) throw new Error('Profiles are not available right now.');
   const { error } = await supabase.from('profiles').update(edit).eq('id', userId);
-  if (error) throw new Error('Could not save your profile. Please try again.');
+  if (error) {
+    if (/duplicate|unique/i.test(error.message)) throw new Error('That @username is taken. Try another one.');
+    throw new Error('Could not save your profile. Please try again.');
+  }
 }
 
 /** Shrink a photo to a 512px square WebP in the browser, so uploads are small and fast. */

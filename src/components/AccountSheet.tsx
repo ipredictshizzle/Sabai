@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { getAuthProviders, sendEmailLink, signInWithGoogle, signOut, updateDisplayName, type Profile } from '../lib/auth';
 import TelegramCard from './TelegramCard';
+import TelegramJoin from './TelegramJoin';
 
 interface Props {
   session: Session | null;
@@ -23,6 +24,9 @@ export default function AccountSheet({ session, profile, onProfile, onClose, rea
         </button>
         {session ? <SignedIn session={session} profile={profile} onProfile={onProfile} onOpenProfile={onOpenProfile} /> : <SignIn reason={reason} />}
         <TelegramCard />
+        <div className="account__qr">
+          <TelegramJoin small label="Show Telegram QR code" />
+        </div>
       </div>
     </div>
   );
@@ -152,7 +156,7 @@ function SignedIn({ session, profile, onProfile, onOpenProfile }: { session: Ses
         </button>
       </form>
       {saved !== 'idle' && saved !== 'saving' && saved !== 'saved' && <p className="form-error">{saved}</p>}
-      <p className="account__soon">🙌 You can now post plans and join other people’s. Tap “Tonight in Phuket” on the map.</p>
+      <p className="account__soon">🙌 Post plans, add friends and chat: tap 💬 at the top.</p>
       <button className="link-btn" onClick={() => signOut()}>
         Sign out
       </button>

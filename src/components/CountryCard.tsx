@@ -1,9 +1,20 @@
 import type { Country } from '../data/countries';
 import { COUNTRIES } from '../data/countries';
+import { useEffect, useState } from 'react';
 import { TELEGRAM_URL } from '../config/contact';
+import { fetchPlacePhotos } from '../lib/photos';
 
 /** Quick facts for a country on the globe. Thailand is live; the rest are coming soon. */
 export default function CountryCard({ country: c, onEnter, onClose }: { country: Country; onEnter: () => void; onClose: () => void }) {
+  const [photos, setPhotos] = useState<{ place: string; src: string }[]>([]);
+  useEffect(() => {
+    let live = true;
+    setPhotos([]);
+    fetchPlacePhotos(c.topPlaces).then((p) => live && setPhotos(p));
+    return () => {
+      live = false;
+    };
+  }, [c]);
   return (
     <div className="card sheet country-card" role="dialog" aria-label={c.name}>
       <button className="card__close" onClick={onClose} aria-label="Close">
@@ -15,6 +26,16 @@ export default function CountryCard({ country: c, onEnter, onClose }: { country:
         <h2>{c.name}</h2>
         <p>{c.knownFor}</p>
       </div>
+      {photos.length > 0 && (
+        <div className="country-photos" role="list" aria-label={`Photos of ${c.name}`}>
+          {photos.map((p) => (
+            <figure key={p.place} role="listitem">
+              <img src={p.src} alt={p.place} loading="lazy" />
+              <figcaption>{p.place}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       <div className="card__body">
         {c.live ? (
           <button className="btn btn--sunset country-card__cta" onClick={onEnter}>

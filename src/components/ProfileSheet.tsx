@@ -1,27 +1,39 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Profile } from '../lib/auth';
-import { cleanInstagram, fetchProfile, fetchProfilePlans, hereLabel, profileUrl, updateProfile, uploadAvatar, type FullProfile, type ProfilePlan } from '../lib/profiles';
+import { fetchProfile, fetchProfilePlans, hereLabel, profileUrl, updateProfile, uploadAvatar, type FullProfile, type ProfilePlan } from '../lib/profiles';
+import { answerRequest, blockUser, cleanUsername, myFriendCode, prettyCode, relationTo, removeFriend, sendFriendRequest, unblockUser } from '../lib/social';
+import { startDm } from '../lib/chat';
+import { fetchPosts, type Post } from '../lib/posts';
+import type { Social } from '../lib/useSocial';
 import { whenLabel } from '../lib/plans';
 import { zoneById } from '../data/phuketZones';
 import { ORIGIN_NAMES, originFlag } from '../data/origins';
 import { Avatar } from './AccountSheet';
+import TelegramJoin from './TelegramJoin';
 import { TELEGRAM_URL } from '../config/contact';
 
 interface Props {
   profileId: string;
   userId: string | null;
+  social: Social;
   onClose: () => void;
   onOpenPlan: (planId: string) => void;
+  /** Open a chat (after "Message"). */
+  onOpenChat: (conversationId: string) => void;
+  onOpenPost: (post: Post) => void;
+  onNeedSignIn: (reason: string) => void;
   /** Your own profile changed (name or photo), so the top bar can update. */
   onSaved?: (p: Profile) => void;
 }
 
-/** Anyone's public profile; your own has an "Edit profile" button. */
-export default function ProfileSheet({ profileId, userId, onClose, onOpenPlan, onSaved }: Props) {
+/** Anyone's public profile; your own has "Edit profile", your @username and friend code. */
+export default function ProfileSheet({ profileId, userId, social, onClose, onOpenPlan, onOpenChat, onOpenPost, onNeedSignIn, onSaved }: Props) {
   const [profile, setProfile] = useState<FullProfile | null | 'loading'>('loading');
   const [plans, setPlans] = useState<ProfilePlan[]>([]);
+  const [posts, setPosts] = useState<Post[]>([]);
   const [editing, setEditing] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [code, setCode] = useState<string | null>(null);
   const mine = userId === profileId;
 
   useEffect(() => {
@@ -29,10 +41,27 @@ export default function ProfileSheet({ profileId, userId, onClose, onOpenPlan, o
     setProfile('loading');
     fetchProfile(profileId).then((p) => !cancelled && setProfile(p));
     fetchProfilePlans(profileId).then((p) => !cancelled && setPlans(p));
+    fetchPosts({ me: userId, author: profileId, limit: 12 })
+      .then((p) => !cancelled && setPosts(p))
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [profileId]);
+  }, [profileId, userId]);
+
+  useEffect(() => {
+    if (mine) myFriendCode().then(setCode);
+  }, [mine]);
+
+  async function copy(text: string, what: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(what);
+      window.setTimeout(() => setCopied(null), 2000);
+    } catch {
+      /* blocked */
+    }
+  }
 
   async function share() {
     const url = profileUrl(profileId);
@@ -45,13 +74,7 @@ export default function ProfileSheet({ profileId, userId, onClose, onOpenPlan, o
         /* cancelled */
       }
     }
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* blocked */
-    }
+    copy(url, 'link');
   }
 
   return (
@@ -79,6 +102,11 @@ export default function ProfileSheet({ profileId, userId, onClose, onOpenPlan, o
             <div className="profile__hero">
               <Avatar profile={profile} size={96} />
               <h2>{profile.display_name}</h2>
+              {profile.username && (
+                <button className="profile__handle" onClick={() => copy(`@${profile.username}`, 'handle')} title="Copy @username">
+                  @{profile.username} {copied === 'handle' ? '✓ copied' : ''}
+                </button>
+              )}
               <div className="profile__chips">
                 {profile.home_country && (
                   <span className="chip-soft">
@@ -88,26 +116,69 @@ export default function ProfileSheet({ profileId, userId, onClose, onOpenPlan, o
                 {hereLabel(profile.here_until) && <span className="chip-soft chip-soft--sun">🏝️ {hereLabel(profile.here_until)}</span>}
               </div>
               {profile.bio && <p className="profile__bio">{profile.bio}</p>}
-              {profile.instagram && (
-                <a className="profile__ig" href={`https://instagram.com/${profile.instagram}`} target="_blank" rel="noreferrer">
-                  📸 @{profile.instagram}
-                </a>
-              )}
-              {mine && !profile.bio && !profile.home_country && (
-                <p className="profile__nudge">Add a photo, where you’re from and how long you’re here, so people know who they’re meeting.</p>
+              {mine && (!profile.username || !profile.home_country) && (
+                <p className="profile__nudge">Pick an @username and add where you’re from, so friends can find you.</p>
               )}
             </div>
 
-            <div className="profile__actions">
-              {mine && (
+            {mine ? (
+              <div className="profile__actions">
+                <div className="add-me">
+                  <span className="add-me__title">👋 How friends add you</span>
+                  <div className="add-me__row">
+                    <span>
+                      <small>Username</small>
+                      <strong>{profile.username ? `@${profile.username}` : 'Not set yet'}</strong>
+                    </span>
+                    {profile.username && (
+                      <button className="mini-btn" onClick={() => copy(`@${profile.username}`, 'handle2')}>
+                        {copied === 'handle2' ? '✓' : 'Copy'}
+                      </button>
+                    )}
+                  </div>
+                  <div className="add-me__row">
+                    <span>
+                      <small>Friend code</small>
+                      <strong className="add-me__code">{code ? prettyCode(code) : '…'}</strong>
+                    </span>
+                    {code && (
+                      <button className="mini-btn" onClick={() => copy(code, 'code')}>
+                        {copied === 'code' ? '✓' : 'Copy'}
+                      </button>
+                    )}
+                  </div>
+                </div>
                 <button className="btn btn--sunset" onClick={() => setEditing(true)}>
                   ✏️ Edit profile
                 </button>
-              )}
-              <button className="share-btn" onClick={share}>
-                {copied ? '✓ Link copied' : '🔗 Share profile'}
-              </button>
-            </div>
+                <button className="share-btn" onClick={share}>
+                  {copied === 'link' ? '✓ Link copied' : '🔗 Share my profile'}
+                </button>
+              </div>
+            ) : (
+              <FriendButtons
+                other={profile}
+                userId={userId}
+                social={social}
+                onOpenChat={onOpenChat}
+                onNeedSignIn={onNeedSignIn}
+                share={share}
+                copied={copied === 'link'}
+              />
+            )}
+
+            {posts.length > 0 && (
+              <section className="section">
+                <h3 className="section__title">📸 Photos</h3>
+                <div className="photo-grid">
+                  {posts.map((p) => (
+                    <button key={p.id} onClick={() => onOpenPost(p)} aria-label={p.caption ?? 'Photo'}>
+                      <img src={p.image_url} alt="" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <section className="section">
               <h3 className="section__title">🙌 {mine ? 'Your plans' : 'Going to'}</h3>
@@ -134,6 +205,8 @@ export default function ProfileSheet({ profileId, userId, onClose, onOpenPlan, o
               )}
             </section>
 
+            <TelegramJoin />
+
             {!mine && (
               <p className="fine-print">
                 Meet in busy public places. Problem with this person?{' '}
@@ -150,12 +223,161 @@ export default function ProfileSheet({ profileId, userId, onClose, onOpenPlan, o
   );
 }
 
+function FriendButtons({
+  other,
+  userId,
+  social,
+  onOpenChat,
+  onNeedSignIn,
+  share,
+  copied,
+}: {
+  other: FullProfile;
+  userId: string | null;
+  social: Social;
+  onOpenChat: (id: string) => void;
+  onNeedSignIn: (reason: string) => void;
+  share: () => void;
+  copied: boolean;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [note, setNote] = useState('');
+  const [writing, setWriting] = useState(false);
+  const { relation, request } = userId ? relationTo(social.requests, social.blocked, userId, other.id) : { relation: 'none' as const, request: null };
+
+  async function act(fn: () => Promise<unknown>) {
+    setBusy(true);
+    setError(null);
+    try {
+      await fn();
+      await social.refresh();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function message() {
+    setBusy(true);
+    try {
+      onOpenChat(await startDm(other.id));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const shareBtn = (
+    <button className="share-btn" onClick={share}>
+      {copied ? '✓ Link copied' : '🔗 Share profile'}
+    </button>
+  );
+
+  if (!userId)
+    return (
+      <div className="profile__actions">
+        <button className="btn btn--sunset" onClick={() => onNeedSignIn('Sign in to add friends and chat.')}>
+          ➕ Add friend
+        </button>
+        {shareBtn}
+      </div>
+    );
+
+  return (
+    <div className="profile__actions">
+      {relation === 'friends' && (
+        <>
+          <span className="friends-tag">✓ Friends</span>
+          <button className="btn btn--sunset" disabled={busy} onClick={message}>
+            💬 Message
+          </button>
+        </>
+      )}
+      {relation === 'none' &&
+        (writing ? (
+          <div className="request-note">
+            <textarea maxLength={200} rows={2} placeholder={`Say hi to ${other.display_name} (optional)`} value={note} onChange={(e) => setNote(e.target.value)} />
+            <button className="btn btn--sunset" disabled={busy} onClick={() => act(() => sendFriendRequest(other.id, note)).then(() => setWriting(false))}>
+              {busy ? 'Sending…' : 'Send friend request'}
+            </button>
+          </div>
+        ) : (
+          <button className="btn btn--sunset" onClick={() => setWriting(true)}>
+            ➕ Add friend
+          </button>
+        ))}
+      {relation === 'sent' && request && (
+        <>
+          <span className="friends-tag friends-tag--wait">⏳ Friend request sent</span>
+          {request.reply && (
+            <p className="request-reply">
+              <strong>{other.display_name} replied:</strong> {request.reply}
+            </p>
+          )}
+          <button className="link-btn" disabled={busy} onClick={() => act(() => removeFriend(request.id))}>
+            Cancel request
+          </button>
+        </>
+      )}
+      {relation === 'received' && request && (
+        <>
+          {request.message && <p className="request-reply">“{request.message}”</p>}
+          <div className="two-btns">
+            <button className="btn btn--sunset" disabled={busy} onClick={() => act(() => answerRequest(request.id, true))}>
+              ✓ Accept
+            </button>
+            <button className="btn btn--ghost" disabled={busy} onClick={() => act(() => answerRequest(request.id, false))}>
+              Decline
+            </button>
+          </div>
+        </>
+      )}
+      {relation === 'blocked' && (
+        <>
+          <span className="friends-tag friends-tag--blocked">🚫 You blocked {other.display_name}</span>
+          <button className="link-btn" disabled={busy} onClick={() => act(() => unblockUser(other.id))}>
+            Unblock
+          </button>
+        </>
+      )}
+      {error && <p className="form-error">{error}</p>}
+      {shareBtn}
+      {relation !== 'blocked' && (
+        <div className="profile__danger">
+          {relation === 'friends' && request && (
+            <button
+              className="link-btn"
+              disabled={busy}
+              onClick={() => window.confirm(`Remove ${other.display_name} from your friends?`) && act(() => removeFriend(request.id))}
+            >
+              Unfriend
+            </button>
+          )}
+          <button
+            className="link-btn link-btn--danger"
+            disabled={busy}
+            onClick={() =>
+              window.confirm(`Block ${other.display_name}? They won’t be able to message you or send you friend requests.`) &&
+              act(() => blockUser(userId, other.id, social.requests))
+            }
+          >
+            Block
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onCancel: () => void; onSaved: (p: FullProfile) => void }) {
   const [name, setName] = useState(profile.display_name);
+  const [handle, setHandle] = useState(profile.username ?? '');
   const [from, setFrom] = useState(profile.home_country ?? '');
   const [until, setUntil] = useState(profile.here_until ?? '');
   const [bio, setBio] = useState(profile.bio ?? '');
-  const [ig, setIg] = useState(profile.instagram ?? '');
   const [photo, setPhoto] = useState(profile.avatar_url);
   const [busy, setBusy] = useState<'idle' | 'photo' | 'saving'>('idle');
   const [error, setError] = useState<string | null>(null);
@@ -181,14 +403,14 @@ function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onC
     e.preventDefault();
     const display_name = name.trim().slice(0, 40);
     if (!display_name) return setError('Please add your name.');
-    const instagram = ig.trim() ? cleanInstagram(ig) : null;
-    if (ig.trim() && !instagram) return setError('That Instagram name doesn’t look right. Use letters, numbers, dots or underscores.');
+    const username = handle.trim() ? cleanUsername(handle) : null;
+    if (handle.trim() && !username) return setError('Usernames are 3–20 letters, numbers or underscores (no spaces).');
     const edit = {
       display_name,
+      username,
       bio: bio.trim().slice(0, 300) || null,
       home_country: from.trim().slice(0, 60) || null,
       here_until: until || null,
-      instagram,
     };
     setBusy('saving');
     setError(null);
@@ -215,6 +437,21 @@ function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onC
       <label htmlFor="pe-name">Name</label>
       <input id="pe-name" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} required />
 
+      <label htmlFor="pe-handle">Username (how friends find you)</label>
+      <div className="handle-input">
+        <span>@</span>
+        <input
+          id="pe-handle"
+          maxLength={21}
+          placeholder="yourname"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          value={handle}
+          onChange={(e) => setHandle(e.target.value.replace(/^@/, '').toLowerCase().replace(/[^a-z0-9_]/g, ''))}
+        />
+      </div>
+
       <label htmlFor="pe-from">Where are you from?</label>
       <input id="pe-from" list="pe-origins" maxLength={60} placeholder="e.g. England" value={from} onChange={(e) => setFrom(e.target.value)} />
       <datalist id="pe-origins">
@@ -237,9 +474,6 @@ function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onC
       <textarea id="pe-bio" maxLength={300} rows={3} placeholder="Into Muay Thai, sunsets and finding the best khao soi…" value={bio} onChange={(e) => setBio(e.target.value)} />
       <small className="profile-edit__count">{bio.length}/300</small>
 
-      <label htmlFor="pe-ig">Instagram (optional)</label>
-      <input id="pe-ig" maxLength={60} placeholder="@yourname" value={ig} onChange={(e) => setIg(e.target.value)} />
-
       {error && <p className="form-error">{error}</p>}
       <button className="btn btn--sunset" type="submit" disabled={busy !== 'idle'}>
         {busy === 'saving' ? 'Saving…' : 'Save profile'}
@@ -247,6 +481,7 @@ function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onC
       <button type="button" className="link-btn" onClick={onCancel}>
         Cancel
       </button>
+      <TelegramJoin small label="Join Sabai Paradise on Telegram" />
       <p className="fine-print">Your profile is public: anyone on Sabai can see it. Don’t add your phone number or address.</p>
     </form>
   );

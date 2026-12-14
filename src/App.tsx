@@ -16,6 +16,9 @@ import PlaceCard from './components/PlaceCard';
 import Welcome from './components/Welcome';
 import AccountSheet, { Avatar } from './components/AccountSheet';
 import ProfileSheet from './components/ProfileSheet';
+import SocialHub, { PostCard, type HubTab } from './components/SocialHub';
+import { useSocial } from './lib/useSocial';
+import type { Post } from './lib/posts';
 import TelegramIcon from './components/TelegramIcon';
 import { TELEGRAM_URL } from './config/contact';
 import { useProfile, useSession } from './lib/auth';
@@ -64,6 +67,18 @@ export default function App() {
 
   // Plans ("Who's going")
   const { plans, status: plansStatus, refresh: refreshPlans } = usePlans();
+
+  // Social: friends, chats, photos
+  const social = useSocial(userId);
+  const [hubOpen, setHubOpen] = useState(false);
+  const [hubTab, setHubTab] = useState<HubTab>('chats');
+  const [chatId, setChatId] = useState<string | null>(null);
+  const [openPost, setOpenPost] = useState<Post | null>(null);
+  const openChat = useCallback((id: string) => {
+    setProfileId(null);
+    setChatId(id);
+    setHubOpen(true);
+  }, []);
   const [plansOpen, setPlansOpen] = useState(false);
   const [openPlan, setOpenPlan] = useState<Plan | null>(null);
   const [planForm, setPlanForm] = useState(false);
@@ -406,10 +421,13 @@ export default function App() {
           )}
         </nav>
         <div className="topbar__actions">
+          <button className="icon-btn icon-btn--social" onClick={() => setHubOpen(true)} aria-label={`Chats, friends and photos${social.badge ? ` (${social.badge} new)` : ''}`}>
+            💬{social.badge > 0 && <b className="icon-btn__badge">{social.badge > 9 ? '9+' : social.badge}</b>}
+          </button>
           <a className="icon-btn icon-btn--tg" href={TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label="Sabai on Telegram">
             <TelegramIcon size={19} />
           </a>
-          <button className="icon-btn" onClick={() => setShowWelcome(true)} aria-label="How Sabai works">
+          <button className="icon-btn icon-btn--help" onClick={() => setShowWelcome(true)} aria-label="How Sabai works">
             ?
           </button>
           {session ? (
@@ -475,10 +493,51 @@ export default function App() {
         <ProfileSheet
           profileId={profileId}
           userId={userId}
+          social={social}
           onClose={() => setProfileId(null)}
           onOpenPlan={openPlanById}
+          onOpenChat={openChat}
+          onOpenPost={setOpenPost}
+          onNeedSignIn={needSignIn}
           onSaved={setProfile}
         />
+      )}
+      {hubOpen && (
+        <SocialHub
+          userId={userId}
+          social={social}
+          tab={hubTab}
+          onTab={setHubTab}
+          chatId={chatId}
+          onChat={setChatId}
+          onOpenProfile={setProfileId}
+          onNeedSignIn={needSignIn}
+          onClose={() => {
+            setHubOpen(false);
+            setChatId(null);
+          }}
+        />
+      )}
+      {openPost && (
+        <div className="modal" role="dialog" aria-label="Photo" onClick={() => setOpenPost(null)}>
+          <div className="modal__card post-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="card__close" onClick={() => setOpenPost(null)} aria-label="Close">
+              ×
+            </button>
+            <ul className="feed">
+              <PostCard
+                post={openPost}
+                userId={userId}
+                onOpenProfile={(id) => {
+                  setOpenPost(null);
+                  setProfileId(id);
+                }}
+                onNeedSignIn={needSignIn}
+                onChange={(p) => setOpenPost(p)}
+              />
+            </ul>
+          </div>
+        </div>
       )}
       {planForm && userId && (
         <PlanForm

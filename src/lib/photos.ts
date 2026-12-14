@@ -98,3 +98,46 @@ export function fetchAreaPhotos(key: string, center: [number, number], radiusKm:
   areaCache.set(key, p);
   return p;
 }
+
+/** Wikipedia article names for places whose short names are ambiguous. */
+const WIKI_ALIAS: Record<string, string> = {
+  Bath: 'Bath, Somerset', 'New York': 'New York City', Orlando: 'Orlando, Florida', 'Gold Coast': 'Gold Coast, Queensland',
+  Salvador: 'Salvador, Bahia', Kruger: 'Kruger National Park', Banff: 'Banff National Park', Fes: 'Fez, Morocco',
+  'Ha Long': 'Hạ Long Bay', 'Marina Bay': 'Marina Bay, Singapore', Chinatown: 'Chinatown, Singapore',
+  'Little India': 'Little India, Singapore', Cebu: 'Cebu City', Kampot: 'Kampot (city)', 'Jeju Island': 'Jeju Island',
+};
+
+export function wikiTitle(place: string) {
+  const plain = place.replace(/\s*\(.*\)$/, '').trim();
+  return WIKI_ALIAS[plain] ?? plain;
+}
+
+const placeCache = new Map<string, Promise<{ place: string; src: string }[]>>();
+
+/** One photo per place name (in the same order), from a single Wikipedia request. Places without a photo are left out. */
+export function fetchPlacePhotos(places: string[]): Promise<{ place: string; src: string }[]> {
+  const key = places.join('|');
+  const hit = placeCache.get(key);
+  if (hit) return hit;
+  const byTitle = new Map(places.map((p) => [wikiTitle(p), p]));
+  const qs = new URLSearchParams({
+    action: 'query', format: 'json', origin: '*', redirects: '1',
+    prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '480',
+    titles: [...byTitle.keys()].join('|'),
+  });
+  const p = fetch(`https://en.wikipedia.org/w/api.php?${qs}`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      const alias = new Map<string, string>();
+      for (const n of [...(d.query?.normalized ?? []), ...(d.query?.redirects ?? [])] as { from: string; to: string }[]) alias.set(n.to, alias.get(n.from) ?? n.from);
+      const found = new Map<string, string>();
+      for (const pg of Object.values(d.query?.pages ?? {}) as WikiPage[]) {
+        const place = byTitle.get(alias.get(pg.title) ?? pg.title);
+        if (place && pg.thumbnail?.source && /\.jpe?g/i.test(pg.thumbnail.source)) found.set(place, pg.thumbnail.source);
+      }
+      return places.filter((pl) => found.has(pl)).map((pl) => ({ place: pl, src: found.get(pl)! }));
+    })
+    .catch(() => []);
+  placeCache.set(key, p);
+  return p;
+}

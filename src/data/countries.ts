@@ -174,7 +174,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Beer halls, Christmas markets, castles and techno',
   },
   {
-    id: 'poland', name: 'Poland', flag: '🇵🇱', at: [19.4, 52.1], tier: 2,
+    id: 'poland', name: 'Poland', flag: '🇵🇱', at: [19.4, 52.1], tier: 1,
     topPlaces: ['Warsaw (Warszawa)', 'Gdańsk', 'Kraków', 'Wrocław', 'Zakopane'],
     mustSee: ['Warsaw Old Town & Royal Castle', 'Gdańsk’s Long Market & the Baltic coast', 'Kraków’s Wawel Castle', 'Wieliczka Salt Mine'],
     bestTime: 'May – September (Christmas markets in December)',
