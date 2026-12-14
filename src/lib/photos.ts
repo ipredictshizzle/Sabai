@@ -101,7 +101,7 @@ export function fetchAreaPhotos(key: string, center: [number, number], radiusKm:
 
 /** Wikipedia article names for places whose short names are ambiguous. */
 const WIKI_ALIAS: Record<string, string> = {
-  Bath: 'Bath, Somerset', 'New York': 'New York City', Orlando: 'Orlando, Florida', 'Gold Coast': 'Gold Coast, Queensland',
+  Bath: 'Bath, Somerset', Warszawa: 'Warsaw', 'New York': 'New York City', Orlando: 'Orlando, Florida', 'Gold Coast': 'Gold Coast, Queensland',
   Salvador: 'Salvador, Bahia', Kruger: 'Kruger National Park', Banff: 'Banff National Park', Fes: 'Fez, Morocco',
   'Ha Long': 'Hạ Long Bay', 'Marina Bay': 'Marina Bay, Singapore', Chinatown: 'Chinatown, Singapore',
   'Little India': 'Little India, Singapore', Cebu: 'Cebu City', Kampot: 'Kampot (city)', 'Jeju Island': 'Jeju Island',

@@ -36,7 +36,7 @@ export function TelegramQrCard({ onClose }: { onClose: () => void }) {
           <TelegramIcon size={30} />
         </span>
         <h2>Sabai Paradise</h2>
-        <p>Our Telegram channel: what’s on in Phuket, meet-ups, deals and news. Scan with your phone camera or tap below.</p>
+        <p>Our Telegram channel for all of Thailand: what’s on, meet-ups, deals and news from Phuket to Bangkok, Pattaya and the islands. Scan with your phone camera or tap below.</p>
         {qr && <img className="tg-qr__code" src={qr} alt={`QR code for ${TELEGRAM_URL}`} width={220} height={220} />}
         <a className="btn btn--tg" href={TELEGRAM_URL} target="_blank" rel="noreferrer">
           <TelegramIcon size={18} /> Join {TELEGRAM_HANDLE}

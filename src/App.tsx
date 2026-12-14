@@ -3,6 +3,8 @@ import SabaiMap, { thaiLight, type LightPreset, type MapPoi, type SabaiMapHandle
 import PlansSheet from './components/PlansSheet';
 import PlanForm from './components/PlanForm';
 import MoodBar, { type Mood } from './components/MoodBar';
+import FilterPanel, { filterCount, loadFilters, saveFilters, type Filters } from './components/FilterPanel';
+import type { Idea } from './data/ideas';
 import { CountryDeck, PhuketDeck } from './components/ExploreDeck';
 import { fetchPlan, inWindow, thaiInputToIso, usePlans, type Plan } from './lib/plans';
 import { EventToast, EventsSheet } from './components/Events';
@@ -374,6 +376,23 @@ export default function App() {
     [focusZone],
   );
 
+  const [filters, setFiltersState] = useState<Filters>(loadFilters);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const setFilters = useCallback((f: Filters) => {
+    setFiltersState(f);
+    saveFilters(f);
+  }, []);
+  const pickIdea = useCallback(
+    (i: Idea) => {
+      const z = zoneById(i.zone);
+      if (!z) return;
+      setFiltersOpen(false);
+      focusZone(z, true);
+      setCategory(i.category);
+    },
+    [focusZone],
+  );
+
   const onRoute = useCallback((r: Route | null) => mapApi.current?.showRoute(r?.geometry ?? null), []);
 
   return (
@@ -445,7 +464,19 @@ export default function App() {
         </div>
       </header>
 
-      {view === 'phuket' && !zone && !place && !plansOpen && !eventsOpen && <MoodBar onPick={pickMood} onEvents={() => showEvent(null)} eventsLabel={soonCount ? `🎟️ Big events · ${soonCount} soon` : '🎟️ Big events'} />}
+      {view === 'phuket' && !zone && !place && !plansOpen && !eventsOpen && <MoodBar onPick={pickMood} onEvents={() => showEvent(null)} eventsLabel={soonCount ? `🎟️ Big events · ${soonCount} soon` : '🎟️ Big events'} onFilters={() => setFiltersOpen((o) => !o)} filtersOn={filtersOpen} filterCount={filterCount(filters)} />}
+      {view === 'phuket' && filtersOpen && !zone && !place && !plansOpen && !eventsOpen && (
+        <FilterPanel
+          filters={filters}
+          onChange={setFilters}
+          onPickIdea={pickIdea}
+          onPickEvent={(e) => {
+            setFiltersOpen(false);
+            showEvent(e);
+          }}
+          onClose={() => setFiltersOpen(false)}
+        />
+      )}
       <button
         className={`light-btn ${view === 'phuket' && !zone && !place && !plansOpen && !eventsOpen ? 'light-btn--low' : ''}`}
         onClick={() => setLight((l) => ({ day: 'dusk', dusk: 'night', night: 'dawn', dawn: 'day' })[l] as LightPreset)}

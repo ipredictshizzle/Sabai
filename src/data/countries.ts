@@ -175,8 +175,8 @@ export const COUNTRIES: Country[] = [
   },
   {
     id: 'poland', name: 'Poland', flag: '🇵🇱', at: [19.4, 52.1], tier: 1,
-    topPlaces: ['Warsaw (Warszawa)', 'Gdańsk', 'Kraków', 'Wrocław', 'Zakopane'],
-    mustSee: ['Warsaw Old Town & Royal Castle', 'Gdańsk’s Long Market & the Baltic coast', 'Kraków’s Wawel Castle', 'Wieliczka Salt Mine'],
+    topPlaces: ['Warszawa', 'Gdańsk', 'Kraków', 'Wrocław', 'Zakopane'],
+    mustSee: ['Warszawa Old Town & Royal Castle', 'Gdańsk’s Long Market & the Baltic coast', 'Kraków’s Wawel Castle', 'Wieliczka Salt Mine'],
     bestTime: 'May – September (Christmas markets in December)',
     money: 'Polish złoty (zł)', language: 'Polish',
     knownFor: 'Pierogi, vodka, old towns, Baltic beaches and great-value nightlife',

@@ -10,7 +10,7 @@ interface Props {
 /** "Join us on Telegram": the community chat and the way to contact the Sabai team. */
 export default function TelegramCard({
   title = 'Join Sabai on Telegram',
-  text = 'Meet people, ask questions, find out what’s on and message the Sabai team.',
+  text = 'Sabai Paradise, for all of Thailand: meet people, ask questions, find out what’s on and message the Sabai team.',
   compact = false,
 }: Props) {
   return (
@@ -21,7 +21,7 @@ export default function TelegramCard({
       <span className="tg-card__text">
         <strong>{title}</strong>
         {!compact && <small>{text}</small>}
-        <small className="tg-card__handle">{TELEGRAM_HANDLE}</small>
+        <small className="tg-card__handle">{TELEGRAM_HANDLE} · all of Thailand</small>
       </span>
       <span className="tg-card__go" aria-hidden>
         Join →

@@ -103,7 +103,7 @@ export default function PlansSheet({ plans, status, userId, selected, onSelect, 
         </ul>
 
         <a className="tg-inline" href={TELEGRAM_URL} target="_blank" rel="noreferrer">
-          <TelegramIcon size={16} /> Chat with everyone in the Sabai Telegram group
+          <TelegramIcon size={16} /> Chat with everyone on Sabai Paradise, our Telegram for all of Thailand
         </a>
       </div>
     </div>
