@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import SabaiMap, { type SabaiMapHandle, type View } from './components/SabaiMap';
+import SabaiMap, { type MapPoi, type SabaiMapHandle, type View } from './components/SabaiMap';
 import RegionCard from './components/RegionCard';
 import ZonePanel, { type ListState } from './components/ZonePanel';
 import PlaceCard from './components/PlaceCard';
 import type { Region } from './data/regions';
 import type { Category, Zone } from './data/phuketZones';
-import { getZonePlaces, type Place } from './lib/places';
+import { getZonePlaces, lookupMapPoi, type Place } from './lib/places';
 import { getLicensedClinics } from './lib/cannabis';
 import type { Route } from './lib/directions';
 
@@ -88,11 +88,22 @@ export default function App() {
     [places, selectPlace],
   );
 
+  // A shop / restaurant / gym tapped directly on the map.
+  const onPoiClick = useCallback(
+    (poi: MapPoi) => {
+      lookupMapPoi(poi.name, poi.lng, poi.lat, poi.hints).then(
+        (p) => p && selectPlace(p),
+        () => undefined,
+      );
+    },
+    [selectPlace],
+  );
+
   const onRoute = useCallback((r: Route | null) => mapApi.current?.showRoute(r?.geometry ?? null), []);
 
   return (
     <div className="app">
-      <SabaiMap ref={mapApi} view={view} onRegionFocus={setRegion} onZoneFocus={focusZone} onPlaceClick={onPlaceClick} />
+      <SabaiMap ref={mapApi} view={view} onRegionFocus={setRegion} onZoneFocus={focusZone} onPlaceClick={onPlaceClick} onPoiClick={onPoiClick} />
 
       <header className="topbar">
         <div className="logo">
@@ -113,7 +124,7 @@ export default function App() {
       </header>
 
       {view === 'country' && !region && <div className="hint">Hover or tap a highlighted area to explore</div>}
-      {view === 'phuket' && !zone && <div className="hint">Tap an area to see what's there · drag to rotate, two fingers to tilt</div>}
+      {view === 'phuket' && !zone && <div className="hint">Tap a town to see what's there · zoom in for spots and places</div>}
 
       {view === 'country' && region && <RegionCard region={region} onVisit={() => visit(region)} onClose={() => setRegion(null)} />}
 
@@ -125,6 +136,7 @@ export default function App() {
           onCategory={(c) => setCategory(c)}
           onSelectPlace={selectPlace}
           onFlyTo={() => mapApi.current?.focusZone(zone)}
+          onOpenZone={(z) => focusZone(z, true)}
           onClose={() => focusZone(null)}
         />
       )}

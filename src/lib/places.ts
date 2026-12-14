@@ -77,7 +77,11 @@ async function fetchCategory(mapboxId: string, zone: Zone, category: Category): 
   const res = await fetch(`https://api.mapbox.com/search/searchbox/v1/category/${mapboxId}?${params}`);
   if (!res.ok) throw new Error(`Place search failed (${res.status})`);
   const data = (await res.json()) as { features?: MapboxFeature[] };
-  return (data.features ?? []).map((f) => ({
+  return (data.features ?? []).map((f) => toPlace(f, category));
+}
+
+function toPlace(f: MapboxFeature, category: Category): Place {
+  return {
     id: f.properties.mapbox_id,
     name: f.properties.name,
     category,
@@ -88,8 +92,50 @@ async function fetchCategory(mapboxId: string, zone: Zone, category: Category): 
     phone: f.properties.metadata?.phone,
     website: f.properties.metadata?.website,
     hours: f.properties.metadata?.open_hours?.periods,
-    source: 'mapbox' as const,
-  }));
+    source: 'mapbox',
+  };
+}
+
+/** Guess a Sabai category from Mapbox POI category names (used for places tapped on the map). */
+function guessCategory(cats: string[] = []): Category | null {
+  const s = cats.join(' ').toLowerCase();
+  if (/cannabis|dispensary/.test(s)) return null; // never shown unless licence-verified
+  if (/martial|boxing|gym|fitness|yoga|sport/.test(s)) return 'fitness';
+  if (/\b(bar|pub|nightlife|nightclub|club)\b/.test(s)) return 'nightlife';
+  if (/temple|shrine|worship/.test(s)) return 'temples';
+  if (/viewpoint/.test(s)) return 'viewpoints';
+  if (/beach/.test(s)) return 'beaches';
+  if (/restaurant|cafe|coffee|food|bakery|dessert/.test(s)) return 'food';
+  return 'activities';
+}
+
+/**
+ * Details for a point of interest tapped on the basemap: looks it up by name next to where it
+ * was tapped. Returns null for anything Sabai won't show (e.g. unverified cannabis shops).
+ */
+export async function lookupMapPoi(name: string, lng: number, lat: number, hints: string[] = []): Promise<Place | null> {
+  const params = new URLSearchParams({
+    access_token: TOKEN,
+    q: name,
+    language: 'en',
+    limit: '5',
+    types: 'poi',
+    proximity: `${lng},${lat}`,
+    bbox: [lng - 0.01, lat - 0.01, lng + 0.01, lat + 0.01].map((n) => n.toFixed(5)).join(','),
+  });
+  const res = await fetch(`https://api.mapbox.com/search/searchbox/v1/forward?${params}`);
+  if (!res.ok) throw new Error(`Place lookup failed (${res.status})`);
+  const data = (await res.json()) as { features?: MapboxFeature[] };
+  const near = (data.features ?? [])
+    .map((f) => ({ f, d: distanceKm([lng, lat], f.geometry.coordinates) }))
+    .filter((x) => x.d < 0.35)
+    .sort((a, b) => a.d - b.d)[0]?.f;
+  const hintWords = hints.map((h) => h.replace(/_/g, ' '));
+  const category = guessCategory([...(near?.properties.poi_category ?? []), ...hintWords]);
+  if (!category) return null;
+  if (near) return toPlace(near, category);
+  // Not in the search index: still show what the map knows.
+  return { id: `map:${name}:${lng.toFixed(5)},${lat.toFixed(5)}`, name, category, kind: describe(hintWords.slice(1)), lng, lat, source: 'mapbox' };
 }
 
 function distanceKm(a: [number, number], b: [number, number]) {

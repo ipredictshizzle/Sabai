@@ -1,4 +1,4 @@
-import { CATEGORY_LABELS, type Category, type Zone } from '../data/phuketZones';
+import { CATEGORY_LABELS, spotsInTown, zoneById, type Category, type Zone } from '../data/phuketZones';
 import type { Place } from '../lib/places';
 import { openState } from '../lib/hours';
 
@@ -15,22 +15,45 @@ interface Props {
   onCategory: (c: Category) => void;
   onSelectPlace: (p: Place) => void;
   onFlyTo: () => void;
+  onOpenZone: (z: Zone) => void;
   onClose: () => void;
 }
 
-export default function ZonePanel({ zone, category, list, onCategory, onSelectPlace, onFlyTo, onClose }: Props) {
+export default function ZonePanel({ zone, category, list, onCategory, onSelectPlace, onFlyTo, onOpenZone, onClose }: Props) {
+  const town = zone.townId ? zoneById(zone.townId) : undefined;
+  const spots = zone.level === 'town' ? spotsInTown(zone.id) : [];
   return (
     <div className="card zone-panel" role="dialog" aria-label={zone.name}>
       <button className="card__close" onClick={onClose} aria-label="Close">
         ×
       </button>
       <div className="card__body">
-        <span className="zone-panel__area">{zone.area}</span>
+        {town ? (
+          <button className="zone-panel__crumb" onClick={() => onOpenZone(town)}>
+            ← {town.name}
+          </button>
+        ) : (
+          <span className="zone-panel__area">Phuket</span>
+        )}
         <h2>{zone.name}</h2>
         <p>{zone.blurb}</p>
         <button className="btn btn--ghost" onClick={onFlyTo}>
           Look around in 3D
         </button>
+
+        {spots.length > 0 && (
+          <div className="spots">
+            <span className="spots__label">Spots in {zone.name}</span>
+            <div className="spots__row">
+              {spots.map((s) => (
+                <button key={s.id} className="spot-chip" onClick={() => onOpenZone(s)}>
+                  📍 {s.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="chips" role="tablist">
           {zone.categories.map((c) => (
             <button

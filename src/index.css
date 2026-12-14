@@ -499,3 +499,59 @@ body,
     display: none;
   }
 }
+
+/* Towns vs spots */
+.pin--town .pin__name {
+  font-size: 13px;
+  font-weight: 700;
+}
+.pin--spot {
+  border-color: #ff8a3d;
+  padding: 3px 8px;
+}
+.pin--spot .pin__name {
+  font-size: 11px;
+}
+.zone-panel__crumb {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--zone);
+  cursor: pointer;
+}
+.spots {
+  margin: 12px 0 4px;
+}
+.spots__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+.spots__row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.spot-chip {
+  flex: none;
+  border: 1px solid #ff8a3d;
+  background: rgba(255, 138, 61, 0.12);
+  color: inherit;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.spot-chip:hover {
+  background: rgba(255, 138, 61, 0.25);
+}
