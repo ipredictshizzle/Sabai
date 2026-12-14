@@ -1,4 +1,5 @@
 // Routes from the visitor's location to a place, via the Mapbox Directions API.
+import { activeLand } from './land';
 
 const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN as string;
 
@@ -37,6 +38,6 @@ export function googleMapsUrl(lat: number, lng: number) {
 
 /** Google Maps page for a place by name (photos, menu, reviews), near its location. */
 export function googlePlaceUrl(name: string, address?: string) {
-  const q = address ? `${name}, ${address}` : `${name}, Thailand`;
+  const q = address ? `${name}, ${address}` : `${name}, ${activeLand().name}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }

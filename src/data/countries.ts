@@ -1,4 +1,4 @@
-// Countries on the world globe. Only Thailand is live; the rest show quick facts and "Coming soon".
+// Countries on the world globe. Thailand, the UK and Poland are live; the rest show quick facts and "Coming soon".
 // tier: 1 = always shown on the globe, 2 = from zoom 2.2, 3 = from zoom 3 (keeps the globe tidy).
 
 export interface Country {
@@ -29,7 +29,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Street food, islands, Muay Thai, temples and nightlife',
   },
   {
-    id: 'uk', name: 'United Kingdom', flag: '🇬🇧', at: [-2.0, 53.5], tier: 1, pinAnchor: 'right',
+    id: 'uk', name: 'United Kingdom', flag: '🇬🇧', at: [-2.0, 53.5], tier: 1, pinAnchor: 'right', live: true,
     topPlaces: ['London', 'Edinburgh', 'Manchester', 'Liverpool', 'Bath'],
     mustSee: ['Big Ben & Westminster', 'Tower of London', 'Stonehenge', 'Edinburgh Castle'],
     bestTime: 'May – September', money: 'Pound sterling (£)', language: 'English',
@@ -176,7 +176,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Beer halls, Christmas markets, castles and techno',
   },
   {
-    id: 'poland', name: 'Poland', flag: '🇵🇱', at: [19.4, 52.1], tier: 1, pinAnchor: 'left',
+    id: 'poland', name: 'Poland', flag: '🇵🇱', at: [19.4, 52.1], tier: 1, pinAnchor: 'left', live: true,
     topPlaces: ['Warszawa', 'Gdańsk', 'Kraków', 'Wrocław', 'Zakopane'],
     mustSee: ['Warszawa Old Town & Royal Castle', 'Gdańsk’s Long Market & the Baltic coast', 'Kraków’s Wawel Castle', 'Wieliczka Salt Mine'],
     bestTime: 'May – September (Christmas markets in December)',

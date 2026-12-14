@@ -114,11 +114,11 @@ export function profileUrl(id: string) {
 }
 
 /** "In Thailand until 3 Jan" / "Left Thailand" style label, or null. */
-export function hereLabel(hereUntil: string | null, place = 'Thailand'): string | null {
+export function hereLabel(hereUntil: string | null, place?: string): string | null {
   if (!hereUntil) return null;
   const today = new Date(Date.now() + 7 * HOUR).toISOString().slice(0, 10);
   const d = new Date(`${hereUntil}T00:00:00Z`);
   const label = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC', ...(d.getUTCFullYear() !== new Date().getUTCFullYear() ? { year: 'numeric' } : {}) });
-  if (hereUntil < today) return `Was in ${place} until ${label}`;
-  return `In ${place} until ${label}`;
+  if (hereUntil < today) return place ? `Was in ${place} until ${label}` : `Stayed until ${label}`;
+  return place ? `In ${place} until ${label}` : `Here until ${label}`;
 }

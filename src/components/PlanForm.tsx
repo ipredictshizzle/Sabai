@@ -3,6 +3,7 @@ import type { Zone } from '../data/phuketZones';
 import { townsOf, zoneById, type City } from '../data/cities';
 import type { Place } from '../lib/places';
 import { createPlan, isoToThaiInput, quickTimes, thaiInputToIso } from '../lib/plans';
+import { activeLand } from '../lib/land';
 
 interface Props {
   city: City;
@@ -98,7 +99,7 @@ export default function PlanForm({ city, zone, place, preset, onCreated, onClose
         </label>
 
         <div className="field">
-          <span>When (Thailand time)</span>
+          <span>When ({activeLand().name === 'United Kingdom' ? 'UK' : activeLand().name} time)</span>
           <div className="time-row">
             {times.map((t) => (
               <button type="button" key={t.label} className={`idea ${when === t.iso ? 'is-active' : ''}`} onClick={() => setWhen(t.iso)}>

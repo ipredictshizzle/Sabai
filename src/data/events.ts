@@ -2,6 +2,10 @@
 // Dates are Thailand dates (YYYY-MM-DD, inclusive). `confirmed: false` = expected dates,
 // shown with "dates to be confirmed". Check and update this list every month or two.
 
+import { tzOffsetMs } from '../lib/land';
+import { landById } from './lands';
+import { cityOfZone, cityById } from './cities';
+
 export interface SabaiEvent {
   id: string;
   emoji: string;
@@ -441,14 +445,20 @@ export const EVENTS: SabaiEvent[] = [
   },
 ];
 
+/** Time zone of the country an event is in. */
+function eventTz(e: SabaiEvent) {
+  const city = e.city ? cityById(e.city) : cityOfZone(e.town);
+  return landById(city?.country ?? 'thailand').tz;
+}
+
 /** One symbol for every limited-time event (pins, pop-ups, buttons), so people recognise them. */
 export const EVENT_ICON = '🎟️';
 
 const DAY = 86_400_000;
 
-/** Today's date in Thailand as a day number. */
-function thaiDay(now = new Date()) {
-  return Math.floor((now.getTime() + 7 * 3600_000) / DAY);
+/** Today's date in the event's country as a day number. */
+function thaiDay(now = new Date(), tz = 'Asia/Bangkok') {
+  return Math.floor((now.getTime() + tzOffsetMs(tz, now)) / DAY);
 }
 const dayOf = (ymd: string) => Math.floor(Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10)) / DAY);
 
@@ -461,7 +471,7 @@ export interface EventTiming {
 }
 
 export function eventTiming(e: SabaiEvent, now = new Date()): EventTiming {
-  const today = thaiDay(now);
+  const today = thaiDay(now, eventTz(e));
   const s = dayOf(e.start);
   const end = dayOf(e.end);
   const d = s - today;

@@ -60,7 +60,7 @@ export function EventsSheet({ city, selected, onSelect, onShowOnMap, onMakePlan,
       <div className="events-sheet__hero">
         <span className="plans-sheet__kicker">{city.name} · What’s on</span>
         <h2>Big events & festivals {EVENT_ICON}</h2>
-        <p>The parties and Thai traditions worth planning your trip around.</p>
+        <p>{(city.country ?? 'thailand') === 'thailand' ? 'The parties and Thai traditions worth planning your trip around.' : 'The festivals, markets and big nights worth planning your trip around.'}</p>
       </div>
       <div className="card__body">
         {list.length === 0 && (

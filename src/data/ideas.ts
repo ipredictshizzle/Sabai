@@ -3,8 +3,12 @@
 // should be reviewed every few months. `price: null` = varies too much to say.
 
 import type { Category } from './phuketZones';
+import { formatMoney } from '../lib/land';
 
-export type WhatId = 'party' | 'beach' | 'temples' | 'bike' | 'food' | 'muaythai' | 'sunsets' | 'trips' | 'chill' | 'events' | 'cannabis';
+export type WhatId =
+  | 'party' | 'beach' | 'temples' | 'bike' | 'food' | 'muaythai' | 'sunsets' | 'trips' | 'chill' | 'events' | 'cannabis'
+  // Used mostly outside Thailand (UK, Poland):
+  | 'football' | 'museums' | 'hiking' | 'markets';
 
 export const WHATS: { id: WhatId; label: string }[] = [
   { id: 'party', label: '🎉 Party' },
@@ -16,6 +20,10 @@ export const WHATS: { id: WhatId; label: string }[] = [
   { id: 'sunsets', label: '🌅 Sunsets & views' },
   { id: 'trips', label: '🚤 Boat trips & tours' },
   { id: 'chill', label: '💆 Massage & chill' },
+  { id: 'football', label: '⚽ Football' },
+  { id: 'museums', label: '🏛️ Museums' },
+  { id: 'hiking', label: '🥾 Hiking' },
+  { id: 'markets', label: '🛍️ Markets & shopping' },
   { id: 'events', label: '🎟️ Big events' },
   { id: 'cannabis', label: '🌿 Licensed cannabis' },
 ];
@@ -105,7 +113,7 @@ export function priceLabel(i: Idea) {
   if (!i.price) return 'Prices vary';
   const [a, b] = i.price;
   if (b === 0) return 'Free';
-  const f = (n: number) => `฿${n.toLocaleString('en-GB')}`;
+  const f = formatMoney;
   const base = a === 0 ? `Free – ${f(b)}` : a === b ? f(a) : `${f(a)} – ${f(b)}`;
   return i.per ? `${base} ${i.per}` : base;
 }

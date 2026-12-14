@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Zone } from '../data/phuketZones';
 import { townsOf, type City } from '../data/cities';
 import { REGIONS, type Region } from '../data/regions';
+import { landOf } from '../data/lands';
 import { satellitePhoto } from '../lib/photos';
 import { inWindow, type Plan } from '../lib/plans';
 import { AvatarStack } from './PlansSheet';
@@ -100,15 +101,15 @@ export function CityDeck({ city, plans, onOpenTown, onOpenPlans, onMakePlan }: {
   );
 }
 
-/** Bottom of the Thailand map: where you can go. */
-export function CountryDeck({ onOpenRegion }: { onOpenRegion: (r: Region) => void }) {
+/** Bottom of a country map: where you can go. */
+export function CountryDeck({ countryId, onOpenRegion }: { countryId: string; onOpenRegion: (r: Region) => void }) {
   return (
     <div className="deck deck--country">
       <div className="deck__hint">
         <span className="guide__hand">👆</span> Pick a place to explore
       </div>
-      <div className="deck__cards" role="list" aria-label="Places in Thailand">
-        {REGIONS.map((r) => (
+      <div className="deck__cards" role="list" aria-label="Places to explore">
+        {REGIONS.filter((r) => landOf(r) === countryId).map((r) => (
           <button key={r.id} role="listitem" className={`town-card region-tile ${r.status === 'live' ? 'region-tile--live' : ''}`} onClick={() => onOpenRegion(r)}>
             <span className="town-card__img" style={r.fallbackPhotos[0] ? { backgroundImage: `url("${r.fallbackPhotos[0]}")` } : { background: 'linear-gradient(135deg,#7b5cff,#ff6b9a)' }} />
             <span className="town-card__shade" />

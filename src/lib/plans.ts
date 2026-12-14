@@ -1,9 +1,10 @@
 // "Who's going" plans: someone posts where and when, others join.
-// Times are always shown and entered in Thailand time (UTC+7, no daylight saving).
+// Times are shown and entered in the local time of the country you're looking at (see land.ts).
 
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import type { Profile } from './auth';
+import { fromLocal, toLocal } from './land';
 
 export interface Plan {
   id: string;
@@ -35,14 +36,12 @@ export interface NewPlan {
   max_people?: number | null;
 }
 
-const THAI_OFFSET = 7 * 3600 * 1000;
 const HOUR = 3600 * 1000;
 const DAY = 24 * HOUR;
 
-/** A Date whose UTC fields read as Thailand wall-clock time. */
-const thai = (d: Date) => new Date(d.getTime() + THAI_OFFSET);
-/** Thailand wall-clock (y, m, d, h, min) → real instant. */
-const fromThai = (y: number, m: number, d: number, h = 0, min = 0) => new Date(Date.UTC(y, m, d, h, min) - THAI_OFFSET);
+// Plan times are in the local time of the country you're looking at (see lib/land.ts).
+const thai = toLocal;
+const fromThai = fromLocal;
 
 /** "2026-12-14T21:00" (Thai time) → ISO instant. */
 export function thaiInputToIso(value: string): string {

@@ -46,7 +46,7 @@ export default function CountryCard({ country: c, onEnter, onClose }: { country:
           <p className="notice country-card__soon">
             <strong>🚧 {c.name} is coming soon</strong>
             <span>
-              We’re starting with Thailand.{' '}
+              We’re live in Thailand, the UK and Poland first.{' '}
               <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">
                 Join our Telegram
               </a>{' '}
@@ -97,7 +97,7 @@ export function WorldDeck({ onOpen }: { onOpen: (c: Country) => void }) {
         <span className="guide__hand">👆</span> Pick a country to start
       </div>
       <div className="deck__cards" role="list" aria-label="Countries">
-        {COUNTRIES.map((c) => (
+        {[...COUNTRIES.filter((c) => c.live), ...COUNTRIES.filter((c) => !c.live)].map((c) => (
           <button key={c.id} role="listitem" className={`country-tile ${c.live ? 'country-tile--live' : ''}`} onClick={() => onOpen(c)}>
             <Flag emoji={c.flag} size={22} className="country-tile__flag" />
             <span className="country-tile__text">

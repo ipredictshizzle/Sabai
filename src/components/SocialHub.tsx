@@ -23,6 +23,7 @@ import { CITIES, cityOfZone, townsOf, zoneById } from '../data/cities';
 import { Avatar } from './AccountSheet';
 import TelegramJoin from './TelegramJoin';
 import { TELEGRAM_URL, reportUrl } from '../config/contact';
+import { LANDS, landById } from '../data/lands';
 
 export type HubTab = 'chats' | 'friends' | 'photos';
 
@@ -71,7 +72,7 @@ export default function SocialHub({ userId, social, tab, onTab, chatId, onChat, 
               <div className="hub__signin">
                 <span className="hub__big">{tab === 'chats' ? '💬' : '👥'}</span>
                 <h3>{tab === 'chats' ? 'Chat with friends and travellers' : 'Add friends on Sabai'}</h3>
-                <p>Sign in to add friends, send messages, make group chats and join the Thailand public chat.</p>
+                <p>Sign in to add friends, send messages, make group chats and join the public chats for each country.</p>
                 <button className="btn btn--sunset" onClick={() => onNeedSignIn('Sign in to add friends and chat.')}>
                   Sign in
                 </button>
@@ -96,11 +97,11 @@ function ChatsTab({ userId, social, onChat, onFriends }: { userId: string; socia
   const [error, setError] = useState<string | null>(null);
   const [newGroup, setNewGroup] = useState(false);
 
-  async function openCountry() {
+  async function openCountry(id: string) {
     setBusy(true);
     setError(null);
     try {
-      onChat(await countryChatId('thailand'));
+      onChat(await countryChatId(id));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -112,14 +113,16 @@ function ChatsTab({ userId, social, onChat, onFriends }: { userId: string; socia
 
   return (
     <>
-      <button className="public-chat" onClick={openCountry} disabled={busy}>
-        <Flag emoji="🇹🇭" size={30} className="public-chat__flag" />
-        <span className="public-chat__text">
-          <strong>Thailand public chat</strong>
-          <small>Everyone on Sabai in Thailand. Ask questions, find people to go out with.</small>
-        </span>
-        <span aria-hidden="true">›</span>
-      </button>
+      {LANDS.map((l) => (
+        <button key={l.id} className="public-chat" onClick={() => openCountry(l.id)} disabled={busy}>
+          <Flag emoji={l.flag} size={30} className="public-chat__flag" />
+          <span className="public-chat__text">
+            <strong>{l.name} public chat</strong>
+            <small>Everyone on Sabai in {l.id === 'uk' ? 'the UK' : l.name}. Ask questions, find people to go out with.</small>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
+      ))}
       {error && <p className="form-error">{error}</p>}
 
       <div className="hub__row">
@@ -296,7 +299,9 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: s
 
   const blocked = new Set(social.blocked);
   const isCountry = conv?.kind === 'country';
-  const label = conv ? (isCountry ? { title: 'Thailand public chat', others: [] } : chatLabel(conv, userId)) : { title: 'Chat', others: [] };
+  const chatLand = landById(conv?.country_id);
+  const inLand = chatLand.id === 'uk' ? 'the UK' : chatLand.name;
+  const label = conv ? (isCountry ? { title: `${chatLand.name} public chat`, others: [] } : chatLabel(conv, userId)) : { title: 'Chat', others: [] };
   const other = conv?.kind === 'dm' ? label.others[0] : null;
 
   return (
@@ -306,10 +311,10 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: s
           ‹
         </button>
         <button className="chat__who" onClick={() => other && onOpenProfile(other.id)} disabled={!other}>
-          {isCountry ? <Flag emoji="🇹🇭" size={26} className="chat__flag" /> : other ? <Avatar profile={other} size={36} /> : <span className="chat__flag">👥</span>}
+          {isCountry ? <Flag emoji={chatLand.flag} size={26} className="chat__flag" /> : other ? <Avatar profile={other} size={36} /> : <span className="chat__flag">👥</span>}
           <span>
             <strong>{label.title}</strong>
-            <small>{isCountry ? 'Public · everyone in Thailand' : conv?.kind === 'group' ? `${conv.members?.length ?? 0} people` : other?.username ? `@${other.username}` : 'Friend'}</small>
+            <small>{isCountry ? `Public · everyone in ${inLand}` : conv?.kind === 'group' ? `${conv.members?.length ?? 0} people` : other?.username ? `@${other.username}` : 'Friend'}</small>
           </span>
         </button>
         {conv && !isCountry && (
@@ -420,7 +425,7 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: s
         <textarea
           rows={1}
           maxLength={1000}
-          placeholder={isCountry ? 'Message everyone in Thailand…' : 'Message…'}
+          placeholder={isCountry ? `Message everyone in ${inLand}…` : 'Message…'}
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
@@ -735,7 +740,7 @@ function PhotosTab({ userId, onOpenProfile, onNeedSignIn }: { userId: string | n
       {status === 'ready' && posts.length === 0 && (
         <div className="hub__empty">
           <span className="hub__big">🌅</span>
-          <p>No photos yet. Be the first to share a moment from Thailand!</p>
+          <p>No photos yet. Be the first to share a moment from your trip!</p>
         </div>
       )}
       <ul className="feed">
@@ -863,7 +868,7 @@ function PostComposer({ userId, onCancel, onPosted }: { userId: string; onCancel
       <textarea id="pc-cap" maxLength={500} rows={3} placeholder="Sunset at Promthep with the crew 🌅" value={caption} onChange={(e) => setCaption(e.target.value)} />
       <label htmlFor="pc-town">Where? (optional)</label>
       <select id="pc-town" value={town} onChange={(e) => setTown(e.target.value)}>
-        <option value="">Thailand</option>
+        <option value="">No place</option>
         {CITIES.map((c) => (
           <optgroup key={c.id} label={c.name}>
             {townsOf(c).map((t) => (

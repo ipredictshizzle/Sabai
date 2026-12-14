@@ -31,6 +31,8 @@ import { cityById, cityOfZone, eventCityId, zoneById, CITIES, type Mood } from '
 import { getZonePlaces, lookupMapPoi, type Place } from './lib/places';
 import { getLicensedClinics } from './lib/cannabis';
 import type { Route } from './lib/directions';
+import { landById, landOf } from './data/lands';
+import { localToday, setActiveLand } from './lib/land';
 
 const WELCOME_KEY = 'sabai:welcomed';
 const SEEN_EVENTS_KEY = 'sabai:seen-events';
@@ -45,7 +47,7 @@ function seenEvents(): string[] {
 }
 function markEventSeen(id: string) {
   try {
-    localStorage.setItem(TOAST_DAY_KEY, new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10));
+    localStorage.setItem(TOAST_DAY_KEY, localToday());
     localStorage.setItem(SEEN_EVENTS_KEY, JSON.stringify([...new Set([...seenEvents(), id])]));
   } catch {
     /* private mode */
@@ -109,6 +111,10 @@ export default function App() {
   // The city being explored (Phuket, Koh Samui, Bangkok…), same id as its region.
   const [cityId, setCityId] = useState('phuket');
   const city = cityById(cityId) ?? CITIES[0];
+  // The country being explored (Thailand, UK, Poland): currency, labels and local time follow it.
+  const [landId, setLandId] = useState('thailand');
+  setActiveLand(landId);
+  const land = landById(landId);
   const soonCount = useMemo(() => announceable().filter((e) => eventCityId(e) === cityId).length, [cityId]);
   const [country, setCountry] = useState<Country | null>(null);
   const [region, setRegion] = useState<Region | null>(null);
@@ -125,6 +131,10 @@ export default function App() {
   useEffect(() => {
     mapApi.current?.setLight(light);
   }, [light]);
+  // Arriving in another country: the light follows its time of day.
+  useEffect(() => {
+    setLight(thaiLight(new Date(), landById(landId).tz));
+  }, [landId]);
 
   const places = useMemo(() => (zone && list.status === 'ready' ? list.places : []), [zone, list]);
   const zoneRef = useRef<Zone | null>(null);
@@ -174,28 +184,30 @@ export default function App() {
       focusZone(null);
       setRegion(null);
       setCityId(r.id);
+      setLandId(landOf(r));
       setView('city');
       mapApi.current?.visitRegion(r);
     },
     [focusZone],
   );
 
-  const backToThailand = useCallback(() => {
+  const backToCountry = useCallback(() => {
     focusZone(null);
     setView('country');
     mapApi.current?.showPlaces([]);
-    mapApi.current?.showCountry();
-  }, [focusZone]);
+    mapApi.current?.showCountry(landId);
+  }, [focusZone, landId]);
 
   const openCountry = useCallback((c: Country) => {
     setCountry(c);
     mapApi.current?.focusCountry(c.at);
   }, []);
 
-  const enterThailand = useCallback(() => {
+  const enterCountry = useCallback((id: string) => {
     setCountry(null);
+    setLandId(id);
     setView('country');
-    mapApi.current?.showCountry();
+    mapApi.current?.showCountry(id);
   }, []);
 
   const backToWorld = useCallback(() => {
@@ -248,6 +260,7 @@ export default function App() {
       if (view !== 'city' || pc !== cityId) {
         setView('city');
         setCityId(pc);
+        setLandId(landOf(cityById(pc)));
         setRegion(null);
         setCountry(null);
       }
@@ -308,7 +321,7 @@ export default function App() {
   useEffect(() => {
     if (showWelcome || !inThailand) return;
     // At most one pop-up a day, and never the same event twice.
-    const today = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+    const today = localToday();
     try {
       if (localStorage.getItem(TOAST_DAY_KEY) === today) return;
     } catch {
@@ -341,6 +354,7 @@ export default function App() {
       setRegion(null);
       focusZone(null);
       setCityId(id);
+      setLandId(landOf(cityById(id)));
       setView('city');
       if (r) mapApi.current?.visitRegion(r);
     },
@@ -419,6 +433,7 @@ export default function App() {
         ref={mapApi}
         view={view}
         cityId={cityId}
+        countryId={landId}
         light={light}
         onRegionFocus={setRegion}
         onZoneFocus={focusZone}
@@ -442,8 +457,8 @@ export default function App() {
         <nav className="crumbs">
           {view === 'city' ? (
             <>
-              <button className="crumb-btn" onClick={backToThailand}>
-                ← <Flag emoji="🇹🇭" size={13} /> Thailand
+              <button className="crumb-btn" onClick={backToCountry}>
+                ← <Flag emoji={land.flag} size={13} /> {land.id === 'uk' ? 'UK' : land.name}
               </button>
               <span className="crumb-current">{city.name}</span>
             </>
@@ -452,7 +467,7 @@ export default function App() {
               <button className="crumb-btn" onClick={backToWorld}>
                 ← 🌍 World
               </button>
-              <span className="crumb-current"><Flag emoji="🇹🇭" size={13} /> Thailand</span>
+              <span className="crumb-current"><Flag emoji={land.flag} size={13} /> {land.name}</span>
             </>
           ) : (
             <span className="crumb-current">🌍 World</span>
@@ -506,8 +521,8 @@ export default function App() {
         {{ day: '☀️', dusk: '🌇', night: '🌙', dawn: '🌅' }[light]}
       </button>
       {!showWelcome && view === 'world' && !country && <WorldDeck onOpen={openCountry} />}
-      {view === 'world' && country && <CountryCard key={country.id} country={country} onEnter={enterThailand} onClose={() => setCountry(null)} />}
-      {!showWelcome && view === 'country' && !region && <CountryDeck onOpenRegion={setRegion} />}
+      {view === 'world' && country && <CountryCard key={country.id} country={country} onEnter={() => enterCountry(country.id)} onClose={() => setCountry(null)} />}
+      {!showWelcome && view === 'country' && !region && <CountryDeck countryId={landId} onOpenRegion={setRegion} />}
       {toast && !showWelcome && (
         <EventToast
           key={toast.id}

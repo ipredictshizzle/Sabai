@@ -25,6 +25,8 @@ export interface City {
   zones: Zone[];
   moods: Mood[];
   ideas: Idea[];
+  /** Country id (see lands.ts). Default 'thailand'. Prices in `ideas` are in this country's currency. */
+  country?: string;
   /** Licensed cannabis is listed here (only where Sabai has verified shops). */
   cannabis?: boolean;
 }

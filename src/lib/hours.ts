@@ -1,13 +1,14 @@
 // Opening-hours helpers. Mapbox periods use day 0 = Sunday … 6 = Saturday and
-// local "HHMM" times. Everything is evaluated in Thailand time (UTC+7, no DST).
+// local "HHMM" times, evaluated in the local time of the country you're looking at.
 
 import type { OpenPeriod } from './places';
+import { toLocal } from './land';
 
 const DAY_MIN = 24 * 60;
 const WEEK_MIN = 7 * DAY_MIN;
 
 function thaiNow(now = new Date()) {
-  const t = new Date(now.getTime() + 7 * 3600 * 1000); // shift to UTC+7, then read UTC fields
+  const t = toLocal(now); // read UTC fields as local wall-clock time
   return { day: t.getUTCDay(), minutes: t.getUTCHours() * 60 + t.getUTCMinutes() };
 }
 

@@ -1,0 +1,50 @@
+// Liverpool: areas (level 1) and spots (level 2). Coordinates checked against Mapbox search.
+// 'temples' shows as Landmarks outside Thailand. Crosby is the only real beach. No cannabis.
+
+import { CITY_NO_BEACH, type Zone } from '../phuketZones';
+
+export const LIVERPOOL_TOWNS: Zone[] = [
+  { id: 'lpl-waterfront', level: 'town', name: 'Waterfront', emoji: '⚓', vibes: ['Albert Dock', 'Three Graces', 'Beatles'], blurb: 'Pier Head’s Three Graces, the Royal Albert Dock, free museums and the Mersey Ferry.', center: [-2.9935, 53.402], radiusKm: 0.8, wiki: ['Pier Head', 'Royal Albert Dock, Liverpool'], categories: ['temples', 'activities', 'viewpoints', 'food', 'nightlife', 'rentals'], pinAnchor: 'left' },
+  { id: 'lpl-city-centre', level: 'town', name: 'City Centre', emoji: '🎸', vibes: ['Cavern Club', 'Bold Street', 'Nightlife'], blurb: 'The Cavern on Mathew Street, Liverpool ONE shops, Bold Street cafés and Concert Square bars.', center: [-2.9835, 53.4055], radiusKm: 0.7, wiki: ['Liverpool city centre', 'Cavern Club'], categories: CITY_NO_BEACH, pinAnchor: 'top' },
+  { id: 'lpl-georgian-quarter', level: 'town', name: 'Georgian Quarter', emoji: '⛪', vibes: ['Two cathedrals', 'Hope Street', 'Old pubs'], blurb: 'Hope Street joins the two cathedrals, past grand Georgian terraces and the Philharmonic pub.', center: [-2.971, 53.4008], radiusKm: 0.6, wiki: ['Georgian Quarter, Liverpool', 'Liverpool Cathedral'], categories: ['temples', 'viewpoints', 'food', 'nightlife', 'activities'], pinAnchor: 'right' },
+  { id: 'lpl-baltic-triangle', level: 'town', name: 'Baltic Triangle', emoji: '🍺', vibes: ['Warehouses', 'Food halls', 'Street art'], blurb: 'Old warehouses full of craft beer, food halls, clubs and street art.', center: [-2.982, 53.3955], radiusKm: 0.5, wiki: ['Baltic Triangle'], categories: ['food', 'nightlife', 'activities', 'fitness'], pinAnchor: 'bottom' },
+  { id: 'lpl-anfield', level: 'town', name: 'Anfield', emoji: '🔴', vibes: ['Liverpool FC', 'Goodison', 'Stanley Park'], blurb: 'Liverpool FC’s Anfield and Everton’s old Goodison Park face each other across Stanley Park.', center: [-2.9625, 53.434], radiusKm: 0.8, wiki: ['Anfield', 'Goodison Park'], categories: ['activities', 'food', 'nightlife', 'viewpoints'], pinAnchor: 'right' },
+  { id: 'lpl-bramley-moore', level: 'town', name: 'Bramley-Moore Dock', emoji: '🔵', vibes: ['Everton', 'New stadium', 'Docks'], blurb: 'Everton’s new Hill Dickinson Stadium on the river, and the Stanley Dock warehouses.', center: [-3.0, 53.4225], radiusKm: 0.6, wiki: ['Hill Dickinson Stadium', 'Bramley-Moore Dock'], categories: ['activities', 'viewpoints', 'food', 'nightlife'], pinAnchor: 'left' },
+  { id: 'lpl-sefton-park', level: 'town', name: 'Sefton Park', emoji: '🌳', vibes: ['Big park', 'Palm House', 'Lark Lane'], blurb: 'Huge Victorian park with a glass Palm House, and the bars of Lark Lane next door.', center: [-2.9385, 53.383], radiusKm: 0.9, wiki: ['Sefton Park'], categories: ['viewpoints', 'food', 'nightlife', 'fitness', 'temples'], pinAnchor: 'right' },
+  { id: 'lpl-crosby', level: 'town', name: 'Crosby Beach', emoji: '🗿', vibes: ['Beach', 'Iron Men', 'Sunsets'], blurb: 'Antony Gormley’s 100 iron men on a long sandy beach. Train to Blundellsands & Crosby.', center: [-3.04, 53.477], radiusKm: 1.4, wiki: ['Another Place (sculpture)', 'Crosby, Merseyside'], categories: ['beaches', 'viewpoints', 'food', 'activities'], pinAnchor: 'left' },
+];
+
+export const LIVERPOOL_SPOTS: Zone[] = [
+  // Waterfront
+  { id: 'lpl-albert-dock', level: 'spot', townId: 'lpl-waterfront', name: 'Royal Albert Dock', blurb: 'Restored Victorian docks with bars, restaurants and museums.', center: [-2.9927, 53.4003], radiusKm: 0.25, wiki: ['Royal Albert Dock, Liverpool'], categories: ['food', 'nightlife', 'activities', 'temples'] },
+  { id: 'lpl-three-graces', level: 'spot', townId: 'lpl-waterfront', name: 'Royal Liver Building', blurb: 'The Liver Birds. Climb the tower with RLB360 for the river view.', center: [-2.9959, 53.4059], radiusKm: 0.2, wiki: ['Royal Liver Building', 'Pier Head'], categories: ['temples', 'viewpoints'] },
+  { id: 'lpl-beatles-story', level: 'spot', townId: 'lpl-waterfront', name: 'The Beatles Story', blurb: 'Museum of the band’s story at the Albert Dock. Allow two hours.', center: [-2.992, 53.3992], radiusKm: 0.12, wiki: ['The Beatles Story'], categories: ['activities', 'temples'] },
+  { id: 'lpl-museum-of-liverpool', level: 'spot', townId: 'lpl-waterfront', name: 'Museum of Liverpool', blurb: 'Free museum of the city’s story, from the docks to football and music.', center: [-2.9953, 53.403], radiusKm: 0.15, wiki: ['Museum of Liverpool'], categories: ['temples', 'activities'] },
+  // City Centre
+  { id: 'lpl-cavern-club', level: 'spot', townId: 'lpl-city-centre', name: 'The Cavern Club', blurb: 'Where the Beatles played 292 times. Live music every day on Mathew Street.', center: [-2.9872, 53.4061], radiusKm: 0.12, wiki: ['Cavern Club'], categories: ['nightlife', 'activities'] },
+  { id: 'lpl-liverpool-one', level: 'spot', townId: 'lpl-city-centre', name: 'Liverpool ONE', blurb: 'Open-air shopping streets, restaurants and a cinema.', center: [-2.9868, 53.4036], radiusKm: 0.3, wiki: ['Liverpool One'], categories: ['activities', 'food'] },
+  { id: 'lpl-bold-street', level: 'spot', townId: 'lpl-city-centre', name: 'Bold Street', blurb: 'Independent cafés and food from around the world, up to the bombed-out church.', center: [-2.9786, 53.4032], radiusKm: 0.25, wiki: ['Bold Street, Liverpool'], categories: ['food', 'nightlife'] },
+  { id: 'lpl-st-georges-hall', level: 'spot', townId: 'lpl-city-centre', name: 'St George’s Hall', blurb: 'Grand neoclassical hall opposite Lime Street. The Christmas market sets up outside.', center: [-2.9802, 53.4084], radiusKm: 0.2, wiki: ['St George\'s Hall, Liverpool'], categories: ['temples', 'activities'] },
+  // Georgian Quarter
+  { id: 'lpl-anglican-cathedral', level: 'spot', townId: 'lpl-georgian-quarter', name: 'Liverpool Cathedral', blurb: 'Britain’s biggest cathedral. Free to enter; pay to climb the tower for the best view in town.', center: [-2.9732, 53.3975], radiusKm: 0.2, wiki: ['Liverpool Cathedral'], categories: ['temples', 'viewpoints'] },
+  { id: 'lpl-metropolitan-cathedral', level: 'spot', townId: 'lpl-georgian-quarter', name: 'Metropolitan Cathedral', blurb: 'The “Paddy’s Wigwam” cathedral with a crown of stained glass. Free.', center: [-2.9689, 53.4047], radiusKm: 0.15, wiki: ['Liverpool Metropolitan Cathedral'], categories: ['temples'] },
+  { id: 'lpl-philharmonic-pub', level: 'spot', townId: 'lpl-georgian-quarter', name: 'The Philharmonic Dining Rooms', blurb: 'Ornate Victorian pub, famous for its marble gents’ toilets.', center: [-2.9704, 53.4017], radiusKm: 0.1, wiki: ['Philharmonic Dining Rooms'], categories: ['nightlife', 'food'] },
+  // Baltic Triangle
+  { id: 'lpl-cains-brewery', level: 'spot', townId: 'lpl-baltic-triangle', name: 'Cains Brewery Village', blurb: 'Old brewery with food stalls, bars and weekend events.', center: [-2.9785, 53.3934], radiusKm: 0.15, categories: ['food', 'nightlife'] },
+  { id: 'lpl-liverpool-arena', level: 'spot', townId: 'lpl-baltic-triangle', name: 'Liverpool Arena (Kings Dock)', blurb: 'The city’s big concert arena on the river, a short walk from the Albert Dock.', center: [-2.9916, 53.3975], radiusKm: 0.2, wiki: ['Liverpool Arena'], categories: ['activities'] },
+  // Anfield
+  { id: 'lpl-anfield-stadium', level: 'spot', townId: 'lpl-anfield', name: 'Anfield', blurb: 'Liverpool FC’s home and the Kop. Museum and stadium tours on non-match days.', center: [-2.9608, 53.4308], radiusKm: 0.3, wiki: ['Anfield'], categories: ['activities'] },
+  { id: 'lpl-goodison-park', level: 'spot', townId: 'lpl-anfield', name: 'Goodison Park', blurb: 'Everton’s old home since 1892, now used by Everton Women.', center: [-2.9663, 53.4385], radiusKm: 0.25, wiki: ['Goodison Park'], categories: ['activities'] },
+  { id: 'lpl-stanley-park', level: 'spot', townId: 'lpl-anfield', name: 'Stanley Park', blurb: 'The park between the two grounds, with a lake and a glasshouse café.', center: [-2.9596, 53.434], radiusKm: 0.4, wiki: ['Stanley Park, Liverpool'], categories: ['viewpoints', 'food'] },
+  // Bramley-Moore Dock
+  { id: 'lpl-everton-stadium', level: 'spot', townId: 'lpl-bramley-moore', name: 'Hill Dickinson Stadium', blurb: 'Everton’s new 52,888-seat stadium on the Mersey, opened in 2025. Tours on non-match days.', center: [-3.0028, 53.4248], radiusKm: 0.3, wiki: ['Hill Dickinson Stadium'], categories: ['activities', 'viewpoints'] },
+  { id: 'lpl-stanley-dock', level: 'spot', townId: 'lpl-bramley-moore', name: 'Stanley Dock', blurb: 'Huge brick tobacco warehouse and the Titanic Hotel’s bar by the water.', center: [-2.9987, 53.4222], radiusKm: 0.2, wiki: ['Stanley Dock'], categories: ['nightlife', 'food', 'viewpoints'] },
+  // Sefton Park
+  { id: 'lpl-palm-house', level: 'spot', townId: 'lpl-sefton-park', name: 'Sefton Park Palm House', blurb: 'Victorian glasshouse full of palms. Usually free to walk in.', center: [-2.9353, 53.3813], radiusKm: 0.12, wiki: ['Sefton Park'], categories: ['temples', 'viewpoints'] },
+  { id: 'lpl-lark-lane', level: 'spot', townId: 'lpl-sefton-park', name: 'Lark Lane', blurb: 'Pubs, bistros and brunch by the park gates.', center: [-2.9461, 53.381], radiusKm: 0.25, wiki: ['Lark Lane, Liverpool'], categories: ['food', 'nightlife'] },
+  // Crosby
+  { id: 'lpl-another-place', level: 'spot', townId: 'lpl-crosby', name: 'Another Place', blurb: 'The iron men stand along 3 km of beach. Check the tide; don’t walk out on the mud.', center: [-3.0469, 53.481], radiusKm: 0.6, wiki: ['Another Place (sculpture)'], categories: ['beaches', 'viewpoints'] },
+  { id: 'lpl-crosby-lakeside', level: 'spot', townId: 'lpl-crosby', name: 'Crosby Lakeside', blurb: 'Marine lake with watersports and a café at the south end of the beach.', center: [-3.029, 53.4704], radiusKm: 0.3, categories: ['activities', 'food'] },
+];
+
+export const LIVERPOOL_ZONES: Zone[] = [...LIVERPOOL_TOWNS, ...LIVERPOOL_SPOTS];

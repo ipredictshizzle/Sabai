@@ -464,7 +464,7 @@ function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onC
         ))}
       </datalist>
 
-      <label htmlFor="pe-until">In Thailand until</label>
+      <label htmlFor="pe-until">Here until</label>
       <div className="profile-edit__row">
         <input id="pe-until" type="date" min={today} value={until} onChange={(e) => setUntil(e.target.value)} />
         {until && (

@@ -7,6 +7,8 @@ export interface Region {
   name: string;
   tagline: string;
   status: RegionStatus;
+  /** Country id (see lands.ts). Default 'thailand'. */
+  country?: string;
   /** Province name in thailand-provinces.geojson to highlight (omit for islands). */
   province?: string;
   /** Custom highlight circle for places that are not a whole province (e.g. Koh Samui). */
