@@ -22,6 +22,7 @@ npm run dev                   # http://localhost:5173
 - Profiles: tap anyone going to a plan to see their photo, where they're from, how long they're in Phuket, bio, @username and plans. Edit yours from the 👤 menu (photo upload to the Supabase `avatars` bucket). `?profile=<id>` links open a profile.
 - Sabai social (💬 at the top): friends (add by @username or friend code, requests with accept / decline / reply, block), private DMs between friends, group chats, a public chat per country, and a photo feed with likes. Tables and policies are in `supabase/migrations/0006_social_friends_chat_posts.sql`; chat uses Supabase Realtime.
 - Telegram QR card (`TelegramJoin`) in the social hub, profile editor and account menu, linking to @sabaiparadise.
+- ☰ Filters on the Phuket map: what you want to do + a budget, showing things to do with typical prices (`src/data/ideas.ts`) that open the right town and category.
 - Globe country cards show photos of each country's top places (Wikipedia images).
 - Tonight / This weekend / All upcoming feed, 🔥 plan pins on the map, plans shown on towns and places
 - Big events & Thai festivals: emoji pop-up (max one a day), events list and pages, emoji pins on the map. Edit `src/data/events.ts` to add or update events.
