@@ -1,6 +1,6 @@
-// Phuket zones for the region view.
-// The places listed here are SAMPLE previews only. Real listings (photos, ratings,
-// directions, verified licensed medical cannabis clinics) arrive in Phase 2.
+// Phuket zones for the region view. Places inside each zone are loaded live
+// (src/lib/places.ts); licensed medical cannabis clinics come only from Sabai's
+// verified list (src/lib/cannabis.ts).
 
 export type Category =
   | 'food'
@@ -23,11 +23,6 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   'medical-cannabis': '🌿 Licensed medical cannabis',
 };
 
-export interface SamplePlace {
-  name: string;
-  category: Category;
-}
-
 export interface Zone {
   id: string;
   name: string;
@@ -36,7 +31,6 @@ export interface Zone {
   center: [number, number]; // [lng, lat]
   radiusKm: number;
   categories: Category[];
-  samples: SamplePlace[];
   /** Small spots only get a label once you zoom in, so labels don't pile up. */
   labelMinZoom?: number;
   /** Which side of the area its label sits on. */
@@ -49,13 +43,9 @@ export const PHUKET_ZONES: Zone[] = [
     name: 'Boat Avenue',
     area: 'Bang Tao / Cherngtalay',
     blurb: 'Restaurants, cafés and bars near Bang Tao beach and Laguna.',
-    center: [98.3045, 8.0005],
-    radiusKm: 0.9,
-    categories: ['food', 'nightlife', 'medical-cannabis'],
-    samples: [
-      { name: 'Cut', category: 'food' },
-      { name: 'Little Paris', category: 'food' },
-    ],
+    center: [98.3055, 7.9958],
+    radiusKm: 0.6,
+    categories: ['food', 'nightlife', 'fitness', 'medical-cannabis'],
     labelMinZoom: 12.3,
   },
   {
@@ -63,10 +53,9 @@ export const PHUKET_ZONES: Zone[] = [
     name: 'Bang Tao Beach',
     area: 'Bang Tao',
     blurb: 'Long, calm beach with beach clubs and sunset spots.',
-    center: [98.2925, 7.993],
-    radiusKm: 1.6,
-    categories: ['beaches', 'food', 'nightlife'],
-    samples: [],
+    center: [98.2905, 8.003],
+    radiusKm: 1.3,
+    categories: ['beaches', 'food', 'nightlife', 'viewpoints'],
   },
   {
     id: 'patong',
@@ -75,8 +64,7 @@ export const PHUKET_ZONES: Zone[] = [
     blurb: 'Bangla Road nightlife, the busiest beach on the island and Muay Thai fight nights.',
     center: [98.2985, 7.8955],
     radiusKm: 1.5,
-    categories: ['nightlife', 'beaches', 'food', 'activities'],
-    samples: [],
+    categories: ['nightlife', 'food', 'beaches', 'fitness', 'activities', 'medical-cannabis'],
   },
   {
     id: 'old-town',
@@ -86,20 +74,15 @@ export const PHUKET_ZONES: Zone[] = [
     center: [98.388, 7.8855],
     radiusKm: 1.0,
     categories: ['food', 'temples', 'activities'],
-    samples: [],
   },
   {
     id: 'fitness-street',
     name: 'Fitness Street (Soi Ta-iad)',
     area: 'Chalong',
     blurb: 'Muay Thai and MMA gyms, healthy food and fitness cafés.',
-    center: [98.3315, 7.8545],
-    radiusKm: 0.9,
+    center: [98.3445, 7.8545],
+    radiusKm: 0.75,
     categories: ['fitness', 'food'],
-    samples: [
-      { name: 'Tiger Muay Thai', category: 'fitness' },
-      { name: 'Unit 27', category: 'fitness' },
-    ],
     pinAnchor: 'left',
   },
   {
@@ -110,7 +93,6 @@ export const PHUKET_ZONES: Zone[] = [
     center: [98.3138, 7.8278],
     radiusKm: 0.7,
     categories: ['temples', 'viewpoints', 'activities'],
-    samples: [],
     labelMinZoom: 12.3,
   },
   {
@@ -121,7 +103,6 @@ export const PHUKET_ZONES: Zone[] = [
     center: [98.3365, 7.8465],
     radiusKm: 0.45,
     categories: ['temples'],
-    samples: [],
     labelMinZoom: 12.3,
   },
   {
@@ -129,10 +110,9 @@ export const PHUKET_ZONES: Zone[] = [
     name: 'Kata & Karon',
     area: 'Karon',
     blurb: 'Family-friendly beaches, surfing in low season and laid-back bars.',
-    center: [98.2985, 7.83],
-    radiusKm: 1.8,
+    center: [98.2965, 7.827],
+    radiusKm: 1.6,
     categories: ['beaches', 'food', 'activities'],
-    samples: [],
   },
   {
     id: 'promthep',
@@ -142,7 +122,6 @@ export const PHUKET_ZONES: Zone[] = [
     center: [98.3055, 7.7615],
     radiusKm: 0.6,
     categories: ['viewpoints'],
-    samples: [],
     labelMinZoom: 12.3,
   },
   {
@@ -153,7 +132,6 @@ export const PHUKET_ZONES: Zone[] = [
     center: [98.326, 7.776],
     radiusKm: 1.1,
     categories: ['food', 'activities', 'beaches'],
-    samples: [],
     pinAnchor: 'left',
   },
 ];

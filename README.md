@@ -11,14 +11,23 @@ cp .env.example .env.local   # then fill in your Mapbox + Supabase keys
 npm run dev                   # http://localhost:5173
 ```
 
-## What's built (Phase 0–1)
+## What's built
+
+### Phase 2: real Phuket places
+- Tap an area → tabs per category (food, nightlife, fitness, temples, viewpoints, beaches, activities)
+- Live places from Mapbox place search: open/closed now (Thai time), weekly hours, address, phone, website
+- Place card → "Route from me" draws the road route on the map with time and distance, plus "Open in Google Maps"
+- Licensed medical cannabis: only clinics a person has checked on Thailand's official DTAM map
+  (table `licensed_cannabis_clinics`, see `supabase/migrations/`). Nothing from general search is shown in this category.
+
+### Phase 0–1
 
 - 3D globe map of Thailand (Mapbox Standard style, 3D terrain and buildings): zoom, rotate, tilt
 - Featured regions highlighted; hover or tap shows a card with rotating landmark photos
 - Phuket: "Do you want to visit Phuket?" → camera flies in
 - Other regions show "Coming soon"
-- Phuket zones (Bang Tao, Boat Avenue, Patong, Old Town, Fitness Street, Kata & Karon, Big Buddha, Wat Chalong, Rawai, Promthep)
-  with preview panels; smaller spots appear when you zoom in
+- Phuket areas (Bang Tao, Boat Avenue, Patong, Old Town, Fitness Street, Kata & Karon, Big Buddha, Wat Chalong, Rawai, Promthep);
+  smaller spots appear when you zoom in
 - Supabase client configured (`src/lib/supabase.ts`)
 - Works on phones (cards become bottom sheets)
 
@@ -28,11 +37,21 @@ npm run dev                   # http://localhost:5173
 - `src/components/RegionCard.tsx`: region card ("Visit Phuket?" / "Coming soon")
 - `src/components/ZonePanel.tsx`: Phuket zone preview
 - `src/data/regions.ts`: regions, cameras, photo sources
-- `src/data/phuketZones.ts`: Phuket zones and sample places
+- `src/data/phuketZones.ts`: Phuket areas and their categories
+- `src/lib/places.ts`, `hours.ts`, `directions.ts`, `cannabis.ts`: live places, opening hours, routes, licensed clinics
 - `public/data/thailand-provinces.geojson`: province outlines (from github.com/apisit/thailand.json)
+
+## Deploy (GitHub Pages)
+
+The live site is the `gh-pages` branch. To publish a new version:
+
+```bash
+BASE_PATH=/Sabai/ npx vite build --outDir /tmp/sabai-site
+# then commit the contents of /tmp/sabai-site to the gh-pages branch
+```
 
 ## Notes
 
-- Zone sample places are placeholders until real listings arrive (Phase 2).
-- Cannabis: only government-licensed medical clinics will be listed, verified against the official licence checker.
-- Photos are loaded live from Wikipedia/Wikimedia Commons.
+- Mapbox and Supabase keys in `.env.local` are browser-safe public keys; restrict the Mapbox token to the site URL in the Mapbox account.
+- Region photos are loaded live from Wikipedia/Wikimedia Commons.
+- Reviews, ratings, "Who's going" plans and the "Tonight / This weekend" feed need sign-in (next phase).

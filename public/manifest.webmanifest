@@ -1,0 +1,11 @@
+{
+  "name": "Sabai",
+  "short_name": "Sabai",
+  "description": "Explore Thailand in 3D and find things to do, and people to do them with.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1220",
+  "theme_color": "#0d1220",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
