@@ -20,6 +20,7 @@ npm run dev                   # http://localhost:5173
 - New "Bike & car rental" category
 - "Who's going" plans: post a plan at a place or town and time, others join (max people optional), share to Telegram/WhatsApp, `?plan=<id>` links open a plan
 - Tonight / This weekend / All upcoming feed, 🔥 plan pins on the map, plans shown on towns and places
+- Big events & Thai festivals: emoji pop-up (max one a day), events list and pages, emoji pins on the map. Edit `src/data/events.ts` to add or update events.
 - Map page: mood buttons, town photo cards, map light follows Phuket's time of day
 
 ### Phase 2: real Phuket places

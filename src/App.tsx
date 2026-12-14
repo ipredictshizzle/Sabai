@@ -4,7 +4,10 @@ import PlansSheet from './components/PlansSheet';
 import PlanForm from './components/PlanForm';
 import MoodBar, { type Mood } from './components/MoodBar';
 import { CountryDeck, PhuketDeck } from './components/ExploreDeck';
-import { fetchPlan, inWindow, usePlans, type Plan } from './lib/plans';
+import { fetchPlan, inWindow, thaiInputToIso, usePlans, type Plan } from './lib/plans';
+import { EventToast, EventsSheet } from './components/Events';
+import { EVENTS, announceable, eventTiming, upcomingEvents, type SabaiEvent } from './data/events';
+import { REGIONS } from './data/regions';
 import RegionCard from './components/RegionCard';
 import ZonePanel, { type ListState } from './components/ZonePanel';
 import PlaceCard from './components/PlaceCard';
@@ -20,6 +23,24 @@ import { getLicensedClinics } from './lib/cannabis';
 import type { Route } from './lib/directions';
 
 const WELCOME_KEY = 'sabai:welcomed';
+const SEEN_EVENTS_KEY = 'sabai:seen-events';
+const TOAST_DAY_KEY = 'sabai:toast-day';
+
+function seenEvents(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(SEEN_EVENTS_KEY) ?? '[]') as string[];
+  } catch {
+    return [];
+  }
+}
+function markEventSeen(id: string) {
+  try {
+    localStorage.setItem(TOAST_DAY_KEY, new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10));
+    localStorage.setItem(SEEN_EVENTS_KEY, JSON.stringify([...new Set([...seenEvents(), id])]));
+  } catch {
+    /* private mode */
+  }
+}
 
 function seenWelcome() {
   try {
@@ -42,6 +63,13 @@ export default function App() {
   const [plansOpen, setPlansOpen] = useState(false);
   const [openPlan, setOpenPlan] = useState<Plan | null>(null);
   const [planForm, setPlanForm] = useState(false);
+  const [planPreset, setPlanPreset] = useState<{ title: string; townId: string | null; startIso?: string } | null>(null);
+
+  // Big events: pop-up, list and pins
+  const [eventsOpen, setEventsOpen] = useState(false);
+  const [openEvent, setOpenEvent] = useState<SabaiEvent | null>(null);
+  const [toast, setToast] = useState<SabaiEvent | null>(null);
+  const soonCount = useMemo(() => announceable().length, []);
 
   // Map light follows the time of day in Phuket; the moon/sun button changes it.
   const [light, setLight] = useState<LightPreset>(() => thaiLight());
@@ -169,6 +197,7 @@ export default function App() {
         setRegion(null);
       }
       setOpenPlan(p);
+      setEventsOpen(false);
       setPlansOpen(true);
       const z = zoneById(p.zone_id);
       if (p.lng != null && p.lat != null) mapApi.current?.focusPlace({ lng: p.lng, lat: p.lat } as Place);
@@ -199,8 +228,73 @@ export default function App() {
 
   const makePlan = useCallback(() => {
     if (!userId) return needSignIn('Sign in to post a plan, so people know who they’re meeting.');
+    setPlanPreset(null);
     setPlanForm(true);
   }, [userId, needSignIn]);
+
+  // Pop-up for the next big event (once per event), a few seconds after the map appears.
+  useEffect(() => {
+    if (showWelcome) return;
+    // At most one pop-up a day, and never the same event twice.
+    const today = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+    try {
+      if (localStorage.getItem(TOAST_DAY_KEY) === today) return;
+    } catch {
+      /* private mode */
+    }
+    const next = announceable().find((e) => !seenEvents().includes(e.id));
+    if (!next) return;
+    const t = window.setTimeout(() => setToast(next), 2500);
+    return () => window.clearTimeout(t);
+  }, [showWelcome]);
+
+  const dismissToast = useCallback(() => {
+    setToast((cur) => {
+      if (cur) markEventSeen(cur.id);
+      return null;
+    });
+  }, []);
+
+  // Event pins on the Phuket map: what's on in the next 6 weeks.
+  useEffect(() => {
+    const t = window.setTimeout(() => mapApi.current?.showEvents(upcomingEvents().filter((e) => !e.dateText && eventTiming(e).daysToStart <= 42)), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  const goPhuket = useCallback(() => {
+    if (view === 'phuket') return;
+    const phuket = REGIONS.find((r) => r.id === 'phuket');
+    setRegion(null);
+    setView('phuket');
+    if (phuket) mapApi.current?.visitRegion(phuket);
+  }, [view]);
+
+  const showEvent = useCallback(
+    (e: SabaiEvent | null) => {
+      goPhuket();
+      setPlansOpen(false);
+      setOpenPlan(null);
+      setOpenEvent(e);
+      setEventsOpen(true);
+    },
+    [goPhuket],
+  );
+
+  const eventOnMap = useCallback((e: SabaiEvent) => {
+    const z = zoneById(e.town ?? '');
+    const at = e.at ?? z?.center;
+    if (at) mapApi.current?.flyTo(at, 13.4);
+  }, []);
+
+  const planForEvent = useCallback(
+    (e: SabaiEvent) => {
+      if (!userId) return needSignIn('Sign in to find people to go with.');
+      const start = eventTiming(e).live ? undefined : thaiInputToIso(`${e.start}T20:00`);
+      setPlanPreset({ title: e.planTitle, townId: e.town, startIso: start });
+      setPlanForm(true);
+    },
+    [userId, needSignIn],
+  );
 
   const onPlanCreated = useCallback(
     async (id: string) => {
@@ -235,6 +329,10 @@ export default function App() {
         onPlaceClick={onPlaceClick}
         onPoiClick={onPoiClick}
         onPlanClick={onPlanClick}
+        onEventClick={(id) => {
+          const e = EVENTS.find((x) => x.id === id);
+          if (e) showEvent(e);
+        }}
       />
 
       <header className="topbar">
@@ -275,9 +373,9 @@ export default function App() {
         </div>
       </header>
 
-      {view === 'phuket' && !zone && !place && !plansOpen && <MoodBar onPick={pickMood} />}
+      {view === 'phuket' && !zone && !place && !plansOpen && !eventsOpen && <MoodBar onPick={pickMood} onEvents={() => showEvent(null)} eventsLabel={soonCount ? `🎆 Big events · ${soonCount} soon` : '🎆 Big events'} />}
       <button
-        className={`light-btn ${view === 'phuket' && !zone && !place && !plansOpen ? 'light-btn--low' : ''}`}
+        className={`light-btn ${view === 'phuket' && !zone && !place && !plansOpen && !eventsOpen ? 'light-btn--low' : ''}`}
         onClick={() => setLight((l) => ({ day: 'dusk', dusk: 'night', night: 'dawn', dawn: 'day' })[l] as LightPreset)}
         aria-label={`Map lighting: ${light}. Tap to change`}
         title="Change the light"
@@ -285,7 +383,19 @@ export default function App() {
         {{ day: '☀️', dusk: '🌇', night: '🌙', dawn: '🌅' }[light]}
       </button>
       {!showWelcome && view === 'country' && !region && <CountryDeck onOpenRegion={setRegion} />}
-      {view === 'phuket' && !zone && !place && !plansOpen && (
+      {toast && !showWelcome && (
+        <EventToast
+          key={toast.id}
+          event={toast}
+          onOpen={() => {
+            const e = toast;
+            dismissToast();
+            showEvent(e);
+          }}
+          onDismiss={dismissToast}
+        />
+      )}
+      {view === 'phuket' && !zone && !place && !plansOpen && !eventsOpen && (
         <PhuketDeck plans={plans} onOpenTown={(z) => focusZone(z, true)} onOpenPlans={() => setPlansOpen(true)} onMakePlan={makePlan} />
       )}
       {showWelcome && <Welcome onStart={closeWelcome} />}
@@ -301,8 +411,32 @@ export default function App() {
           }}
         />
       )}
-      {planForm && userId && <PlanForm zone={zone} place={place} onCreated={onPlanCreated} onClose={() => setPlanForm(false)} />}
-      {view === 'phuket' && plansOpen && (
+      {planForm && userId && (
+        <PlanForm
+          zone={zone}
+          place={place}
+          preset={planPreset}
+          onCreated={(id) => {
+            setEventsOpen(false);
+            setOpenEvent(null);
+            onPlanCreated(id);
+          }}
+          onClose={() => setPlanForm(false)}
+        />
+      )}
+      {view === 'phuket' && eventsOpen && (
+        <EventsSheet
+          selected={openEvent}
+          onSelect={setOpenEvent}
+          onShowOnMap={eventOnMap}
+          onMakePlan={planForEvent}
+          onClose={() => {
+            setEventsOpen(false);
+            setOpenEvent(null);
+          }}
+        />
+      )}
+      {view === 'phuket' && plansOpen && !eventsOpen && (
         <PlansSheet
           plans={plans}
           status={plansStatus}
@@ -321,7 +455,7 @@ export default function App() {
 
       {view === 'country' && region && <RegionCard region={region} onVisit={() => visit(region)} onClose={() => setRegion(null)} />}
 
-      {view === 'phuket' && zone && category && !place && !plansOpen && (
+      {view === 'phuket' && zone && category && !place && !plansOpen && !eventsOpen && (
         <ZonePanel
           zone={zone}
           category={category}
@@ -336,7 +470,7 @@ export default function App() {
           onMakePlan={makePlan}
         />
       )}
-      {view === 'phuket' && place && !plansOpen && (
+      {view === 'phuket' && place && !plansOpen && !eventsOpen && (
         <PlaceCard
           key={place.id}
           place={place}

@@ -7,6 +7,8 @@ interface Props {
   /** Prefill from where the person was looking. */
   zone: Zone | null;
   place: Place | null;
+  /** From an event: suggested title, town and start time. */
+  preset?: { title: string; townId: string | null; startIso?: string } | null;
   onCreated: (planId: string) => void;
   onClose: () => void;
 }
@@ -25,17 +27,17 @@ const IDEAS: { emoji: string; text: string }[] = [
 
 const TOWNS = PHUKET_ZONES.filter((z) => z.level === 'town');
 
-export default function PlanForm({ zone, place, onCreated, onClose }: Props) {
+export default function PlanForm({ zone, place, preset, onCreated, onClose }: Props) {
   const startTown = zone ? (zone.level === 'town' ? zone : zoneById(zone.townId ?? '')) : undefined;
-  const [townId, setTownId] = useState(startTown?.id ?? 'patong');
-  const [title, setTitle] = useState('');
+  const [townId, setTownId] = useState(preset?.townId ?? startTown?.id ?? 'patong');
+  const [title, setTitle] = useState(preset?.title ?? '');
   const [details, setDetails] = useState('');
   const times = useMemo(() => quickTimes(), []);
-  const [when, setWhen] = useState(times[1]?.iso ?? times[0].iso);
+  const [when, setWhen] = useState(preset?.startIso ?? times[1]?.iso ?? times[0].iso);
   const [max, setMax] = useState('');
   const [state, setState] = useState<{ status: 'idle' | 'saving' } | { status: 'error'; message: string }>({ status: 'idle' });
 
-  const where = place?.name ?? (zone && zone.level === 'spot' ? zone.name : null);
+  const where = preset ? null : (place?.name ?? (zone && zone.level === 'spot' ? zone.name : null));
 
   function pickIdea(text: string) {
     setTitle(where ? `${text} at ${where}` : `${text} in ${zoneById(townId)?.name ?? 'Phuket'}`);
@@ -47,15 +49,16 @@ export default function PlanForm({ zone, place, onCreated, onClose }: Props) {
     if (t.length < 3) return setState({ status: 'error', message: 'Give your plan a short title, like “Drinks on Bangla Road”.' });
     if (new Date(when).getTime() < Date.now() - 15 * 60 * 1000) return setState({ status: 'error', message: 'Pick a time that hasn’t passed yet.' });
     setState({ status: 'saving' });
-    const spot = zone?.level === 'spot' ? zone : null;
-    const centre = place ? [place.lng, place.lat] : spot ? spot.center : null;
+    const spot = !preset && zone?.level === 'spot' ? zone : null;
+    const fromPlace = preset ? null : place;
+    const centre = fromPlace ? [fromPlace.lng, fromPlace.lat] : spot ? spot.center : null;
     try {
       const id = await createPlan({
         title: t.slice(0, 80),
         details: details.trim().slice(0, 500) || undefined,
         zone_id: townId,
-        category: place?.category ?? null,
-        place_id: place?.id ?? spot?.id ?? null,
+        category: fromPlace?.category ?? null,
+        place_id: fromPlace?.id ?? spot?.id ?? null,
         place_name: where,
         lng: centre?.[0] ?? null,
         lat: centre?.[1] ?? null,

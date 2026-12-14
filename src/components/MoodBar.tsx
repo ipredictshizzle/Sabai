@@ -19,9 +19,12 @@ export const MOODS: Mood[] = [
   { label: '🌿 Cannabis', town: 'rawai', category: 'medical-cannabis' },
 ];
 
-export default function MoodBar({ onPick }: { onPick: (m: Mood) => void }) {
+export default function MoodBar({ onPick, onEvents, eventsLabel }: { onPick: (m: Mood) => void; onEvents: () => void; eventsLabel: string }) {
   return (
     <div className="mood-bar" role="toolbar" aria-label="What are you in the mood for?">
+      <button className="mood mood--events" onClick={onEvents}>
+        {eventsLabel}
+      </button>
       {MOODS.map((m) => (
         <button key={m.label} className="mood" onClick={() => onPick(m)}>
           {m.label}

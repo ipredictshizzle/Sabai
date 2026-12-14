@@ -1,0 +1,248 @@
+// Big events and Thai festivals in Phuket. Only major or culturally important ones.
+// Dates are Thailand dates (YYYY-MM-DD, inclusive). `confirmed: false` = expected dates,
+// shown with "dates to be confirmed". Check and update this list every month or two.
+
+export interface SabaiEvent {
+  id: string;
+  emoji: string;
+  name: string;
+  /** One line for the pop-up. */
+  teaser: string;
+  start: string;
+  end: string;
+  confirmed: boolean;
+  /** Shown instead of exact dates when the organisers haven't announced them. */
+  dateText?: string;
+  /** Town id from phuketZones, or null for all of Phuket. */
+  town: string | null;
+  where: string;
+  /** Exact spot when known [lng, lat]. */
+  at?: [number, number];
+  about: string;
+  tips: string[];
+  kind: 'party' | 'culture' | 'festival' | 'show' | 'holiday';
+  /** Where the dates come from. */
+  source: { label: string; url: string };
+  /** Suggested plan title. */
+  planTitle: string;
+}
+
+export const EVENTS: SabaiEvent[] = [
+  {
+    id: 'edc-thailand-2026',
+    emoji: '🎆',
+    name: 'EDC Thailand 2026',
+    teaser: 'Electric Daisy Carnival is in Phuket: 3 nights of big-stage EDM.',
+    start: '2026-12-18',
+    end: '2026-12-20',
+    confirmed: true,
+    town: 'bang-tao',
+    where: 'Rhythm Park, Laguna area, Bang Tao',
+    about: 'Electric Daisy Carnival, one of the world’s biggest dance music festivals, back in Phuket for its third edition. Huge stages, fireworks and international DJs. Pre-party on 17 December.',
+    tips: ['Buy tickets only from the official EDC Thailand site.', 'Book taxis or a driver home in advance: traffic around Laguna is heavy at closing time.', 'Drink water, it’s hot and humid even at night.'],
+    kind: 'party',
+    source: { label: 'Phuket101 · EDC Thailand 2026', url: 'https://www.phuket101.net/edc-thailand-phuket/' },
+    planTitle: 'Going to EDC Thailand',
+  },
+  {
+    id: 'nye-2026',
+    emoji: '🎇',
+    name: 'New Year’s Eve countdown',
+    teaser: 'Fireworks at midnight on Patong Beach, the island’s biggest free party.',
+    start: '2026-12-31',
+    end: '2026-12-31',
+    confirmed: true,
+    town: 'patong',
+    where: 'Patong Beach (main countdown), plus beach clubs in Kamala and Bang Tao',
+    about: 'Phuket’s biggest night of the year. Patong Beach hosts the main free countdown with fireworks at midnight; beach clubs and resorts across the island throw ticketed parties. 1 January is a public holiday.',
+    tips: ['Patong is packed: arrive early or watch from Kamala, Bang Tao or Surin for a calmer night.', 'Releasing your own fireworks or sky lanterns needs permission and can mean big fines; lanterns are banned near the airport.', 'Fireworks times are confirmed close to the day, so check before you go.'],
+    kind: 'party',
+    source: { label: 'Phuket101 · New Year’s Eve', url: 'https://www.phuket101.net/new-years-eve-phuket/' },
+    planTitle: 'New Year’s countdown',
+  },
+  {
+    id: 'boat-show-2027',
+    emoji: '🛥️',
+    name: 'Thailand International Boat Show',
+    teaser: 'Superyachts, boat parties and luxury lifestyle at Yacht Haven Marina.',
+    start: '2027-01-14',
+    end: '2027-01-17',
+    confirmed: true,
+    town: 'mai-khao',
+    where: 'Phuket Yacht Haven Marina, north-east Phuket',
+    about: 'Asia’s big luxury boat show: superyachts and sailing boats on the water, lifestyle stands, food and evening parties.',
+    tips: ['Register on the official show site before you go.', 'The marina is far north: about 30 min from the airport side, 1 hour+ from Patong.'],
+    kind: 'show',
+    source: { label: 'Official: thailandinternationalboatshow.com', url: 'https://www.thailandinternationalboatshow.com/' },
+    planTitle: 'Going to the Boat Show',
+  },
+  {
+    id: 'chinese-new-year-2027',
+    emoji: '🧧',
+    name: 'Chinese New Year',
+    teaser: 'Lion dances, red lanterns and fireworks in Phuket Old Town.',
+    start: '2027-02-06',
+    end: '2027-02-07',
+    confirmed: true,
+    town: 'phuket-town',
+    where: 'Phuket Old Town and the Chinese shrines',
+    about: 'Phuket has deep Hokkien Chinese roots, and the Old Town goes all-out: lion and dragon dances, firecrackers, red lanterns and food stalls along Thalang and Dibuk Roads.',
+    tips: ['Wear something red for luck.', 'Firecrackers are loud: keep a distance with kids and dogs.'],
+    kind: 'culture',
+    source: { label: 'Visit Thailand Today · festival calendar', url: 'https://www.visitthailandtoday.com/guides/thailand-festivals' },
+    planTitle: 'Chinese New Year in Old Town',
+  },
+  {
+    id: 'old-phuket-town-festival-2027',
+    emoji: '🏮',
+    name: 'Old Phuket Town Festival',
+    teaser: 'Old Town streets turn into a heritage street party.',
+    start: '2027-02-06',
+    end: '2027-02-28',
+    confirmed: false,
+    dateText: 'February 2027 · dates to be announced',
+    town: 'phuket-town',
+    where: 'Thalang Road, Phuket Old Town',
+    about: 'A celebration of Phuket’s Peranakan (Baba) heritage: costumes, street food, music and lit-up shophouses. Usually held around Chinese New Year; 2027 dates aren’t announced yet.',
+    tips: ['Try local Peranakan dishes like mee hokkien and moo hong.'],
+    kind: 'festival',
+    source: { label: 'Phuket Travels · events calendar', url: 'https://phukettravels.com/calendar' },
+    planTitle: 'Old Phuket Town Festival',
+  },
+  {
+    id: 'makha-bucha-2027',
+    emoji: '🕯️',
+    name: 'Makha Bucha Day',
+    teaser: 'Buddhist holy day: candle-lit walks at temples. No alcohol sold today.',
+    start: '2027-02-21',
+    end: '2027-02-21',
+    confirmed: true,
+    town: 'chalong',
+    where: 'Temples across Phuket, e.g. Wat Chalong',
+    about: 'One of the most important Buddhist days. In the evening people walk three times around the temple with candles, incense and flowers (wian tian). Visitors are welcome to join respectfully.',
+    tips: ['By law, shops and most bars don’t sell alcohol on Buddhist holy days.', 'Dress modestly at temples: shoulders and knees covered.'],
+    kind: 'holiday',
+    source: { label: 'Visit Thailand Today · festival calendar', url: 'https://www.visitthailandtoday.com/guides/thailand-festivals' },
+    planTitle: 'Candle walk at Wat Chalong',
+  },
+  {
+    id: 'heroines-festival-2027',
+    emoji: '⚔️',
+    name: 'Heroines Festival',
+    teaser: 'Phuket honours the two heroines who defended the island in 1785.',
+    start: '2027-03-13',
+    end: '2027-03-15',
+    confirmed: false,
+    town: 'thalang',
+    where: 'Heroines Monument and Thalang',
+    about: 'Phuket’s own festival for Thao Thep Kasattri and Thao Si Sunthon, who led the defence against a Burmese army in 1785. Historical light-and-sound show, local food and a fair. Dates are usually announced in January.',
+    tips: ['The big outdoor show is in the evening; bring mosquito spray.'],
+    kind: 'culture',
+    source: { label: 'Phuket101 · Heroines Festival', url: 'https://www.phuket101.net/events/phuket-heroines-monument-festival' },
+    planTitle: 'Heroines Festival show',
+  },
+  {
+    id: 'songkran-2027',
+    emoji: '💦',
+    name: 'Songkran water festival',
+    teaser: 'Thai New Year: the whole island turns into a giant water fight.',
+    start: '2027-04-13',
+    end: '2027-04-15',
+    confirmed: true,
+    town: 'patong',
+    where: 'Patong Beach and Bangla Road (biggest), plus everywhere',
+    about: 'Thai New Year. Mornings are for temples and pouring scented water on elders’ hands; afternoons are a huge, friendly water fight. Patong’s water festival is the wildest. Patong’s own festival dates are usually announced in March.',
+    tips: ['Put your phone in a waterproof pouch.', 'Don’t throw water at monks, babies or people clearly not playing.', 'Roads are dangerous: don’t ride a bike after drinking.'],
+    kind: 'festival',
+    source: { label: 'Phuket101 · Songkran in Phuket', url: 'https://www.phuket101.net/songkran-phuket/' },
+    planTitle: 'Songkran water fight',
+  },
+  {
+    id: 'vegetarian-festival-2027',
+    emoji: '🔥',
+    name: 'Phuket Vegetarian Festival',
+    teaser: '9 days of street processions, firecrackers and vegan food in Phuket Town.',
+    start: '2027-09-30',
+    end: '2027-10-08',
+    confirmed: false,
+    town: 'phuket-town',
+    where: 'Jui Tui Shrine and Phuket Town',
+    about: 'Phuket’s most famous festival: devotees (ma song) in trance walk the streets with face piercings, firecrackers explode everywhere, and stalls with yellow flags sell vegetarian food. Unforgettable, but intense.',
+    tips: ['Wear white, earplugs and closed shoes for the processions.', 'Look for yellow flags for vegetarian food stalls.', 'Shrines confirm exact dates a few weeks before.'],
+    kind: 'culture',
+    source: { label: 'Visit Thailand Today · Vegetarian Festival', url: 'https://www.visitthailandtoday.com/guides/phuket-vegetarian-festival' },
+    planTitle: 'Vegetarian Festival procession',
+  },
+  {
+    id: 'loy-krathong-2027',
+    emoji: '🪷',
+    name: 'Loy Krathong',
+    teaser: 'Float a candle-lit krathong under the full moon.',
+    start: '2027-11-14',
+    end: '2027-11-14',
+    confirmed: false,
+    town: 'nai-harn',
+    where: 'Nai Harn Lake, Saphan Hin, beaches and lakes',
+    about: 'On the full moon of the 12th lunar month, people float little flower boats with candles to let go of bad luck. Nai Harn Lake and Saphan Hin in Phuket Town are lovely spots. Date follows the moon and is confirmed by the government.',
+    tips: ['Choose krathongs made of bread or banana leaf, not foam.', 'Sky lanterns are banned near the airport.'],
+    kind: 'festival',
+    source: { label: 'Phuket101 · Loy Krathong', url: 'https://www.phuket101.net/loy-krathong/' },
+    planTitle: 'Loy Krathong at Nai Harn Lake',
+  },
+];
+
+const DAY = 86_400_000;
+
+/** Today's date in Thailand as a day number. */
+function thaiDay(now = new Date()) {
+  return Math.floor((now.getTime() + 7 * 3600_000) / DAY);
+}
+const dayOf = (ymd: string) => Math.floor(Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10)) / DAY);
+
+export interface EventTiming {
+  /** Days until it starts (0 = today, negative = already started). */
+  daysToStart: number;
+  live: boolean;
+  over: boolean;
+  label: string;
+}
+
+export function eventTiming(e: SabaiEvent, now = new Date()): EventTiming {
+  const today = thaiDay(now);
+  const s = dayOf(e.start);
+  const end = dayOf(e.end);
+  const d = s - today;
+  const over = today > end;
+  const live = today >= s && today <= end;
+  let label: string;
+  if (e.dateText && !over) label = 'Coming up';
+  else if (over) label = 'Finished';
+  else if (live) label = s === end ? 'Today!' : today === end ? 'Last day today!' : 'Happening now';
+  else if (d === 1) label = 'Tomorrow';
+  else if (d < 14) label = `In ${d} days`;
+  else if (d < 60) label = `In ${Math.round(d / 7)} weeks`;
+  else label = `In ${Math.round(d / 30)} months`;
+  return { daysToStart: d, live, over, label };
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "18–20 Dec 2026", "31 Dec 2026", "30 Sep – 8 Oct 2027". */
+export function eventDates(e: SabaiEvent) {
+  if (e.dateText) return e.dateText;
+  const [ys, ms, ds] = e.start.split('-').map(Number);
+  const [ye, me, de] = e.end.split('-').map(Number);
+  if (e.start === e.end) return `${ds} ${MONTHS[ms - 1]} ${ys}`;
+  if (ms === me && ys === ye) return `${ds}–${de} ${MONTHS[me - 1]} ${ye}`;
+  return `${ds} ${MONTHS[ms - 1]} – ${de} ${MONTHS[me - 1]} ${ye}`;
+}
+
+/** Events that haven't finished, soonest first. */
+export function upcomingEvents(now = new Date()) {
+  return EVENTS.filter((e) => !eventTiming(e, now).over).sort((a, b) => a.start.localeCompare(b.start));
+}
+
+/** Events worth a pop-up right now: happening, or starting within 3 weeks. */
+export function announceable(now = new Date()) {
+  return upcomingEvents(now).filter((e) => !e.dateText && eventTiming(e, now).daysToStart <= 21);
+}

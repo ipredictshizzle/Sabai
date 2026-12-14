@@ -5,6 +5,7 @@ import { REGIONS, THAILAND_CAMERA, circlePolygon, type Region } from '../data/re
 import { CATEGORY_COLORS, CATEGORY_ICONS, PHUKET_ZONES, SPOT_ZOOM, type Zone } from '../data/phuketZones';
 import type { Place } from '../lib/places';
 import type { Plan } from '../lib/plans';
+import { eventTiming, type SabaiEvent } from '../data/events';
 
 export type LightPreset = 'dawn' | 'day' | 'dusk' | 'night';
 
@@ -39,6 +40,8 @@ export interface SabaiMapHandle {
   showRoute: (line: GeoJSON.LineString | null) => void;
   setLight: (preset: LightPreset) => void;
   showPlans: (plans: Plan[]) => void;
+  showEvents: (events: SabaiEvent[]) => void;
+  flyTo: (center: [number, number], zoom: number) => void;
 }
 
 interface Props {
@@ -49,6 +52,7 @@ interface Props {
   onPlaceClick: (placeId: string) => void;
   onPoiClick: (poi: MapPoi) => void;
   onPlanClick: (planId: string) => void;
+  onEventClick: (eventId: string) => void;
   light: LightPreset;
 }
 
@@ -78,7 +82,7 @@ function countryCamera() {
   return isSmallScreen() ? { ...THAILAND_CAMERA, center: [100.1, 12.9] as [number, number], zoom: THAILAND_CAMERA.zoom - 0.6 } : THAILAND_CAMERA;
 }
 
-const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, light }, ref) {
+const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, light }, ref) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const viewRef = useRef<View>(view);
@@ -86,8 +90,9 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
   const zoneMarkers = useRef<mapboxgl.Marker[]>([]);
   const planMarkers = useRef<mapboxgl.Marker[]>([]);
   const lightRef = useRef<LightPreset>(light);
-  const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick });
-  callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick };
+  const eventMarkers = useRef<mapboxgl.Marker[]>([]);
+  const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick });
+  callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick };
 
   useImperativeHandle(ref, () => ({
     showCountry() {
@@ -165,6 +170,33 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
         const [lng, lat] = key.split(',').map(Number);
         planMarkers.current.push(new mapboxgl.Marker({ element: el, anchor: 'bottom', offset: [0, -2] }).setLngLat([lng, lat]).addTo(map));
       }
+    },
+    showEvents(events) {
+      const map = mapRef.current;
+      eventMarkers.current.forEach((m) => m.remove());
+      eventMarkers.current = [];
+      if (!map) return;
+      for (const ev of events) {
+        const z = PHUKET_ZONES.find((x) => x.id === ev.town);
+        const at = ev.at ?? z?.center;
+        if (!at) continue;
+        const t = eventTiming(ev);
+        const el = document.createElement('div');
+        el.className = 'event-pin-wrap';
+        el.innerHTML = `<button class="event-pin event-pin--${ev.kind}${t.live ? ' is-live' : ''}" aria-label="${ev.name}, ${t.label}"><span class="event-pin__glow"></span><span class="event-pin__emoji">${ev.emoji}</span><span class="event-pin__label">${t.label}</span></button>`;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          callbacks.current.onEventClick(ev.id);
+        });
+        el.style.display = viewRef.current === 'phuket' ? '' : 'none';
+        // Sit on the opposite side of the town's name, so both stay readable.
+        const side = ev.at ? 'center' : ({ bottom: 'top', top: 'bottom', left: 'right', right: 'left' } as const)[z?.pinAnchor ?? 'bottom'];
+        const off: [number, number] = side === 'top' ? [0, 4] : side === 'bottom' ? [0, -14] : side === 'left' ? [6, 0] : side === 'right' ? [-6, 0] : [0, 0];
+        eventMarkers.current.push(new mapboxgl.Marker({ element: el, anchor: side, offset: off }).setLngLat(at).addTo(map));
+      }
+    },
+    flyTo(center, zoom) {
+      mapRef.current?.flyTo({ center, zoom: isSmallScreen() ? zoom - 0.4 : zoom, pitch: 55, padding: sheetPadding(), duration: 2200, essential: true });
     },
     showRoute(line) {
       const map = mapRef.current;
@@ -514,6 +546,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, onR
     for (const id of ['places-dot', 'places-label', 'route-line']) map.setLayoutProperty(id, 'visibility', inPhuket ? 'visible' : 'none');
     regionMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? 'none' : ''));
     planMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? '' : 'none'));
+    eventMarkers.current.forEach((m) => (m.getElement().style.display = inPhuket ? '' : 'none'));
     updateZoneLabels(map);
   }
 
