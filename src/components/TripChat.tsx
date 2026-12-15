@@ -23,7 +23,7 @@ export function collectVotes(messages: Pick<Message, 'sender_id' | 'body'>[]) {
 function Cover({ cityId, small }: { cityId: string; small?: boolean }) {
   const city = cityById(cityId);
   const land = landById(landOf(city));
-  const photo = regionPhotos(cityId)[0]?.src;
+  const photo = regionPhotos(cityId)[0]?.src ?? (city as { fallbackPhotos?: string[] } | undefined)?.fallbackPhotos?.[0];
   return (
     <div className={`trip-cover ${small ? 'trip-cover--small' : ''}`} style={photo ? { backgroundImage: `linear-gradient(180deg, transparent 35%, rgba(15,10,35,.8)), url("${photo}")` } : undefined}>
       <strong>

@@ -242,7 +242,7 @@ function TripView({
   onShare: () => void;
 }) {
   const land = landById(trip.country);
-  const photo = regionPhotos(trip.city.id)[0]?.src;
+  const photo = regionPhotos(trip.city.id)[0]?.src ?? (trip.city as { fallbackPhotos?: string[] }).fallbackPhotos?.[0];
   return (
     <div className="surprise__trip">
       <div className="surprise__cover" style={photo ? { backgroundImage: `linear-gradient(180deg, rgba(15,10,35,.05) 30%, rgba(15,10,35,.8) 100%), url("${photo}")` } : undefined}>
