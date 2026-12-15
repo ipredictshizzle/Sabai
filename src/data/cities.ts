@@ -28,6 +28,8 @@ export interface City {
   ideas: Idea[];
   /** Country id (see lands.ts). Default 'thailand'. Prices in `ideas` are in this country's currency. */
   country?: string;
+  /** IANA time zone, when the city's differs from its country's (e.g. New York vs LA). */
+  tz?: string;
   /** Licensed cannabis is listed here (only where Sabai has verified shops). */
   cannabis?: boolean;
 }

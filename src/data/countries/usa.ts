@@ -80,7 +80,7 @@ const NYC_IDEAS: Idea[] = [
   { id: 'nyc-i-apollo', emoji: '🎤', name: 'Amateur Night at the Apollo', what: 'events', zone: 'nyc-apollo', category: 'activities', price: [30, 80], note: 'Most Wednesdays; tickets from about $30. The crowd decides who stays on stage.' },
   { id: 'nyc-i-yankees', emoji: '⚾', name: 'Yankees game', what: 'events', zone: 'nyc-yankee-stadium', category: 'activities', price: [25, 150], note: 'Season from about April to September. Bleacher seats from about $25 for weekday games; take the 4 or D train.' },
   { id: 'nyc-i-knicks', emoji: '🏀', name: 'Knicks game at the Garden', what: 'events', zone: 'nyc-msg', category: 'activities', price: [80, 500], note: 'Season from about October to April. Upper-level seats from about $80 for less popular games; buy from the official app.' },
-  { id: 'nyc-i-coney', emoji: '🎢', name: 'Coney Island & the Cyclone', what: 'beach', zone: 'nyc-coney-boardwalk', category: 'beaches', price: [0, 20], note: 'The beach is free. A Cyclone ride is about $12–15; Luna Park opens roughly Easter to October. About an hour on the D, F, N or Q train.' },
+  { id: 'nyc-i-coney', emoji: '🎢', name: 'Coney Island & the Cyclone', what: 'beach', zone: 'nyc-coney-island', category: 'beaches', price: [0, 20], note: 'The beach is free. A Cyclone ride is about $12–15; Luna Park opens roughly Easter to October. About an hour on the D, F, N or Q train.' },
   { id: 'nyc-i-dispensaries', emoji: '🌿', name: 'Licensed dispensaries', what: 'cannabis', zone: 'nyc-midtown', category: 'medical-cannabis', price: [20, 60], note: '21+ with ID. Many “smoke shops” sell illegally: licensed stores show the state’s verification QR code in the window. Never take it through an airport or across state lines.' },
 ];
 
@@ -222,6 +222,7 @@ export const USA_CITIES: City[] = [
     id: 'nyc',
     name: 'New York',
     country: 'usa',
+    tz: 'America/New_York',
     zones: NYC_ZONES,
     ideas: NYC_IDEAS,
     moods: [
@@ -258,6 +259,7 @@ export const USA_CITIES: City[] = [
     id: 'miami',
     name: 'Miami',
     country: 'usa',
+    tz: 'America/New_York',
     zones: MIAMI_ZONES,
     ideas: MIAMI_IDEAS,
     moods: [
@@ -275,6 +277,7 @@ export const USA_CITIES: City[] = [
     id: 'orlando',
     name: 'Orlando',
     country: 'usa',
+    tz: 'America/New_York',
     zones: ORLANDO_ZONES,
     ideas: ORLANDO_IDEAS,
     moods: [

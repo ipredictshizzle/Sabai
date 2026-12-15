@@ -20,6 +20,14 @@ let active: Land = landById('thailand');
 
 export const activeLand = () => active;
 
+// The open city's own time zone, for countries that span several (the USA).
+let cityTz: string | null = null;
+export function setActiveCityTz(tz: string | null | undefined) {
+  cityTz = tz ?? null;
+}
+/** Time zone of what you're looking at: the city's if it has its own, else the country's. */
+export const activeTz = () => cityTz ?? active.tz;
+
 export function setActiveLand(id: string | null | undefined) {
   const land = landById(id);
   if (land === active) return;
@@ -61,7 +69,7 @@ export function tzOffsetMs(tz: string, at = new Date()): number {
 }
 
 /** Offset of the active country's time zone at an instant. */
-export const localOffsetMs = (at = new Date()) => tzOffsetMs(active.tz, at);
+export const localOffsetMs = (at = new Date()) => tzOffsetMs(activeTz(), at);
 
 /** A Date whose UTC fields read as the active country's wall-clock time. */
 export const toLocal = (d: Date) => new Date(d.getTime() + localOffsetMs(d));

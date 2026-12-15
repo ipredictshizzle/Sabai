@@ -10,13 +10,13 @@ import type { Plan } from '../lib/plans';
 import { EVENT_ICON, eventTiming, type SabaiEvent } from '../data/events';
 import { COUNTRIES } from '../data/countries';
 import { LANDS, landById, landOf } from '../data/lands';
-import { activeLand } from '../lib/land';
+import { activeTz } from '../lib/land';
 import { t } from '../i18n';
 
 export type LightPreset = 'dawn' | 'day' | 'dusk' | 'night';
 
 /** Light that matches the time of day where you're looking (Thailand by default). */
-export function thaiLight(now = new Date(), tz = activeLand().tz): LightPreset {
+export function thaiLight(now = new Date(), tz = activeTz()): LightPreset {
   const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hourCycle: 'h23' }).format(now)) % 24;
   if (h >= 6 && h < 7) return 'dawn';
   if (h >= 7 && h < 17) return 'day';

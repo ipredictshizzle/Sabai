@@ -451,7 +451,7 @@ export const EVENTS: SabaiEvent[] = [
 /** Time zone of the country an event is in. */
 function eventTz(e: SabaiEvent) {
   const city = e.city ? cityById(e.city) : cityOfZone(e.town);
-  return landById(city?.country ?? 'thailand').tz;
+  return city?.tz ?? landById(city?.country ?? 'thailand').tz;
 }
 
 /** One symbol for every limited-time event (pins, pop-ups, buttons), so people recognise them. */

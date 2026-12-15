@@ -32,7 +32,7 @@ import { getZonePlaces, lookupMapPoi, type Place } from './lib/places';
 import { getLicensedClinics } from './lib/cannabis';
 import type { Route } from './lib/directions';
 import { LANDS, landById, landOf } from './data/lands';
-import { localToday, setActiveLand } from './lib/land';
+import { localToday, setActiveCityTz, setActiveLand } from './lib/land';
 import SurpriseSheet from './components/SurpriseSheet';
 import { pollMessage, tripMessage } from './lib/tripShare';
 import type { Trip } from './lib/surprise';
@@ -123,6 +123,9 @@ export default function App() {
   // The country being explored (Thailand, UK, Poland): currency, labels and local time follow it.
   const [landId, setLandId] = useState('thailand');
   setActiveLand(landId);
+  // A city with its own time zone (New York vs LA) sets local time while you're in it.
+  const cityTz = view === 'city' && city.country === landId ? city.tz : undefined;
+  setActiveCityTz(cityTz);
   const land = landById(landId);
   const soonCount = useMemo(() => announceable().filter((e) => eventCityId(e) === cityId).length, [cityId]);
   const [country, setCountry] = useState<Country | null>(null);
@@ -142,8 +145,8 @@ export default function App() {
   }, [light]);
   // Arriving in another country: the light follows its time of day.
   useEffect(() => {
-    setLight(thaiLight(new Date(), landById(landId).tz));
-  }, [landId]);
+    setLight(thaiLight(new Date(), cityTz ?? landById(landId).tz));
+  }, [landId, cityTz]);
 
   const places = useMemo(() => (zone && list.status === 'ready' ? list.places : []), [zone, list]);
   const zoneRef = useRef<Zone | null>(null);

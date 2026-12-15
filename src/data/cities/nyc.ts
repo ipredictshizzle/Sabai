@@ -1,9 +1,7 @@
 // New York City: areas (level 1) and spots (level 2). Coordinates checked against Mapbox search.
 // No cannabis shop listings: Sabai only lists its own verified shops.
 
-import { CITY_NO_BEACH, type Category, type Zone } from '../phuketZones';
-
-const BEACH_CITY: Category[] = ['food', 'nightlife', 'activities', 'fitness', 'beaches', 'viewpoints', 'temples', 'rentals'];
+import { CITY_NO_BEACH, type Zone } from '../phuketZones';
 
 export const NYC_TOWNS: Zone[] = [
   { id: 'nyc-midtown', level: 'town', name: 'Midtown', emoji: '🌃', vibes: ['Times Square', 'Broadway', 'Skyscrapers'], blurb: 'Times Square’s lights, Broadway theatres, the Empire State Building, Grand Central and Top of the Rock.', center: [-73.9840, 40.7540], radiusKm: 1.6, wiki: ['Midtown Manhattan', 'Times Square'], categories: [...CITY_NO_BEACH, 'medical-cannabis'], pinAnchor: 'right' },
@@ -13,9 +11,8 @@ export const NYC_TOWNS: Zone[] = [
   { id: 'nyc-lower-manhattan', level: 'town', name: 'Lower Manhattan', emoji: '🗽', vibes: ['Statue ferries', 'Wall Street', '9/11 Memorial'], blurb: 'The Financial District, the 9/11 Memorial and the Battery, where the ferries leave for the Statue of Liberty.', center: [-74.0110, 40.7070], radiusKm: 1.1, wiki: ['Financial District, Manhattan', 'Battery Park'], categories: CITY_NO_BEACH, pinAnchor: 'left' },
   { id: 'nyc-central-park', level: 'town', name: 'Central Park & Museum Mile', emoji: '🌳', vibes: ['The park', 'The Met', 'Dinosaurs'], blurb: 'Central Park’s lakes and lawns, with the Met on one side and the Natural History Museum on the other.', center: [-73.9655, 40.7826], radiusKm: 2.0, wiki: ['Central Park', 'Metropolitan Museum of Art'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
   { id: 'nyc-harlem', level: 'town', name: 'Harlem', emoji: '🎺', vibes: ['Gospel', 'Soul food', 'Apollo'], blurb: 'The Apollo Theater, Sunday gospel, soul food and jazz, and the Yankees across the river in the Bronx.', center: [-73.9470, 40.8109], radiusKm: 1.6, wiki: ['Harlem', 'Apollo Theater'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
-  { id: 'nyc-dumbo', level: 'town', name: 'DUMBO & Brooklyn Bridge', emoji: '🌉', vibes: ['Bridge walk', 'Skyline', 'Cobblestones'], blurb: 'Cobbled streets under the bridges and a riverside park with the best view of Manhattan.', center: [-73.9887, 40.7030], radiusKm: 0.9, wiki: ['Dumbo, Brooklyn', 'Brooklyn Bridge'], categories: CITY_NO_BEACH, pinAnchor: 'bottom' },
+  { id: 'nyc-dumbo', level: 'town', name: 'DUMBO & Brooklyn Bridge', emoji: '🌉', vibes: ['Bridge walk', 'Skyline', 'Cobblestones'], blurb: 'Cobbled streets under the bridges and a riverside park with the best view of Manhattan.', center: [-73.9887, 40.7030], radiusKm: 0.9, wiki: ['Dumbo, Brooklyn', 'Brooklyn Bridge'], categories: [...CITY_NO_BEACH, 'beaches'], pinAnchor: 'bottom' },
   { id: 'nyc-williamsburg', level: 'town', name: 'Williamsburg', emoji: '🍻', vibes: ['Bars', 'Vintage', 'Waterfront'], blurb: 'Brooklyn’s bar and gig scene, vintage shops, rooftops and a waterfront park facing Manhattan.', center: [-73.9604, 40.7153], radiusKm: 1.2, wiki: ['Williamsburg, Brooklyn'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
-  { id: 'nyc-coney-island', level: 'town', name: 'Coney Island', emoji: '🎢', vibes: ['Beach', 'Rollercoasters', 'Hot dogs'], blurb: 'The city’s seaside: a wide beach, the boardwalk, the wooden Cyclone and Nathan’s hot dogs.', center: [-73.9790, 40.5745], radiusKm: 1.2, wiki: ['Coney Island', 'Luna Park, Coney Island'], categories: BEACH_CITY, pinAnchor: 'bottom' },
 ];
 
 export const NYC_SPOTS: Zone[] = [
@@ -44,7 +41,7 @@ export const NYC_SPOTS: Zone[] = [
   { id: 'nyc-washington-street', level: 'spot', townId: 'nyc-dumbo', name: 'Washington Street view', blurb: 'The famous photo: the Manhattan Bridge framed by old brick warehouses.', center: [-73.9896, 40.7032], radiusKm: 0.1, categories: ['viewpoints'] },
   { id: 'nyc-brooklyn-bridge-park', level: 'spot', townId: 'nyc-dumbo', name: 'Brooklyn Bridge Park', blurb: 'Piers, lawns and Jane’s Carousel on the river, facing the Lower Manhattan skyline.', center: [-73.9953, 40.7030], radiusKm: 0.6, wiki: ['Brooklyn Bridge Park'], categories: ['viewpoints', 'fitness', 'activities'] },
   { id: 'nyc-domino-park', level: 'spot', townId: 'nyc-williamsburg', name: 'Domino Park', blurb: 'Riverside park by the old sugar refinery, with taco stand, volleyball and sunset views.', center: [-73.9679, 40.7149], radiusKm: 0.25, wiki: ['Domino Park'], categories: ['viewpoints', 'food', 'fitness'] },
-  { id: 'nyc-coney-boardwalk', level: 'spot', townId: 'nyc-coney-island', name: 'Boardwalk & Luna Park', blurb: 'The Riegelmann Boardwalk, the 1927 Cyclone and the Wonder Wheel.', center: [-73.9778, 40.5742], radiusKm: 0.5, wiki: ['Coney Island Cyclone', 'Riegelmann Boardwalk'], categories: ['beaches', 'activities', 'food'] },
+  { id: 'nyc-coney-island', level: 'spot', townId: 'nyc-dumbo', name: 'Coney Island', blurb: 'The city’s seaside, an hour south by subway: a wide beach, the boardwalk, the 1927 Cyclone and Nathan’s hot dogs.', center: [-73.9790, 40.5745], radiusKm: 1.0, wiki: ['Coney Island', 'Coney Island Cyclone'], categories: ['beaches', 'activities', 'food', 'fitness'] },
 ];
 
 export const NYC_ZONES: Zone[] = [...NYC_TOWNS, ...NYC_SPOTS];
