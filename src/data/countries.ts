@@ -86,7 +86,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     id: 'france', name: 'France', flag: '🇫🇷', at: [2.4, 46.6], tier: 2,
-    topPlaces: ['Paris', 'Nice', 'Lyon', 'Marseille', 'Bordeaux'],
+    topPlaces: ['Paris', 'Nice & the Riviera', 'Lyon', 'Marseille', 'Bordeaux'],
     mustSee: ['Eiffel Tower', 'The Louvre', 'Mont-Saint-Michel', 'French Riviera'],
     bestTime: 'April – June, September – October', money: 'Euro (€)', language: 'French',
     knownFor: 'Food and wine, art, fashion and the Riviera',
@@ -169,8 +169,8 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Pastéis de nata, surf, port wine and sunny coasts',
   },
   {
-    id: 'germany', name: 'Germany', flag: '🇩🇪', at: [10.4, 51.0], tier: 3,
-    topPlaces: ['Berlin', 'Munich', 'Hamburg', 'Cologne'],
+    id: 'germany', name: 'Germany', flag: '🇩🇪', at: [10.4, 51.0], tier: 2,
+    topPlaces: ['Berlin', 'Munich', 'Hamburg', 'Cologne', 'Frankfurt'],
     mustSee: ['Brandenburg Gate', 'Neuschwanstein Castle', 'Oktoberfest', 'Cologne Cathedral'],
     bestTime: 'May – September', money: 'Euro (€)', language: 'German',
     knownFor: 'Beer halls, Christmas markets, castles and techno',

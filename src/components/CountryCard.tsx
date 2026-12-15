@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import { TELEGRAM_URL } from '../config/contact';
 import { fetchPlacePhotos } from '../lib/photos';
 
+const LIVE_COUNT = COUNTRIES.filter((c) => c.live).length;
+
 /** Quick facts for a country on the globe. Thailand is live; the rest are coming soon. */
 export default function CountryCard({ country: c, onEnter, onClose }: { country: Country; onEnter: () => void; onClose: () => void }) {
   const [photos, setPhotos] = useState<{ place: string; src: string }[]>([]);
@@ -46,7 +48,7 @@ export default function CountryCard({ country: c, onEnter, onClose }: { country:
           <p className="notice country-card__soon">
             <strong>🚧 {c.name} is coming soon</strong>
             <span>
-              We’re live in Thailand, the UK and Poland first.{' '}
+              We’re live in {LIVE_COUNT} countries so far.{' '}
               <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">
                 Join our Telegram
               </a>{' '}

@@ -34,6 +34,8 @@ export interface Land {
   whatLabels?: Partial<Record<WhatId, string>>;
   /** Legal note shown with cannabis listings. Only set where it is legal. */
   cannabisNote?: string;
+  /** This country's own Telegram group. Without one, the main Sabai channel is shown. */
+  telegram?: { url: string; handle: string };
 }
 
 const num = (n: number) => n.toLocaleString('en-GB');
@@ -175,6 +177,35 @@ export const LANDS: Land[] = [
     categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍸 Bars & clubs' },
     categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍸' },
     whatLabels: { ...EUROPE_WHATS, party: '🎉 Clubs & nights out', temples: '🏛️ Landmarks' },
+  },
+  {
+    id: 'germany',
+    name: 'Germany',
+    iso: 'DE',
+    flag: '🇩🇪',
+    bounds: [[5.5, 47.0], [15.5, 55.2]],
+    phoneCamera: { center: [10.4, 51.2], zoom: 4.9 },
+    tz: 'Europe/Berlin',
+    camera: { center: [10.4, 51.2], zoom: 5.5, pitch: 35, bearing: 0 },
+    currency: { format: (n) => `€${num(n)}`, budgets: EURO_BUDGETS },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍺 Bars & clubs' },
+    whatLabels: { ...EUROPE_WHATS, party: '🍺 Beer halls & clubs' },
+  },
+  {
+    id: 'france',
+    name: 'France',
+    iso: 'FR',
+    flag: '🇫🇷',
+    bounds: [[-5.5, 41.2], [9.8, 51.3]],
+    phoneCamera: { center: [2.4, 46.6], zoom: 4.7 },
+    tz: 'Europe/Paris',
+    camera: { center: [2.4, 46.6], zoom: 5.3, pitch: 35, bearing: 0 },
+    currency: { format: (n) => `€${num(n)}`, budgets: EURO_BUDGETS },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍷 Bars & clubs' },
+    categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍷' },
+    whatLabels: { ...EUROPE_WHATS, party: '🍷 Bars & nights out', temples: '🏛️ Landmarks' },
   },
   {
     id: 'uae',
