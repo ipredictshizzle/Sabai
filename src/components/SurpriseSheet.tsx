@@ -12,10 +12,13 @@ import {
   matchingCities,
   money,
   pickCity,
+  slotLabel,
+  vibeLabel,
   tripRestaurants,
   type SurpriseFilters,
   type Trip,
 } from '../lib/surprise';
+import { t, useLang } from '../i18n';
 
 interface Props {
   /** Land id when opened inside a country; undefined = anywhere in the world. */
@@ -45,6 +48,7 @@ const DAYS: { id: SurpriseFilters['days']; label: string }[] = [
 ];
 
 export default function SurpriseSheet({ country, onClose, onGo, onOpenIdea, onOpenPlace, onShare }: Props) {
+  useLang();
   const [filters, setFilters] = useState<SurpriseFilters>(() => loadFilters(country));
   const [trip, setTrip] = useState<Trip | null>(null);
   const [spinning, setSpinning] = useState<string | null>(null);
@@ -85,9 +89,9 @@ export default function SurpriseSheet({ country, onClose, onGo, onOpenIdea, onOp
     timers.current.push(
       window.setTimeout(() => {
         setSpinning(null);
-        const t = buildTrip(city, f);
-        setTrip(t);
-        tripRestaurants(t).then(setFood);
+        const next = buildTrip(city, f);
+        setTrip(next);
+        tripRestaurants(next).then(setFood);
       }, 60 + steps * steps * 7 + 150),
     );
   };
@@ -95,8 +99,8 @@ export default function SurpriseSheet({ country, onClose, onGo, onOpenIdea, onOp
   const anything = () => spin({ ...DEFAULT_SURPRISE, days: filters.days, country });
 
   return (
-    <div className="card sheet surprise" role="dialog" aria-label="Surprise Travels">
-      <button className="card__close" onClick={onClose} aria-label="Close">
+    <div className="card sheet surprise" role="dialog" aria-label={t('Surprise Travels')}>
+      <button className="card__close" onClick={onClose} aria-label={t('Close')}>
         ×
       </button>
 
@@ -106,7 +110,7 @@ export default function SurpriseSheet({ country, onClose, onGo, onOpenIdea, onOp
             🎲
           </span>
           <strong>{spinning}</strong>
-          <small>Finding your trip…</small>
+          <small>{t('Finding your trip…')}</small>
         </div>
       )}
 
@@ -116,17 +120,17 @@ export default function SurpriseSheet({ country, onClose, onGo, onOpenIdea, onOp
             <span className="surprise__dice" aria-hidden>
               🎲
             </span>
-            <h2>Surprise Travels</h2>
-            <p>{land ? `A random trip somewhere in ${land.name}, planned for you.` : 'A random country, a random city and a trip planned for you.'}</p>
+            <h2>{t('Surprise Travels')}</h2>
+            <p>{land ? t('A random trip somewhere in {country}, planned for you.', { country: t(land.name) }) : t('A random country, a random city and a trip planned for you.')}</p>
           </div>
 
           <button className="btn btn--sunset surprise__go" onClick={anything}>
-            🎲 Surprise me with anything
+            {t('🎲 Surprise me with anything')}
           </button>
 
-          <h3 className="surprise__label">Or tell us what you’re into</h3>
+          <h3 className="surprise__label">{t('Or tell us what you’re into')}</h3>
           {!country && (
-            <div className="surprise__seg" role="group" aria-label="Weather">
+            <div className="surprise__seg" role="group" aria-label={t('Weather')}>
               {(
                 [
                   ['any', '🌍 Any weather'],
@@ -135,7 +139,7 @@ export default function SurpriseSheet({ country, onClose, onGo, onOpenIdea, onOp
                 ] as const
               ).map(([id, label]) => (
                 <button key={id} className={filters.climate === id ? 'is-on' : ''} onClick={() => set({ climate: id })}>
-                  {label}
+                  {t(label)}
                 </button>
               ))}
             </div>
@@ -143,20 +147,20 @@ export default function SurpriseSheet({ country, onClose, onGo, onOpenIdea, onOp
           <div className="surprise__chips">
             {VIBES.map((v) => (
               <button key={v.id} className={`fchip ${filters.vibes.includes(v.id) ? 'is-on' : ''}`} aria-pressed={filters.vibes.includes(v.id)} onClick={() => toggleVibe(v.id)}>
-                {v.label}
+                {vibeLabel(v)}
               </button>
             ))}
           </div>
           <div className="surprise__row">
-            <div className="surprise__seg" role="group" aria-label="Trip length">
+            <div className="surprise__seg" role="group" aria-label={t('Trip length')}>
               {DAYS.map((d) => (
                 <button key={d.id} className={filters.days === d.id ? 'is-on' : ''} onClick={() => set({ days: d.id })}>
-                  {d.label}
+                  {t(d.label)}
                 </button>
               ))}
             </div>
             {!country && (
-              <div className="surprise__seg" role="group" aria-label="Budget">
+              <div className="surprise__seg" role="group" aria-label={t('Budget')}>
                 {(
                   [
                     ['any', 'Any budget'],
@@ -165,24 +169,26 @@ export default function SurpriseSheet({ country, onClose, onGo, onOpenIdea, onOp
                   ] as const
                 ).map(([id, label]) => (
                   <button key={id} className={filters.budget === id ? 'is-on' : ''} onClick={() => set({ budget: id })}>
-                    {label}
+                    {t(label)}
                   </button>
                 ))}
               </div>
             )}
           </div>
           <p className="surprise__count">
-            {matches.length ? `${matches.length} place${matches.length > 1 ? 's' : ''} match` : 'Nothing matches all of that: try fewer choices.'}
+            {matches.length
+              ? t(matches.length > 1 ? '{n} places match' : '{n} place matches', { n: matches.length })
+              : t('Nothing matches all of that: try fewer choices.')}
           </p>
           <button className="btn btn--sunset surprise__go" disabled={!matches.length} onClick={() => spin(filters)}>
-            🎲 Surprise me
+            {t('🎲 Surprise me')}
           </button>
           {matches.length > 1 && (
             <button className="link-btn surprise__vote" onClick={() => onShare(pickSome(filters, 3))}>
-              🗳️ Let a group vote between 3 surprise trips
+              {t('🗳️ Let a group vote between {n} surprise trips', { n: 3 })}
             </button>
           )}
-          {!country && <p className="surprise__note">Live in {LANDS.length} countries and counting.</p>}
+          {!country && <p className="surprise__note">{t('Live in {n} countries and counting.', { n: LANDS.length })}</p>}
         </div>
       )}
 
@@ -241,31 +247,33 @@ function TripView({
   onBack: () => void;
   onShare: () => void;
 }) {
+  useLang();
   const land = landById(trip.country);
   const photo = regionPhotos(trip.city.id)[0]?.src ?? (trip.city as { fallbackPhotos?: string[] }).fallbackPhotos?.[0];
   return (
     <div className="surprise__trip">
       <div className="surprise__cover" style={photo ? { backgroundImage: `linear-gradient(180deg, rgba(15,10,35,.05) 30%, rgba(15,10,35,.8) 100%), url("${photo}")` } : undefined}>
-        <span className="surprise__tag">🎲 You’re going to…</span>
+        <span className="surprise__tag">{t('🎲 You’re going to…')}</span>
         <h2>
           {trip.city.name} <span>{land.flag}</span>
         </h2>
         <p>
-          {land.name} · {trip.days.length === 1 ? 'Day trip' : `${trip.days.length} days`} · activities about {money(trip.country, trip.cost)}
+          {t(land.name)} · {trip.days.length === 1 ? t('Day trip') : t('{n} days', { n: trip.days.length })} ·{' '}
+          {t('activities about {price}', { price: money(trip.country, trip.cost) })}
         </p>
       </div>
       <div className="surprise__actions">
         <button className="btn btn--sunset" onClick={() => onGo(trip.city.id)}>
-          ✈️ Take me there
+          {t('✈️ Take me there')}
         </button>
         <button className="btn btn--ghost" onClick={onAgain}>
-          🎲 Spin again
+          {t('🎲 Spin again')}
         </button>
       </div>
       {trip.days.map((d) => (
         <section key={d.day} className="surprise__day">
           <h3>
-            Day {d.day}
+            {t('Day {n}', { n: d.day })}
             {d.area && <small> · {d.area.name}</small>}
           </h3>
           <ol>
@@ -273,7 +281,7 @@ function TripView({
               item.kind === 'idea' ? (
                 <li key={item.idea.id}>
                   <button onClick={() => onOpenIdea(trip.city.id, item.idea)}>
-                    <span className="surprise__slot">{item.slot}</span>
+                    <span className="surprise__slot">{slotLabel(item.slot)}</span>
                     <span className="surprise__emoji" aria-hidden>
                       {item.idea.emoji}
                     </span>
@@ -287,7 +295,7 @@ function TripView({
               ) : (
                 <li key={item.place.id} className="surprise__food">
                   <button onClick={() => onOpenPlace(trip.city.id, item.place)}>
-                    <span className="surprise__slot">{item.slot}</span>
+                    <span className="surprise__slot">{slotLabel(item.slot)}</span>
                     <span className="surprise__emoji" aria-hidden>
                       🍽️
                     </span>
@@ -304,13 +312,13 @@ function TripView({
       ))}
       <div className="surprise__actions">
         <button className="btn btn--ghost" onClick={onShare}>
-          👥 Send to a group chat
+          {t('👥 Send to a group chat')}
         </button>
         <button className="btn btn--ghost" onClick={onBack}>
-          ⚙️ Change what I’m into
+          {t('⚙️ Change what I’m into')}
         </button>
       </div>
-      <p className="surprise__note">Prices are rough guides per person. Restaurants come from the map; check opening hours before you go.</p>
+      <p className="surprise__note">{t('Prices are rough guides per person. Restaurants come from the map; check opening hours before you go.')}</p>
     </div>
   );
 }

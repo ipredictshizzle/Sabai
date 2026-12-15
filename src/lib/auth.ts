@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
+import { t } from '../i18n';
 
 export interface Profile {
   id: string;
@@ -67,16 +68,16 @@ export async function getAuthProviders(): Promise<{ email: boolean; google: bool
 }
 
 export async function sendEmailLink(email: string) {
-  if (!supabase) throw new Error('Sign-in is not available right now.');
+  if (!supabase) throw new Error(t('Sign-in is not available right now.'));
   const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: returnUrl() } });
   if (error) {
-    if (/rate limit/i.test(error.message)) throw new Error('Too many sign-in emails just now. Please try again in a few minutes.');
+    if (/rate limit/i.test(error.message)) throw new Error(t('Too many sign-in emails just now. Please try again in a few minutes.'));
     throw new Error(error.message);
   }
 }
 
 export async function signInWithGoogle() {
-  if (!supabase) throw new Error('Sign-in is not available right now.');
+  if (!supabase) throw new Error(t('Sign-in is not available right now.'));
   const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: returnUrl() } });
   if (error) throw new Error(error.message);
 }
@@ -88,5 +89,5 @@ export async function signOut() {
 export async function updateDisplayName(userId: string, displayName: string) {
   if (!supabase) return;
   const { error } = await supabase.from('profiles').update({ display_name: displayName }).eq('id', userId);
-  if (error) throw new Error('Could not save your name. Please try again.');
+  if (error) throw new Error(t('Could not save your name. Please try again.'));
 }

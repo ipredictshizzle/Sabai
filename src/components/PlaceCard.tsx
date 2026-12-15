@@ -10,6 +10,7 @@ import TelegramCard from './TelegramCard';
 import { PlanRow } from './PlansSheet';
 import type { Plan } from '../lib/plans';
 import Reviews from './Reviews';
+import { t, useLang } from '../i18n';
 
 interface Props {
   place: Place;
@@ -26,13 +27,14 @@ interface Props {
 const prettyUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, onMakePlan, userId, onNeedSignIn, onOpenProfile }: Props) {
+  useLang();
   const [routeState, setRouteState] = useState<{ status: 'idle' | 'loading' } | { status: 'done'; route: Route } | { status: 'error'; message: string }>({
     status: 'idle',
   });
   const st = openState(place.hours);
   const week = weekLines(place.hours);
   const color = CATEGORY_COLORS[place.category];
-  const photos = [...(place.photos ?? []), satellitePhoto(place.lng, place.lat, 17.4, 'Exact location')];
+  const photos = [...(place.photos ?? []), satellitePhoto(place.lng, place.lat, 17.4, t('Exact location'))];
   const google = googlePlaceUrl(place.name, place.address);
 
   async function showRoute() {
@@ -50,12 +52,12 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
 
   return (
     <div className="card sheet place-card" role="dialog" aria-label={place.name}>
-      <button className="card__close card__close--back" onClick={onBack} aria-label="Back to list">
+      <button className="card__close card__close--back" onClick={onBack} aria-label={t('Back to list')}>
         ‹
       </button>
       <PhotoStrip photos={photos}>
         <span className="hero__crumb" style={{ background: color }}>
-          {CATEGORY_LABELS[place.category]}
+          {t(CATEGORY_LABELS[place.category])}
         </span>
       </PhotoStrip>
 
@@ -68,16 +70,19 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
 
         {place.source === 'sabai-listed' && (
           <div className="notice notice--green">
-            <strong>🌿 Sabai pick</strong>
-            <span>A licensed shop listed by the Sabai team. {activeLand().cannabisNote ?? 'Thai rules require a medical certificate or prescription to buy; ask the shop.'}</span>
+            <strong>🌿 {t('Sabai pick')}</strong>
+            <span>{t('A licensed shop listed by the Sabai team.')} {activeLand().cannabisNote ?? 'Thai rules require a medical certificate or prescription to buy; ask the shop.'}</span>
           </div>
         )}
         {place.licence && (
           <div className="notice notice--green">
-            <strong>🌿 DTAM licensed clinic</strong>
+            <strong>🌿 {t('DTAM licensed clinic')}</strong>
             <span>
-              Licence {place.licence.code}, valid until {place.licence.expires}. Checked on the official DTAM map{' '}
-              {place.licence.verifiedAt.slice(0, 10)}. A prescription is required.
+              {t('Licence {code}, valid until {expires}. Checked on the official DTAM map {date}. A prescription is required.', {
+                code: place.licence.code,
+                expires: place.licence.expires,
+                date: place.licence.verifiedAt.slice(0, 10),
+              })}
             </span>
           </div>
         )}
@@ -85,22 +90,22 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
         <div className="actions">
           <button className="action" onClick={showRoute} disabled={routeState.status === 'loading'}>
             <span className="action__icon action__icon--primary">🚗</span>
-            {routeState.status === 'loading' ? 'Finding…' : 'Route'}
+            {routeState.status === 'loading' ? t('Finding…') : t('Route')}
           </button>
           <a className="action" href={google} target="_blank" rel="noreferrer">
             <span className="action__icon">📷</span>
-            Photos & menu
+            {t('Photos & menu')}
           </a>
           {place.phone && (
             <a className="action" href={`tel:${place.phone}`}>
               <span className="action__icon">📞</span>
-              Call
+              {t('Call')}
             </a>
           )}
           {place.website && (
             <a className="action" href={place.website} target="_blank" rel="noreferrer">
               <span className="action__icon">🌐</span>
-              Website
+              {t('Website')}
             </a>
           )}
         </div>
@@ -108,14 +113,14 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
         <button className="go-here" onClick={onMakePlan}>
           <span className="go-here__emoji">🙋</span>
           <span>
-            <strong>I’m going here</strong>
-            <small>Make a plan so others can join you</small>
+            <strong>{t('I’m going here')}</strong>
+            <small>{t('Make a plan so others can join you')}</small>
           </span>
           <span aria-hidden>›</span>
         </button>
         {plans.length > 0 && (
           <section className="section">
-            <h3 className="section__title">🔥 Who’s going here</h3>
+            <h3 className="section__title">🔥 {t('Who’s going here')}</h3>
             <ul className="plan-list">
               {plans.map((p) => (
                 <li key={p.id}>
@@ -128,7 +133,7 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
 
         {routeState.status === 'done' && (
           <p className="route-result">
-            About <strong>{routeState.route.minutes} min</strong> · {routeState.route.km} km by road
+            {t('About')} <strong>{t('{n} min', { n: routeState.route.minutes })}</strong> · {t('{n} km by road', { n: routeState.route.km })}
           </p>
         )}
         {routeState.status === 'error' && <p className="route-result route-result--error">{routeState.message}</p>}
@@ -158,7 +163,7 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
 
         {week.length > 0 && (
           <details className="hours">
-            <summary>🕒 Opening hours</summary>
+            <summary>🕒 {t('Opening hours')}</summary>
             <ul>
               {week.map((l) => (
                 <li key={l}>{l}</li>
@@ -169,18 +174,18 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
 
         <a className="google-link" href={google} target="_blank" rel="noreferrer">
           <span>
-            <strong>See photos, menu & reviews</strong>
-            <small>Opens {place.name} on Google Maps</small>
+            <strong>{t('See photos, menu & reviews')}</strong>
+            <small>{t('Opens {name} on Google Maps', { name: place.name })}</small>
           </span>
           <span aria-hidden>↗</span>
         </a>
 
         <Reviews place={place} userId={userId} onNeedSignIn={onNeedSignIn} onOpenProfile={onOpenProfile} />
         <div className="section">
-          <TelegramCard compact title="Been here? Tell us on Telegram" />
+          <TelegramCard compact title={t('Been here? Tell us on Telegram')} />
         </div>
         <p className="source-note">
-          {place.source === 'mapbox' ? 'Place info © Mapbox. Details can change; check before you go.' : 'Listed by Sabai.'}
+          {place.source === 'mapbox' ? t('Place info © Mapbox. Details can change; check before you go.') : t('Listed by Sabai.')}
         </p>
       </div>
     </div>

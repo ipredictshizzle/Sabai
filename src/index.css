@@ -4868,3 +4868,13 @@ a.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
   background: #f1edff;
   font-weight: 600;
 }
+
+/* Right-to-left (Arabic): close buttons move to the other corner so they don't cover titles and flags. */
+[dir='rtl'] .card__close {
+  right: auto;
+  left: 10px;
+}
+[dir='rtl'] .card__close--back {
+  left: auto;
+  right: 10px;
+}

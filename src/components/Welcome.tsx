@@ -1,4 +1,5 @@
 import TelegramCard from './TelegramCard';
+import { t, useLang } from '../i18n';
 
 interface Props {
   onStart: () => void;
@@ -13,29 +14,30 @@ const STEPS = [
 
 /** First-visit welcome: what Sabai is and how to use it, in four steps. */
 export default function Welcome({ onStart }: Props) {
+  useLang();
   return (
-    <div className="welcome" role="dialog" aria-label="Welcome to Sabai">
+    <div className="welcome" role="dialog" aria-label={t('Welcome to Sabai')}>
       <div className="welcome__card">
         <div className="welcome__logo">
           Sabai<span>.</span>
         </div>
-        <p className="welcome__tagline">Find things to do wherever you are, and people to do them with.</p>
-        <p className="welcome__motto">Explore · Relax · Enjoy</p>
+        <p className="welcome__tagline">{t('Find things to do wherever you are, and people to do them with.')}</p>
+        <p className="welcome__motto">{t('Explore · Relax · Enjoy')}</p>
         <ol className="welcome__steps">
           {STEPS.map((s, i) => (
             <li key={s.title} style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
               <span className="welcome__icon">{s.icon}</span>
               <span>
-                <strong>{s.title}</strong>
-                <small>{s.text}</small>
+                <strong>{t(s.title)}</strong>
+                <small>{t(s.text)}</small>
               </span>
             </li>
           ))}
         </ol>
         <button className="btn btn--sunset" onClick={onStart}>
-          Start exploring →
+          {t('Start exploring')} →
         </button>
-        <TelegramCard compact title="Join our Telegram community" />
+        <TelegramCard compact title={t('Join our Telegram community')} />
       </div>
     </div>
   );

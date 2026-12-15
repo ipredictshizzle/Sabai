@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Region } from '../data/regions';
 import { fetchWikipediaPhotos } from '../lib/photos';
 import { regionPhotos } from '../lib/localPhotos';
+import { t, useLang } from '../i18n';
 
 interface Props {
   region: Region;
@@ -32,6 +33,7 @@ function useRegionPhotos(region: Region) {
 }
 
 export default function RegionCard({ region, onVisit, onClose }: Props) {
+  useLang();
   const allPhotos = useRegionPhotos(region);
   const [failed, setFailed] = useState<string[]>([]);
   const photos = allPhotos.filter((p) => !failed.includes(p));
@@ -40,15 +42,15 @@ export default function RegionCard({ region, onVisit, onClose }: Props) {
   useEffect(() => setIndex(0), [region]);
   useEffect(() => {
     if (photos.length < 2) return;
-    const t = setInterval(() => setIndex((i) => (i + 1) % photos.length), 3500);
-    return () => clearInterval(t);
+    const timer = setInterval(() => setIndex((i) => (i + 1) % photos.length), 3500);
+    return () => clearInterval(timer);
   }, [photos.length]);
 
   const live = region.status === 'live';
 
   return (
     <div className={`card region-card ${live ? 'is-live' : 'is-soon'}`} role="dialog" aria-label={region.name}>
-      <button className="card__close" onClick={onClose} aria-label="Close">
+      <button className="card__close" onClick={onClose} aria-label={t('Close')}>
         ×
       </button>
       <div className="region-card__photo">
@@ -63,20 +65,20 @@ export default function RegionCard({ region, onVisit, onClose }: Props) {
         ) : (
           <div className="region-card__placeholder">{region.name}</div>
         )}
-        {!live && <span className="badge badge--soon">Coming soon</span>}
+        {!live && <span className="badge badge--soon">{t('Coming soon')}</span>}
       </div>
       <div className="card__body">
         <h2>{region.name}</h2>
         <p>{region.tagline}</p>
         {live ? (
           <>
-            <p className="region-card__question">Do you want to visit {region.name}?</p>
+            <p className="region-card__question">{t('Do you want to visit {place}?', { place: region.name })}</p>
             <button className="btn btn--primary" onClick={onVisit}>
-              Yes, take me to {region.name}
+              {t('Yes, take me to {place}', { place: region.name })}
             </button>
           </>
         ) : (
-          <p className="region-card__soon">{region.name} is coming soon.</p>
+          <p className="region-card__soon">{t('{place} is coming soon.', { place: region.name })}</p>
         )}
       </div>
     </div>

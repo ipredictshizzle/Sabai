@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { getAuthProviders, sendEmailLink, signInWithGoogle, signOut, updateDisplayName, type Profile } from '../lib/auth';
 import TelegramCard from './TelegramCard';
 import TelegramJoin from './TelegramJoin';
+import { t, useLang } from '../i18n';
 
 interface Props {
   session: Session | null;
@@ -16,16 +17,17 @@ interface Props {
 
 /** Sign in (Google or email link) or, when signed in, your profile. */
 export default function AccountSheet({ session, profile, onProfile, onClose, reason, onOpenProfile }: Props) {
+  useLang();
   return (
-    <div className="modal" role="dialog" aria-label={session ? 'Your account' : 'Sign in'} onClick={onClose}>
+    <div className="modal" role="dialog" aria-label={session ? t('Your account') : t('Sign in')} onClick={onClose}>
       <div className="modal__card" onClick={(e) => e.stopPropagation()}>
-        <button className="card__close" onClick={onClose} aria-label="Close">
+        <button className="card__close" onClick={onClose} aria-label={t('Close')}>
           ×
         </button>
         {session ? <SignedIn session={session} profile={profile} onProfile={onProfile} onOpenProfile={onOpenProfile} /> : <SignIn reason={reason} />}
         <TelegramCard />
         <div className="account__qr">
-          <TelegramJoin small label="Show Telegram QR code" />
+          <TelegramJoin small label={t('Show Telegram QR code')} />
         </div>
       </div>
     </div>
@@ -33,6 +35,7 @@ export default function AccountSheet({ session, profile, onProfile, onClose, rea
 }
 
 function SignIn({ reason }: { reason?: string | null }) {
+  useLang();
   const [email, setEmail] = useState('');
   const [state, setState] = useState<{ status: 'idle' | 'sending' | 'sent' } | { status: 'error'; message: string }>({ status: 'idle' });
   const [google, setGoogle] = useState<boolean | null>(null);
@@ -64,12 +67,12 @@ function SignIn({ reason }: { reason?: string | null }) {
     return (
       <div className="account">
         <div className="account__big">📬</div>
-        <h2>Check your email</h2>
+        <h2>{t('Check your email')}</h2>
         <p>
-          We sent a sign-in link to <strong>{email}</strong>. Open it on this device and you’ll come straight back here, signed in.
+          {t('We sent a sign-in link to')} <strong>{email}</strong>. {t('Open it on this device and you’ll come straight back here, signed in.')}
         </p>
         <button className="link-btn" onClick={() => setState({ status: 'idle' })}>
-          Use a different email
+          {t('Use a different email')}
         </button>
       </div>
     );
@@ -77,18 +80,18 @@ function SignIn({ reason }: { reason?: string | null }) {
   return (
     <div className="account">
       <div className="account__big">👋</div>
-      <h2>Join Sabai</h2>
-      <p>{reason ?? 'Sign in to see who’s going out, join plans and leave reviews. It’s free.'}</p>
+      <h2>{t('Join Sabai')}</h2>
+      <p>{reason ? t(reason) : t('Sign in to see who’s going out, join plans and leave reviews. It’s free.')}</p>
 
       {google !== false && (
         <button className="btn btn--google" onClick={withGoogle} disabled={google === null}>
-          <GoogleG /> Continue with Google
+          <GoogleG /> {t('Continue with Google')}
         </button>
       )}
-      {google !== false && <div className="divider">or</div>}
+      {google !== false && <div className="divider">{t('or')}</div>}
 
       <form onSubmit={submit} className="email-form">
-        <label htmlFor="sabai-email">Email</label>
+        <label htmlFor="sabai-email">{t('Email')}</label>
         <input
           id="sabai-email"
           type="email"
@@ -100,18 +103,18 @@ function SignIn({ reason }: { reason?: string | null }) {
           onChange={(e) => setEmail(e.target.value)}
         />
         <button className="btn btn--sunset" type="submit" disabled={state.status === 'sending'}>
-          {state.status === 'sending' ? 'Sending…' : 'Email me a sign-in link'}
+          {state.status === 'sending' ? t('Sending…') : t('Email me a sign-in link')}
         </button>
       </form>
       {state.status === 'error' && <p className="form-error">{state.message}</p>}
       <p className="fine-print">
-        No password needed. By signing in you agree to our{' '}
+        {t('No password needed. By signing in you agree to our')}{' '}
         <a href={`${import.meta.env.BASE_URL}terms.html`} target="_blank" rel="noreferrer">
-          terms
+          {t('terms')}
         </a>{' '}
-        and{' '}
+        {t('and')}{' '}
         <a href={`${import.meta.env.BASE_URL}privacy.html`} target="_blank" rel="noreferrer">
-          privacy policy
+          {t('privacy policy')}
         </a>
         .
       </p>
@@ -120,6 +123,7 @@ function SignIn({ reason }: { reason?: string | null }) {
 }
 
 function SignedIn({ session, profile, onProfile, onOpenProfile }: { session: Session; profile: Profile | null; onProfile: (p: Profile) => void; onOpenProfile?: (id: string) => void }) {
+  useLang();
   const [name, setName] = useState(profile?.display_name ?? '');
   const [saved, setSaved] = useState<'idle' | 'saving' | 'saved' | string>('idle');
   useEffect(() => setName(profile?.display_name ?? ''), [profile]);
@@ -141,24 +145,24 @@ function SignedIn({ session, profile, onProfile, onOpenProfile }: { session: Ses
   return (
     <div className="account">
       <Avatar profile={profile} size={64} />
-      <h2>{profile?.display_name ?? 'You’re signed in'}</h2>
+      <h2>{profile?.display_name ?? t('You’re signed in')}</h2>
       <p>{session.user.email}</p>
       {onOpenProfile && (
         <button className="btn btn--sunset" onClick={() => onOpenProfile(session.user.id)}>
-          👤 View &amp; edit my profile
+          👤 {t('View & edit my profile')}
         </button>
       )}
       <form onSubmit={save} className="email-form">
-        <label htmlFor="sabai-name">Your name on Sabai</label>
+        <label htmlFor="sabai-name">{t('Your name on Sabai')}</label>
         <input id="sabai-name" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
         <button className="btn btn--ghost" type="submit" disabled={saved === 'saving'}>
-          {saved === 'saving' ? 'Saving…' : saved === 'saved' ? 'Saved ✓' : 'Save name'}
+          {saved === 'saving' ? t('Saving…') : saved === 'saved' ? t('Saved ✓') : t('Save name')}
         </button>
       </form>
       {saved !== 'idle' && saved !== 'saving' && saved !== 'saved' && <p className="form-error">{saved}</p>}
-      <p className="account__soon">🙌 Post plans, add friends and chat: tap 💬 at the top.</p>
+      <p className="account__soon">🙌 {t('Post plans, add friends and chat: tap 💬 at the top.')}</p>
       <button className="link-btn" onClick={() => signOut()}>
-        Sign out
+        {t('Sign out')}
       </button>
     </div>
   );

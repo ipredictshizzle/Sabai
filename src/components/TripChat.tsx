@@ -7,6 +7,7 @@ import { regionPhotos } from '../lib/localPhotos';
 import { DEFAULT_SURPRISE, buildTrip, pickCity, type Trip } from '../lib/surprise';
 import { parseMessage, pollMessage, tripIdeas, tripMessage, voteMessage, type SharedPoll, type SharedTrip } from '../lib/tripShare';
 import { Avatar } from './AccountSheet';
+import { t, useLang } from '../i18n';
 
 /** Latest vote of each person, per poll: pollId → (userId → option). */
 export function collectVotes(messages: Pick<Message, 'sender_id' | 'body'>[]) {
@@ -21,6 +22,7 @@ export function collectVotes(messages: Pick<Message, 'sender_id' | 'body'>[]) {
 }
 
 function Cover({ cityId, small }: { cityId: string; small?: boolean }) {
+  useLang();
   const city = cityById(cityId);
   const land = landById(landOf(city));
   const photo = regionPhotos(cityId)[0]?.src ?? (city as { fallbackPhotos?: string[] } | undefined)?.fallbackPhotos?.[0];
@@ -29,27 +31,28 @@ function Cover({ cityId, small }: { cityId: string; small?: boolean }) {
       <strong>
         {city?.name ?? cityId} {land.flag}
       </strong>
-      {!small && <small>{land.name}</small>}
+      {!small && <small>{t(land.name)}</small>}
     </div>
   );
 }
 
 export function TripBubble({ trip, onOpenCity }: { trip: SharedTrip; onOpenCity?: (id: string) => void }) {
+  useLang();
   const days = tripIdeas(trip);
   return (
     <div className="trip-msg">
-      <span className="trip-msg__tag">🎲 Surprise trip</span>
+      <span className="trip-msg__tag">🎲 {t('Surprise trip')}</span>
       <Cover cityId={trip.c} />
       <ol className="trip-msg__days">
         {days.map((ideas, i) => (
           <li key={i}>
-            <b>Day {i + 1}</b> {ideas.map((x) => `${x.emoji} ${x.name}`).join(' · ')}
+            <b>{t('Day {n}', { n: i + 1 })}</b> {ideas.map((x) => `${x.emoji} ${x.name}`).join(' · ')}
           </li>
         ))}
       </ol>
       {onOpenCity && (
         <button className="mini-btn" onClick={() => onOpenCity(trip.c)}>
-          🗺️ See it on the map
+          🗺️ {t('See it on the map')}
         </button>
       )}
     </div>
@@ -71,14 +74,15 @@ export function PollBubble({
   onVote: (body: string) => void;
   onOpenCity?: (id: string) => void;
 }) {
+  useLang();
   const [open, setOpen] = useState<number | null>(null);
   const tally = poll.o.map((_, i) => [...(votes ?? new Map()).entries()].filter(([, o]) => o === i).map(([u]) => u));
-  const total = tally.reduce((a, t) => a + t.length, 0);
-  const top = Math.max(0, ...tally.map((t) => t.length));
+  const total = tally.reduce((a, x) => a + x.length, 0);
+  const top = Math.max(0, ...tally.map((x) => x.length));
   const mine = votes?.get(me);
   return (
     <div className="trip-msg trip-poll">
-      <span className="trip-msg__tag">🗳️ Group vote: where should we go?</span>
+      <span className="trip-msg__tag">🗳️ {t('Group vote: where should we go?')}</span>
       {poll.o.map((o, i) => {
         const n = tally[i].length;
         const lead = n > 0 && n === top;
@@ -89,8 +93,8 @@ export function PollBubble({
               <span className="poll-opt__bar" style={{ width: total ? `${(n / total) * 100}%` : 0 }} />
               <span className="poll-opt__count">
                 {lead && '👑 '}
-                {n} vote{n === 1 ? '' : 's'}
-                {mine === i && ' · yours'}
+                {n === 1 ? t('1 vote') : t('{n} votes', { n })}
+                {mine === i && ` · ${t('yours')}`}
               </span>
             </button>
             <span className="poll-opt__who">
@@ -98,7 +102,7 @@ export function PollBubble({
                 <Avatar key={u} profile={people.get(u) ?? null} size={20} />
               ))}
               <button className="link-btn" onClick={() => setOpen(open === i ? null : i)}>
-                {open === i ? 'Hide plan' : 'See plan'}
+                {open === i ? t('Hide plan') : t('See plan')}
               </button>
             </span>
             {open === i && (
@@ -109,7 +113,7 @@ export function PollBubble({
           </div>
         );
       })}
-      <small className="trip-poll__hint">{mine === undefined ? 'Tap a place to vote. You can change your vote.' : 'Tap another place to change your vote.'}</small>
+      <small className="trip-poll__hint">{mine === undefined ? t('Tap a place to vote. You can change your vote.') : t('Tap another place to change your vote.')}</small>
     </div>
   );
 }
@@ -129,10 +133,11 @@ function randomTrips(n: number): Trip[] {
 
 /** 🎲 in the chat composer: a surprise trip or a vote for the whole group. */
 export function SurpriseComposer({ onPost }: { onPost: (body: string) => void }) {
+  useLang();
   const [open, setOpen] = useState(false);
   return (
     <div className="surprise-compose">
-      <button type="button" className="chat__dice" aria-label="Surprise trip or group vote" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button type="button" className="chat__dice" aria-label={t('Surprise trip or group vote')} aria-expanded={open} onClick={() => setOpen(!open)}>
         🎲
       </button>
       {open && (
@@ -142,11 +147,11 @@ export function SurpriseComposer({ onPost }: { onPost: (body: string) => void })
             role="menuitem"
             onClick={() => {
               setOpen(false);
-              const [t] = randomTrips(1);
-              if (t) onPost(tripMessage(t));
+              const [trip] = randomTrips(1);
+              if (trip) onPost(tripMessage(trip));
             }}
           >
-            🎲 Surprise trip for all of us
+            🎲 {t('Surprise trip for all of us')}
           </button>
           <button
             type="button"
@@ -157,7 +162,7 @@ export function SurpriseComposer({ onPost }: { onPost: (body: string) => void })
               if (ts.length) onPost(pollMessage(ts));
             }}
           >
-            🗳️ Vote between 3 surprise trips
+            🗳️ {t('Vote between 3 surprise trips')}
           </button>
         </div>
       )}

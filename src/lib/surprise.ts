@@ -7,6 +7,7 @@ import { landById, landOf } from '../data/lands';
 import type { Idea, WhatId } from '../data/ideas';
 import type { Zone } from '../data/phuketZones';
 import { getZonePlaces, type Place } from './places';
+import { t } from '../i18n';
 
 export type Climate = 'any' | 'hot' | 'cool';
 export type Vibe = 'party' | 'beach' | 'culture' | 'food' | 'nature' | 'sport' | 'shopping' | 'chill';
@@ -35,11 +36,11 @@ export const VIBES: { id: Vibe; label: string; whats: WhatId[] }[] = [
 export const DEFAULT_SURPRISE: SurpriseFilters = { climate: 'any', vibes: [], days: 2, budget: 'any' };
 
 /** Rough feel of the weather most of the year. */
-const HOT = new Set(['phuket', 'samui', 'bangkok', 'pattaya', 'chiangmai', 'krabi', 'dubai', 'la', 'seville', 'malaga', 'ibiza', 'barcelona', 'madrid', 'nice']);
+const HOT = new Set(['phuket', 'samui', 'bangkok', 'pattaya', 'chiangmai', 'krabi', 'dubai', 'la', 'seville', 'malaga', 'ibiza', 'barcelona', 'madrid', 'nice', 'rome', 'naples']);
 /** Cheap to visit for most travellers. */
 const BUDGET = new Set(['thailand', 'poland']);
 /** Places people go to splash out. */
-const TREAT = new Set(['dubai', 'ibiza', 'nice', 'la', 'london', 'paris', 'amsterdam', 'munich']);
+const TREAT = new Set(['dubai', 'ibiza', 'nice', 'la', 'london', 'paris', 'amsterdam', 'munich', 'venice', 'naples']);
 
 /** Ideas that are never part of a random trip. */
 const SKIP: WhatId[] = ['cannabis', 'events'];
@@ -180,15 +181,33 @@ export async function tripRestaurants(trip: Trip): Promise<Record<number, Place[
 
 export function money(country: string, [a, b]: [number, number]) {
   const f = landById(country).currency.format;
-  if (!b) return 'Free';
+  if (!b) return t('Free');
   return a === b ? f(a) : `${f(a)} – ${f(b)}`;
 }
 
 /** Short text version (for sharing in chats). */
-export function tripSummary(t: Trip): string {
-  const land = landById(t.country);
-  return `${land.flag} ${t.city.name}, ${land.name}: ${t.days.length} day${t.days.length > 1 ? 's' : ''} of ${t.days
+export function tripSummary(trip: Trip): string {
+  const land = landById(trip.country);
+  const n = trip.days.length;
+  const what = trip.days
     .flatMap((d) => d.stops.map((s) => s.idea.name))
     .slice(0, 4)
-    .join(', ')}…`;
+    .join(', ');
+  return t(n > 1 ? '{flag} {city}, {country}: {n} days of {what}…' : '{flag} {city}, {country}: {n} day of {what}…', {
+    flag: land.flag,
+    city: trip.city.name,
+    country: t(land.name),
+    n,
+    what,
+  });
+}
+
+/** Label for a vibe chip, translated at display time. */
+export function vibeLabel(v: { label: string }): string {
+  return t(v.label);
+}
+
+/** Time-of-day slot label (Morning, Lunch, Afternoon, Dinner, Evening), translated. */
+export function slotLabel(slot: string): string {
+  return t(slot);
 }

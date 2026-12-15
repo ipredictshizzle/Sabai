@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { BUDGETS, WHATS, fitsBudget, priceLabel, type BudgetId, type Idea, type WhatId } from '../data/ideas';
 import { eventDates, upcomingEvents, type SabaiEvent } from '../data/events';
 import { eventCityId, zoneById, type City } from '../data/cities';
+import { t, useLang } from '../i18n';
 
 export interface Filters {
   what: WhatId[];
@@ -56,6 +57,7 @@ interface Props {
 
 /** Drop-down under the ☰ Filters button: what you want to do + budget → matching things to do in the current city. */
 export default function FilterPanel({ city, filters, onChange, onPickIdea, onPickEvent, onClose }: Props) {
+  useLang();
   const { what, budget } = filters;
 
   const ideas = useMemo(
@@ -71,45 +73,45 @@ export default function FilterPanel({ city, filters, onChange, onPickIdea, onPic
   const total = ideas.length + events.length;
 
   return (
-    <div className="filters" role="dialog" aria-label="Filters">
+    <div className="filters" role="dialog" aria-label={t('Filters')}>
       <div className="filters__head">
         <strong>
-          <FilterIcon size={18} /> Filters
+          <FilterIcon size={18} /> {t('Filters')}
         </strong>
         {filterCount(filters) > 0 && (
           <button className="filters__clear" onClick={() => onChange(NO_FILTERS)}>
-            Clear all
+            {t('Clear all')}
           </button>
         )}
-        <button className="filters__close" onClick={onClose} aria-label="Close filters">
+        <button className="filters__close" onClick={onClose} aria-label={t('Close filters')}>
           ✕
         </button>
       </div>
 
       <div className="filters__body">
-        <p className="filters__label">What do you want to do?</p>
+        <p className="filters__label">{t('What do you want to do?')}</p>
         <div className="filters__chips">
           {whats.map((w) => (
             <button key={w.id} className={`fchip ${what.includes(w.id) ? 'is-on' : ''}`} aria-pressed={what.includes(w.id)} onClick={() => toggle(w.id)}>
-              {w.label}
+              {t(w.label)}
             </button>
           ))}
         </div>
 
         <label className="filters__label" htmlFor="f-budget">
-          Budget per person
+          {t('Budget per person')}
         </label>
         <select id="f-budget" className="filters__select" value={budget} onChange={(e) => onChange({ ...filters, budget: e.target.value as BudgetId })}>
           {BUDGETS.map((b) => (
             <option key={b.id} value={b.id}>
               {b.id === 'any' ? '💸 ' : b.id === 'free' ? '🆓 ' : '฿ '}
-              {b.label}
+              {t(b.label)}
             </option>
           ))}
         </select>
 
         <p className="filters__count">
-          {total === 0 ? 'Nothing matches. Try a bigger budget or fewer filters.' : `${total} ${total === 1 ? 'idea' : 'ideas'} in ${city.name}`}
+          {total === 0 ? t('Nothing matches. Try a bigger budget or fewer filters.') : total === 1 ? t('1 idea in {city}', { city: city.name }) : t('{n} ideas in {city}', { n: total, city: city.name })}
         </p>
 
         <ul className="filters__results">
@@ -123,7 +125,7 @@ export default function FilterPanel({ city, filters, onChange, onPickIdea, onPic
                     {eventDates(e)} · {e.where}
                   </small>
                 </span>
-                <span className="fidea__price">Event</span>
+                <span className="fidea__price">{t('Event')}</span>
               </button>
             </li>
           ))}
@@ -137,12 +139,12 @@ export default function FilterPanel({ city, filters, onChange, onPickIdea, onPic
                     📍 {zoneById(i.zone)?.name ?? city.name} · {i.note}
                   </small>
                 </span>
-                <span className={`fidea__price ${i.price?.[1] === 0 ? 'is-free' : ''}`}>{priceLabel(i)}</span>
+                <span className={`fidea__price ${i.price?.[1] === 0 ? 'is-free' : ''}`}>{t(priceLabel(i))}</span>
               </button>
             </li>
           ))}
         </ul>
-        <p className="filters__fine">Typical prices per person, to help you plan. Always check before you go.</p>
+        <p className="filters__fine">{t('Typical prices per person, to help you plan. Always check before you go.')}</p>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Photo } from '../lib/photos';
+import { t, useLang } from '../i18n';
 
 interface Props {
   photos: Photo[];
@@ -11,6 +12,7 @@ interface Props {
 
 /** Swipeable photo header with dots, captions and credits. */
 export default function PhotoStrip({ photos, fallback, children }: Props) {
+  useLang();
   const [failed, setFailed] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
   const track = useRef<HTMLDivElement>(null);
@@ -59,16 +61,16 @@ export default function PhotoStrip({ photos, fallback, children }: Props) {
         <>
           <div className="photos__dots">
             {list.map((p, i) => (
-              <button key={p.src} className={i === index ? 'is-active' : ''} onClick={() => go(i)} aria-label={`Photo ${i + 1}`} />
+              <button key={p.src} className={i === index ? 'is-active' : ''} onClick={() => go(i)} aria-label={t('Photo {n}', { n: i + 1 })} />
             ))}
           </div>
           {index > 0 && (
-            <button className="photos__nav photos__nav--prev" onClick={() => go(index - 1)} aria-label="Previous photo">
+            <button className="photos__nav photos__nav--prev" onClick={() => go(index - 1)} aria-label={t('Previous photo')}>
               ‹
             </button>
           )}
           {index < list.length - 1 && (
-            <button className="photos__nav photos__nav--next" onClick={() => go(index + 1)} aria-label="Next photo">
+            <button className="photos__nav photos__nav--next" onClick={() => go(index + 1)} aria-label={t('Next photo')}>
               ›
             </button>
           )}

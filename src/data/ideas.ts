@@ -4,6 +4,7 @@
 
 import type { Category } from './phuketZones';
 import { formatMoney } from '../lib/land';
+import { t } from '../i18n';
 
 export type WhatId =
   | 'party' | 'beach' | 'temples' | 'bike' | 'food' | 'muaythai' | 'sunsets' | 'trips' | 'chill' | 'events' | 'cannabis'
@@ -115,10 +116,10 @@ export function fitsBudget(price: Idea['price'], budget: BudgetId) {
 }
 
 export function priceLabel(i: Idea) {
-  if (!i.price) return 'Prices vary';
+  if (!i.price) return t('Prices vary');
   const [a, b] = i.price;
-  if (b === 0) return 'Free';
+  if (b === 0) return t('Free');
   const f = formatMoney;
-  const base = a === 0 ? `Free – ${f(b)}` : a === b ? f(a) : `${f(a)} – ${f(b)}`;
-  return i.per ? `${base} ${i.per}` : base;
+  const base = a === 0 ? t('Free – {price}', { price: f(b) }) : a === b ? f(a) : `${f(a)} – ${f(b)}`;
+  return i.per ? `${base} ${t(i.per)}` : base;
 }

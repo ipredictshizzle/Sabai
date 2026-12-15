@@ -3,6 +3,7 @@
 // shown with "dates to be confirmed". Check and update this list every month or two.
 
 import { tzOffsetMs } from '../lib/land';
+import { dateLocale, t } from '../i18n';
 import { ABROAD_EVENTS } from './countries/live';
 import { landById } from './lands';
 import { cityOfZone, cityById } from './cities';
@@ -480,26 +481,29 @@ export function eventTiming(e: SabaiEvent, now = new Date()): EventTiming {
   const over = today > end;
   const live = today >= s && today <= end;
   let label: string;
-  if (e.dateText && !over) label = 'Coming up';
-  else if (over) label = 'Finished';
-  else if (live) label = s === end ? 'Today!' : today === end ? 'Last day today!' : 'Happening now';
-  else if (d === 1) label = 'Tomorrow';
-  else if (d < 14) label = `In ${d} days`;
-  else if (d < 60) label = `In ${Math.round(d / 7)} weeks`;
-  else label = `In ${Math.round(d / 30)} months`;
+  if (e.dateText && !over) label = t('Coming up');
+  else if (over) label = t('Finished');
+  else if (live) label = s === end ? t('Today!') : today === end ? t('Last day today!') : t('Happening now');
+  else label = inTime(d);
   return { daysToStart: d, live, over, label };
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** "Tomorrow", "In 3 days", "In 2 weeks", "In 4 months" in the active language (d ≥ 1). */
+function inTime(d: number): string {
+  const [n, unit]: [number, Intl.RelativeTimeFormatUnit] = d < 14 ? [d, 'day'] : d < 60 ? [Math.round(d / 7), 'week'] : [Math.round(d / 30), 'month'];
+  const loc = dateLocale();
+  const text = new Intl.RelativeTimeFormat(loc, { numeric: 'auto' }).format(n, unit);
+  return text.charAt(0).toLocaleUpperCase(loc) + text.slice(1);
+}
 
-/** "18–20 Dec 2026", "31 Dec 2026", "30 Sep – 8 Oct 2027". */
+/** "18–20 Dec 2026", "31 Dec 2026", "30 Sep – 8 Oct 2027" (month names in the active language). */
 export function eventDates(e: SabaiEvent) {
   if (e.dateText) return e.dateText;
-  const [ys, ms, ds] = e.start.split('-').map(Number);
-  const [ye, me, de] = e.end.split('-').map(Number);
-  if (e.start === e.end) return `${ds} ${MONTHS[ms - 1]} ${ys}`;
-  if (ms === me && ys === ye) return `${ds}–${de} ${MONTHS[me - 1]} ${ye}`;
-  return `${ds} ${MONTHS[ms - 1]} – ${de} ${MONTHS[me - 1]} ${ye}`;
+  const utc = (ymd: string) => new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10)));
+  const fmt = new Intl.DateTimeFormat(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  if (e.start === e.end) return fmt.format(utc(e.start));
+  const range = (fmt as Intl.DateTimeFormat & { formatRange?: (a: Date, b: Date) => string }).formatRange;
+  return range ? range.call(fmt, utc(e.start), utc(e.end)) : `${fmt.format(utc(e.start))} – ${fmt.format(utc(e.end))}`;
 }
 
 /** Events that haven't finished, soonest first. */

@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from './supabase';
 import type { PublicProfile } from './social';
+import { dateLocale, t } from '../i18n';
 
 export interface ChatSummary {
   id: string;
@@ -25,14 +26,14 @@ export interface Message {
 }
 
 function db() {
-  if (!supabase) throw new Error('Chat is not available right now.');
+  if (!supabase) throw new Error(t('Chat is not available right now.'));
   return supabase;
 }
 
 export async function fetchChats(): Promise<ChatSummary[]> {
   if (!supabase) return [];
   const { data, error } = await supabase.rpc('my_chats');
-  if (error) throw new Error('Could not load your chats.');
+  if (error) throw new Error(t('Could not load your chats.'));
   return (data ?? []) as ChatSummary[];
 }
 
@@ -44,29 +45,29 @@ export function isUnread(c: ChatSummary, me: string) {
 export function chatLabel(c: Pick<ChatSummary, 'kind' | 'title' | 'members'>, me: string): { title: string; others: PublicProfile[] } {
   const others = (c.members ?? []).filter((m) => m.id !== me);
   if (c.kind === 'group') return { title: c.title ?? others.map((o) => o.display_name).join(', '), others };
-  return { title: others[0]?.display_name ?? 'Chat', others };
+  return { title: others[0]?.display_name ?? t('Chat'), others };
 }
 
 export async function startDm(friendId: string): Promise<string> {
   const { data, error } = await db().rpc('start_dm', { other: friendId });
-  if (error) throw new Error(/friends/i.test(error.message) ? 'You can only message friends.' : 'Could not open the chat.');
+  if (error) throw new Error(/friends/i.test(error.message) ? t('You can only message friends.') : t('Could not open the chat.'));
   return data as string;
 }
 
 export async function createGroup(title: string, memberIds: string[]): Promise<string> {
   const { data, error } = await db().rpc('create_group', { group_title: title, member_ids: memberIds });
-  if (error) throw new Error(error.message.includes('friends') ? error.message : 'Could not make the group.');
+  if (error) throw new Error(error.message.includes('friends') ? error.message : t('Could not make the group.'));
   return data as string;
 }
 
 export async function addToGroup(conv: string, memberIds: string[]) {
   const { error } = await db().rpc('add_to_group', { conv, member_ids: memberIds });
-  if (error) throw new Error('Could not add them to the group.');
+  if (error) throw new Error(t('Could not add them to the group.'));
 }
 
 export async function countryChatId(country: string): Promise<string> {
   const { data, error } = await db().rpc('country_chat', { country });
-  if (error) throw new Error('Could not open the public chat.');
+  if (error) throw new Error(t('Could not open the public chat.'));
   return data as string;
 }
 
@@ -76,7 +77,7 @@ export async function fetchConversation(id: string): Promise<Pick<ChatSummary, '
     .select('id,kind,title,country_id,conversation_members(profile:profiles(id,display_name,avatar_url,username))')
     .eq('id', id)
     .single();
-  if (error || !data) throw new Error('Could not open this chat.');
+  if (error || !data) throw new Error(t('Could not open this chat.'));
   const d = data as unknown as { id: string; kind: ChatSummary['kind']; title: string | null; country_id: string | null; conversation_members: { profile: PublicProfile }[] };
   return { id: d.id, kind: d.kind, title: d.title, country_id: d.country_id, members: d.conversation_members.map((m) => m.profile) };
 }
@@ -85,20 +86,20 @@ export async function fetchMessages(conv: string, before?: number): Promise<Mess
   let q = db().from('messages').select('id,conversation_id,sender_id,body,created_at').eq('conversation_id', conv).order('id', { ascending: false }).limit(60);
   if (before) q = q.lt('id', before);
   const { data, error } = await q;
-  if (error) throw new Error('Could not load messages.');
+  if (error) throw new Error(t('Could not load messages.'));
   return ((data ?? []) as Message[]).reverse();
 }
 
 export async function sendMessage(conv: string, body: string): Promise<Message> {
   const text = body.trim().slice(0, 1000);
   const { data, error } = await db().from('messages').insert({ conversation_id: conv, body: text }).select('id,conversation_id,sender_id,body,created_at').single();
-  if (error) throw new Error(/row-level/i.test(error.message) ? 'You can’t send messages here (you need to be friends).' : 'Message not sent. Please try again.');
+  if (error) throw new Error(/row-level/i.test(error.message) ? t('You can’t send messages here (you need to be friends).') : t('Message not sent. Please try again.'));
   return data as Message;
 }
 
 export async function deleteMessage(id: number) {
   const { error } = await db().from('messages').delete().eq('id', id);
-  if (error) throw new Error('Could not delete the message.');
+  if (error) throw new Error(t('Could not delete the message.'));
 }
 
 export async function markRead(conv: string, me: string) {
@@ -108,7 +109,7 @@ export async function markRead(conv: string, me: string) {
 
 export async function leaveChat(conv: string, me: string) {
   const { error } = await db().from('conversation_members').delete().eq('conversation_id', conv).eq('user_id', me);
-  if (error) throw new Error('Could not leave the chat.');
+  if (error) throw new Error(t('Could not leave the chat.'));
 }
 
 /** Live messages for one chat (plus older ones when you scroll up). */
@@ -170,8 +171,7 @@ export function useMessages(conv: string | null) {
 export function timeLabel(iso: string) {
   const d = new Date(iso);
   const now = new Date();
-  const sameDay = d.toDateString() === now.toDateString();
-  return sameDay
-    ? d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' })
-    : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
+  const loc = dateLocale();
+  const time = d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' });
+  return d.toDateString() === now.toDateString() ? time : `${d.toLocaleDateString(loc, { day: 'numeric', month: 'short' })} ${time}`;
 }

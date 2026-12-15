@@ -11,6 +11,7 @@ import { EVENT_ICON, eventTiming, type SabaiEvent } from '../data/events';
 import { COUNTRIES } from '../data/countries';
 import { LANDS, landById, landOf } from '../data/lands';
 import { activeLand } from '../lib/land';
+import { t } from '../i18n';
 
 export type LightPreset = 'dawn' | 'day' | 'dusk' | 'night';
 
@@ -51,8 +52,21 @@ export interface SabaiMapHandle {
   flyTo: (center: [number, number], zoom: number) => void;
 }
 
+/** Where the user's own pinch / scroll / drag left the camera: lets zooming open (or leave) countries and cities. */
+export interface UserCamera {
+  zoom: number;
+  center: [number, number];
+  /** Live country under the middle of the screen (globe view). */
+  countryId?: string;
+  /** City / region under the middle of the screen (country view). */
+  regionId?: string;
+  /** Zoom the city view arrived at (city view), to know when you've zoomed well back out. */
+  cityZoom?: number;
+}
+
 interface Props {
   view: View;
+  onUserCamera?: (cam: UserCamera) => void;
   /** The city being explored (region id), when view is 'city'. */
   cityId: string;
   /** The country being explored (lands.ts id), in the country and city views. */
@@ -111,7 +125,7 @@ function countryCamera(id = 'thailand') {
   return isSmallScreen() ? { ...l.camera, ...l.phoneCamera } : l.camera;
 }
 
-const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cityId, countryId, onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, light }, ref) {
+const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cityId, countryId, onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, onUserCamera, light }, ref) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const viewRef = useRef<View>(view);
@@ -126,8 +140,9 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
   const passing = useRef(false);
   const countryMarkers = useRef<{ marker: mapboxgl.Marker; tier: number; at: [number, number] }[]>([]);
   const spinning = useRef(true);
-  const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick });
-  callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick };
+  const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, onUserCamera });
+  callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, onUserCamera };
+  const cityZoom = useRef<number | null>(null);
 
   useImperativeHandle(ref, () => ({
     showCountry(id) {
@@ -148,14 +163,15 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     },
     visitRegion(region) {
       if (!region.camera) return;
+      cityZoom.current = region.camera.zoom;
       const cam = region.camera;
       const map = mapRef.current;
       // Outside Thailand: frame all of the city's towns between the top bar and the bottom cards.
       const towns = landOf(region) === 'thailand' ? [] : ALL_ZONES.filter((z) => z.level === 'town' && cityOfZone(z.id)?.id === region.id);
       if (map && towns.length > 1) {
         const b = new mapboxgl.LngLatBounds();
-        for (const t of towns) {
-          const r = circlePolygon(t.center, t.radiusKm * 0.6, 8);
+        for (const tw of towns) {
+          const r = circlePolygon(tw.center, tw.radiusKm * 0.6, 8);
           r.forEach((p) => b.extend(p as [number, number]));
         }
         const small = isSmallScreen();
@@ -166,6 +182,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
           bearing: cam.bearing,
         });
         if (fit?.center && fit.zoom != null) {
+          cityZoom.current = Math.min(fit.zoom + 0.45, SPOT_ZOOM - 0.1);
           map.flyTo({ center: fit.center, zoom: Math.min(fit.zoom + 0.45, SPOT_ZOOM - 0.1), pitch: cam.pitch, bearing: cam.bearing, padding: NO_PADDING, duration: 3800, curve: 1.6, essential: true });
           return;
         }
@@ -237,7 +254,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         const going = list.reduce((n, p) => n + p.going.length, 0);
         const el = document.createElement('div');
         el.className = 'plan-pin-wrap';
-        el.innerHTML = `<button class="plan-pin" aria-label="${list.length} plan(s), ${going} going"><span class="plan-pin__ring"></span>🔥<b>${going}</b></button>`;
+        el.innerHTML = `<button class="plan-pin" aria-label="${t('{n} plan(s), {going} going', { n: list.length, going })}"><span class="plan-pin__ring"></span>🔥<b>${going}</b></button>`;
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           callbacks.current.onPlanClick(list[0].id);
@@ -267,12 +284,12 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       }
       for (const { at, side, list } of groups.values()) {
         const first = list.find((e) => e.big) ?? list[0];
-        const t = eventTiming(first);
+        const tm = eventTiming(first);
         const soon = list.some((e) => eventTiming(e).daysToStart <= 7);
         const big = list.some((e) => e.big);
         const el = document.createElement('div');
         el.className = 'event-pin-wrap is-hidden';
-        const label = list.length > 1 ? `${list.length} events: ${list.map((e) => e.name).join(', ')}` : `${first.name}, ${t.label}`;
+        const label = list.length > 1 ? `${t('{n} events', { n: list.length })}: ${list.map((e) => e.name).join(', ')}` : `${first.name}, ${tm.label}`;
         el.innerHTML = `<button class="event-pin${soon ? ' is-soon' : ''}${big ? ' is-big' : ''}" aria-label="${label}" title="${label}">
           <span class="event-pin__bulb" aria-hidden="true">💡</span>
           <span class="event-pin__body"><span class="event-pin__emoji">${EVENT_ICON}</span></span>
@@ -478,8 +495,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         const el = document.createElement('div');
         el.className = `country-pin-wrap${c.live ? ' country-pin-wrap--live' : ''}`;
         el.innerHTML = c.live
-          ? `<button class="country-pin country-pin--live" aria-label="${c.name}: live now">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${c.name}</span><span class="country-pin__tag">● Live</span></button>`
-          : `<button class="country-pin" aria-label="${c.name}: coming soon">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${c.name}</span></button>`;
+          ? `<button class="country-pin country-pin--live" aria-label="${t(c.name)}: ${t('live now')}">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${t(c.name)}</span><span class="country-pin__tag">● ${t('Live')}</span></button>`
+          : `<button class="country-pin" aria-label="${t(c.name)}: ${t('coming soon')}">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${t(c.name)}</span></button>`;
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           callbacks.current.onCountryClick(c.id);
@@ -612,8 +629,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         el.className = `pin-wrap pin-wrap--${r.status}`;
         el.innerHTML =
           r.status === 'live'
-            ? `<button class="pin pin--live"><span class="pin__pulse"></span><span class="pin__name">${r.name}</span><span class="pin__tag">Tap to explore</span></button>`
-            : `<button class="pin pin--coming-soon"><span class="pin__name">${r.name}</span><span class="pin__tag">Soon</span></button>`;
+            ? `<button class="pin pin--live"><span class="pin__pulse"></span><span class="pin__name">${r.name}</span><span class="pin__tag">${t('Tap to explore')}</span></button>`
+            : `<button class="pin pin--coming-soon"><span class="pin__name">${r.name}</span><span class="pin__tag">${t('Soon')}</span></button>`;
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           callbacks.current.onRegionFocus(r);
@@ -709,6 +726,43 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     });
 
     map.on('zoom', () => updateZoneLabels(map));
+
+    // Pinch / scroll / drag by the user (not our own fly-tos): report where it left the camera.
+    let touchedAt = 0;
+    let gestureTimer = 0;
+    const canvasEl = map.getCanvasContainer();
+    const touched = () => (touchedAt = Date.now());
+    for (const ev of ['wheel', 'touchstart', 'touchmove', 'mousedown', 'pointermove', 'dblclick', 'keydown']) canvasEl.addEventListener(ev, touched, { passive: true });
+    const report = (tries = 0) => {
+      window.clearTimeout(gestureTimer);
+      // Wait a moment: a flick keeps gliding, and a second pinch may follow.
+      gestureTimer = window.setTimeout(() => {
+        if (Date.now() - touchedAt > 8000) return;
+        if (map.isMoving()) {
+          if (tries < 20) report(tries + 1);
+          return;
+        }
+        const mid = map.project(map.getCenter());
+        const cam: UserCamera = { zoom: map.getZoom(), center: map.getCenter().toArray() as [number, number] };
+        if (viewRef.current === 'world') {
+          const hit = map.queryRenderedFeatures(mid, { layers: ['live-glow', 'thailand-glow'].filter((l) => map.getLayer(l)) })[0];
+          const iso = hit?.properties?.iso_3166_1 as string | undefined;
+          cam.countryId = hit?.layer?.id === 'thailand-glow' ? 'thailand' : LANDS.find((l) => l.iso === iso)?.id;
+        } else if (viewRef.current === 'country') {
+          const hit = map.queryRenderedFeatures(mid, { layers: ['regions-fill'] })[0];
+          cam.regionId = (hit?.id as string | undefined) ?? undefined;
+        } else {
+          cam.cityZoom = cityZoom.current ?? undefined;
+        }
+        if ((window as unknown as { __sabaiDebug?: boolean }).__sabaiDebug) console.info('camera', JSON.stringify(cam));
+        callbacks.current.onUserCamera?.(cam);
+      }, 300);
+    };
+    map.on('moveend', () => Date.now() - touchedAt < 8000 && report());
+    // Pinching / scrolling out at the lowest zoom doesn't move the map, so check on the gesture itself too.
+    canvasEl.addEventListener('wheel', () => report(), { passive: true });
+    canvasEl.addEventListener('touchend', () => report(), { passive: true });
+    if ((window as unknown as { __sabaiDebug?: boolean }).__sabaiDebug) (window as unknown as { __sabaiMap?: mapboxgl.Map }).__sabaiMap = map;
     map.on('moveend', () => viewRef.current === 'city' && declutterLabels());
     map.on('move', () => updateCountryPins(map));
 
@@ -840,7 +894,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     const min = () => countryMinZoom(countryRef.current);
     const apply = () => {
       if (viewRef.current === 'world') return;
-      map.setMinZoom(min());
+      // A little room below the country's own zoom: zooming out past it returns to the globe.
+      map.setMinZoom(Math.max(WORLD_MIN_ZOOM, min() - 1.6));
     };
     if (map.getZoom() >= min() && !map.isMoving()) apply();
     else map.once('moveend', apply);

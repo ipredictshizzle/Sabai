@@ -99,7 +99,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Tapas, beaches, fiestas and nightlife',
   },
   {
-    id: 'italy', name: 'Italy', flag: '🇮🇹', at: [12.6, 42.8], tier: 2,
+    id: 'italy', name: 'Italy', flag: '🇮🇹', at: [12.6, 42.8], tier: 2, live: true,
     topPlaces: ['Rome', 'Venice', 'Florence', 'Milan', 'Amalfi Coast'],
     mustSee: ['Colosseum', 'Vatican City', 'Venice canals', 'Leaning Tower of Pisa'],
     bestTime: 'April – June, September – October', money: 'Euro (€)', language: 'Italian',
@@ -155,7 +155,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Pho, motorbike trips, bays and lantern towns',
   },
   {
-    id: 'greece', name: 'Greece', flag: '🇬🇷', at: [22.0, 39.3], tier: 3,
+    id: 'greece', name: 'Greece', flag: '🇬🇷', at: [22.0, 39.3], tier: 2, live: true,
     topPlaces: ['Athens', 'Santorini', 'Mykonos', 'Crete', 'Rhodes'],
     mustSee: ['Acropolis', 'Santorini sunsets', 'Meteora monasteries', 'Navagio Beach'],
     bestTime: 'May – June, September – October', money: 'Euro (€)', language: 'Greek',

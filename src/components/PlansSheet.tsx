@@ -7,6 +7,7 @@ import { TELEGRAM_URL } from '../config/contact';
 import { Avatar } from './AccountSheet';
 import TelegramIcon from './TelegramIcon';
 import { shareStory } from '../lib/storyCard';
+import { t, useLang } from '../i18n';
 
 interface Props {
   cityName: string;
@@ -22,22 +23,22 @@ interface Props {
   onClose: () => void;
 }
 
-const TABS: { id: PlanWindow; label: string }[] = [
-  { id: 'tonight', label: '🌙 Tonight' },
-  { id: 'weekend', label: '🎉 This weekend' },
-  { id: 'upcoming', label: '📅 All upcoming' },
+const TABS: { id: PlanWindow; emoji: string; label: string }[] = [
+  { id: 'tonight', emoji: '🌙', label: 'Tonight' },
+  { id: 'weekend', emoji: '🎉', label: 'This weekend' },
+  { id: 'upcoming', emoji: '📅', label: 'All upcoming' },
 ];
 
 export function planEmoji(p: Plan) {
   if (p.category && p.category in CATEGORY_ICONS) return CATEGORY_ICONS[p.category as Category];
-  const t = p.title.toLowerCase();
-  if (/drink|beer|bar|party|club|night/.test(t)) return '🍻';
-  if (/dinner|lunch|food|eat|brunch|breakfast/.test(t)) return '🍜';
-  if (/muay|box|gym|train|run|yoga|fit/.test(t)) return '🥊';
-  if (/beach|swim|surf/.test(t)) return '🏖️';
-  if (/sunset|view/.test(t)) return '🌅';
-  if (/bike|ride|trip|tour|island|boat/.test(t)) return '🛵';
-  if (/coffee|cafe|café/.test(t)) return '☕';
+  const s = p.title.toLowerCase();
+  if (/drink|beer|bar|party|club|night/.test(s)) return '🍻';
+  if (/dinner|lunch|food|eat|brunch|breakfast/.test(s)) return '🍜';
+  if (/muay|box|gym|train|run|yoga|fit/.test(s)) return '🥊';
+  if (/beach|swim|surf/.test(s)) return '🏖️';
+  if (/sunset|view/.test(s)) return '🌅';
+  if (/bike|ride|trip|tour|island|boat/.test(s)) return '🛵';
+  if (/coffee|cafe|café/.test(s)) return '☕';
   return zoneById(p.zone_id)?.emoji ?? '🙋';
 }
 
@@ -56,44 +57,45 @@ export function AvatarStack({ people, max = 5, size = 28 }: { people: Profile[];
 }
 
 export default function PlansSheet({ cityName, plans, status, userId, selected, onSelect, onMakePlan, onChanged, onNeedSignIn, onOpenProfile, onClose }: Props) {
+  useLang();
   const [tab, setTab] = useState<PlanWindow>('tonight');
-  const counts = Object.fromEntries(TABS.map((t) => [t.id, plans.filter((p) => inWindow(p, t.id)).length])) as Record<PlanWindow, number>;
+  const counts = Object.fromEntries(TABS.map((tb) => [tb.id, plans.filter((p) => inWindow(p, tb.id)).length])) as Record<PlanWindow, number>;
   const list = plans.filter((p) => inWindow(p, tab));
 
   if (selected) return <PlanDetail plan={selected} userId={userId} onBack={() => onSelect(null)} onChanged={onChanged} onNeedSignIn={onNeedSignIn} onOpenProfile={onOpenProfile} />;
 
   return (
-    <div className="card sheet plans-sheet" role="dialog" aria-label="Who's going">
-      <button className="card__close" onClick={onClose} aria-label="Close">
+    <div className="card sheet plans-sheet" role="dialog" aria-label={t('Who’s going')}>
+      <button className="card__close" onClick={onClose} aria-label={t('Close')}>
         ×
       </button>
       <div className="plans-sheet__hero">
-        <span className="plans-sheet__kicker">{cityName} · Who’s going</span>
-        <h2>Find your people 🙌</h2>
-        <p>Join a plan, or post your own and let others come along.</p>
+        <span className="plans-sheet__kicker">{cityName} · {t('Who’s going')}</span>
+        <h2>{t('Find your people')} 🙌</h2>
+        <p>{t('Join a plan, or post your own and let others come along.')}</p>
         <button className="btn btn--white" onClick={onMakePlan}>
-          ＋ Make a plan
+          ＋ {t('Make a plan')}
         </button>
       </div>
       <div className="card__body">
         <div className="scroll-row" role="tablist">
-          {TABS.map((t) => (
-            <button key={t.id} role="tab" aria-selected={tab === t.id} className={`chip ${tab === t.id ? 'is-active' : ''}`} onClick={() => setTab(t.id)}>
-              {t.label}
-              {counts[t.id] > 0 && <span className="chip__count">{counts[t.id]}</span>}
+          {TABS.map((tb) => (
+            <button key={tb.id} role="tab" aria-selected={tab === tb.id} className={`chip ${tab === tb.id ? 'is-active' : ''}`} onClick={() => setTab(tb.id)}>
+              {tb.emoji} {t(tb.label)}
+              {counts[tb.id] > 0 && <span className="chip__count">{counts[tb.id]}</span>}
             </button>
           ))}
         </div>
 
-        {status === 'loading' && <p className="empty">Loading plans…</p>}
-        {status === 'error' && <p className="empty">Could not load plans right now. Check your connection.</p>}
+        {status === 'loading' && <p className="empty">{t('Loading plans…')}</p>}
+        {status === 'error' && <p className="empty">{t('Could not load plans right now. Check your connection.')}</p>}
         {status === 'ready' && list.length === 0 && (
           <div className="plans-empty">
             <div className="plans-empty__emoji">🌴</div>
-            <strong>{tab === 'tonight' ? 'No plans tonight yet' : tab === 'weekend' ? 'Nothing posted for the weekend yet' : 'No plans yet'}</strong>
-            <span>Be the first. Post a plan and people can join you.</span>
+            <strong>{tab === 'tonight' ? t('No plans tonight yet') : tab === 'weekend' ? t('Nothing posted for the weekend yet') : t('No plans yet')}</strong>
+            <span>{t('Be the first. Post a plan and people can join you.')}</span>
             <button className="btn btn--sunset" onClick={onMakePlan}>
-              ＋ Make the first plan
+              ＋ {t('Make the first plan')}
             </button>
           </div>
         )}
@@ -106,7 +108,7 @@ export default function PlansSheet({ cityName, plans, status, userId, selected, 
         </ul>
 
         <a className="tg-inline" href={TELEGRAM_URL} target="_blank" rel="noreferrer">
-          <TelegramIcon size={16} /> Chat with everyone on Sabai Paradise, our Telegram for all of Thailand
+          <TelegramIcon size={16} /> {t('Chat with everyone on Sabai Paradise, our Telegram for all of Thailand')}
         </a>
       </div>
     </div>
@@ -114,6 +116,7 @@ export default function PlansSheet({ cityName, plans, status, userId, selected, 
 }
 
 export function PlanRow({ plan, onOpen, mine }: { plan: Plan; onOpen: () => void; mine?: boolean }) {
+  useLang();
   const town = zoneById(plan.zone_id);
   const full = plan.max_people != null && plan.going.length >= plan.max_people;
   return (
@@ -124,14 +127,15 @@ export function PlanRow({ plan, onOpen, mine }: { plan: Plan; onOpen: () => void
         <span className="plan-row__title">{plan.title}</span>
         <span className="plan-row__where">
           📍 {plan.place_name ? `${plan.place_name}, ` : ''}
-          {town?.name ?? 'Thailand'}
+          {town?.name ?? t('Thailand')}
         </span>
         <span className="plan-row__going">
           <AvatarStack people={plan.going} size={24} />
           <span>
-            {plan.going.length} going{plan.max_people ? ` · ${full ? 'full' : `${plan.max_people - plan.going.length} spots left`}` : ''}
+            {t('{n} going', { n: plan.going.length })}
+            {plan.max_people ? ` · ${full ? t('full') : t('{n} spots left', { n: plan.max_people - plan.going.length })}` : ''}
           </span>
-          {mine && <span className="tag tag--green">You’re in</span>}
+          {mine && <span className="tag tag--green">{t('You’re in')}</span>}
         </span>
       </span>
     </button>
@@ -139,6 +143,7 @@ export function PlanRow({ plan, onOpen, mine }: { plan: Plan; onOpen: () => void
 }
 
 function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfile }: { plan: Plan; userId: string | null; onBack: () => void; onChanged: () => void; onNeedSignIn: () => void; onOpenProfile: (id: string) => void }) {
+  useLang();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -200,7 +205,7 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
 
   return (
     <div className="card sheet plan-detail" role="dialog" aria-label={plan.title}>
-      <button className="card__close card__close--back" onClick={onBack} aria-label="Back to plans">
+      <button className="card__close card__close--back" onClick={onBack} aria-label={t('Back to plans')}>
         ‹
       </button>
       <div className="plan-detail__hero">
@@ -209,7 +214,7 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
         <h2>{plan.title}</h2>
         <p>
           📍 {plan.place_name ? `${plan.place_name}, ` : ''}
-          {town?.name ?? 'Thailand'}
+          {town?.name ?? t('Thailand')}
         </p>
       </div>
       <div className="card__body">
@@ -217,17 +222,17 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
 
         <section className="section">
           <h3 className="section__title">
-            🙌 {plan.going.length} going{plan.max_people ? ` of ${plan.max_people}` : ''}
+            🙌 {plan.max_people ? t('{n} going of {max}', { n: plan.going.length, max: plan.max_people }) : t('{n} going', { n: plan.going.length })}
           </h3>
           <ul className="people">
             {plan.going.map((p) => (
               <li key={p.id}>
-                <button className="people__btn" onClick={() => onOpenProfile(p.id)} aria-label={`Open ${p.display_name}’s profile`}>
+                <button className="people__btn" onClick={() => onOpenProfile(p.id)} aria-label={t('Open {name}’s profile', { name: p.display_name })}>
                   <Avatar profile={p} size={36} />
                   <span>
                     {p.display_name}
-                    {p.id === plan.created_by && <small>Organiser</small>}
-                    {p.id === userId && p.id !== plan.created_by && <small>You</small>}
+                    {p.id === plan.created_by && <small>{t('Organiser')}</small>}
+                    {p.id === userId && p.id !== plan.created_by && <small>{t('You')}</small>}
                   </span>
                   <span className="people__chev" aria-hidden="true">›</span>
                 </button>
@@ -239,26 +244,26 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
         {error && <p className="form-error">{error}</p>}
         {!userId ? (
           <button className="btn btn--sunset" onClick={onNeedSignIn}>
-            Sign in to join 🙋
+            {t('Sign in to join')} 🙋
           </button>
         ) : going && !mine ? (
           <button className="btn btn--ghost" disabled={busy} onClick={() => act(() => leavePlan(plan.id, userId))}>
-            You’re going ✓ · Leave plan
+            {t('You’re going')} ✓ · {t('Leave plan')}
           </button>
         ) : !going ? (
           <button className="btn btn--sunset" disabled={busy || full} onClick={() => act(() => joinPlan(plan.id, userId))}>
-            {full ? 'This plan is full' : busy ? 'Joining…' : 'I’m in! 🙋'}
+            {full ? t('This plan is full') : busy ? t('Joining…') : `${t('I’m in!')} 🙋`}
           </button>
         ) : (
           <p className="notice notice--green">
-            <strong>🎉 It’s your plan</strong>
-            <span>Share it so people can join you.</span>
+            <strong>🎉 {t('It’s your plan')}</strong>
+            <span>{t('Share it so people can join you.')}</span>
           </p>
         )}
 
         <div className="share-row">
           <button className="share-btn" onClick={share}>
-            {copied ? '✓ Link copied' : '🔗 Share'}
+            {copied ? `✓ ${t('Link copied')}` : `🔗 ${t('Share')}`}
           </button>
           <a className="share-btn share-btn--tg" href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">
             <TelegramIcon size={15} /> Telegram
@@ -268,7 +273,7 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
           </a>
         </div>
         <button className="story-btn" onClick={storyCard} disabled={story === 'making'}>
-          📸 {story === 'making' ? 'Making your picture…' : story === 'downloaded' ? 'Saved! Post it to your story' : 'Share to Instagram / TikTok story'}
+          📸 {story === 'making' ? t('Making your picture…') : story === 'downloaded' ? t('Saved! Post it to your story') : t('Share to Instagram / TikTok story')}
         </button>
 
         {mine && (
@@ -276,16 +281,16 @@ function PlanDetail({ plan, userId, onBack, onChanged, onNeedSignIn, onOpenProfi
             className="link-btn link-btn--danger"
             disabled={busy}
             onClick={() => {
-              if (window.confirm('Delete this plan for everyone?')) act(() => deletePlan(plan.id)).then(onBack);
+              if (window.confirm(t('Delete this plan for everyone?'))) act(() => deletePlan(plan.id)).then(onBack);
             }}
           >
-            Delete plan
+            {t('Delete plan')}
           </button>
         )}
         <p className="fine-print">
-          Meet in busy public places. Something wrong with this plan?{' '}
+          {t('Meet in busy public places. Something wrong with this plan?')}{' '}
           <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">
-            Tell us on Telegram
+            {t('Tell us on Telegram')}
           </a>
           .
         </p>

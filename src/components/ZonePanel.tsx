@@ -11,6 +11,7 @@ import TelegramCard from './TelegramCard';
 import { PlanRow } from './PlansSheet';
 import type { Plan } from '../lib/plans';
 import { fetchRatings, starsText, type RatingSummary } from '../lib/reviews';
+import { t, useLang } from '../i18n';
 
 export type ListState =
   | { status: 'loading' }
@@ -52,14 +53,15 @@ function useAreaPhotos(zone: Zone) {
 }
 
 export default function ZonePanel({ zone, category, list, onCategory, onSelectPlace, onFlyTo, onOpenZone, onClose, plans, onOpenPlan, onMakePlan }: Props) {
+  useLang();
   const town = zone.townId ? zoneById(zone.townId) : undefined;
   const spots = zone.level === 'town' ? spotsInTown(zone.id) : [];
   const photos = useAreaPhotos(zone);
-  const fallback = satellitePhoto(zone.center[0], zone.center[1], zone.level === 'town' ? 13.5 : 15.5, `${zone.name} from above`);
+  const fallback = satellitePhoto(zone.center[0], zone.center[1], zone.level === 'town' ? 13.5 : 15.5, t('{name} from above', { name: zone.name }));
 
   return (
     <div className="card sheet zone-panel" role="dialog" aria-label={zone.name}>
-      <button className="card__close" onClick={onClose} aria-label="Close">
+      <button className="card__close" onClick={onClose} aria-label={t('Close')}>
         ×
       </button>
       <PhotoStrip photos={photos} fallback={fallback}>
@@ -68,7 +70,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
             ← {town.name}
           </button>
         ) : (
-          <span className="hero__crumb">{cityOfZone(zone.id)?.name ?? 'Thailand'}</span>
+          <span className="hero__crumb">{cityOfZone(zone.id)?.name ?? t('Thailand')}</span>
         )}
         <h2 className="hero__title">
           {zone.emoji && <span aria-hidden>{zone.emoji} </span>}
@@ -87,16 +89,16 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
         <p className="zone-panel__blurb">{zone.blurb}</p>
         <div className="pill-row">
           <button className="pill-btn" onClick={onFlyTo}>
-            🧭 Look around in 3D
+            🧭 {t('Look around in 3D')}
           </button>
           <button className="pill-btn pill-btn--hot" onClick={onMakePlan}>
-            🙋 Make a plan here
+            🙋 {t('Make a plan here')}
           </button>
         </div>
 
         {plans.length > 0 && (
           <section className="section">
-            <h3 className="section__title">🔥 Who’s going in {zone.townId ? zoneById(zone.townId)?.name : zone.name}</h3>
+            <h3 className="section__title">🔥 {t('Who’s going in {place}', { place: (zone.townId ? zoneById(zone.townId)?.name : zone.name) ?? zone.name })}</h3>
             <ul className="plan-list">
               {plans.slice(0, 3).map((p) => (
                 <li key={p.id}>
@@ -109,7 +111,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
 
         {spots.length > 0 && (
           <section className="section">
-            <h3 className="section__title">📍 Spots in {zone.name}</h3>
+            <h3 className="section__title">📍 {t('Spots in {place}', { place: zone.name })}</h3>
             <div className="scroll-row">
               {spots.map((s) => (
                 <button key={s.id} className="spot-chip" onClick={() => onOpenZone(s)}>
@@ -121,7 +123,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
         )}
 
         <section className="section">
-          <h3 className="section__title">✨ What are you in the mood for?</h3>
+          <h3 className="section__title">✨ {t('What are you in the mood for?')}</h3>
           <div className="scroll-row" role="tablist">
             {zone.categories.map((c) => (
               <button
@@ -136,7 +138,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
                 }
                 onClick={() => onCategory(c)}
               >
-                {CATEGORY_LABELS[c]}
+                {t(CATEGORY_LABELS[c])}
               </button>
             ))}
           </div>
@@ -144,7 +146,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
 
         {category === 'medical-cannabis' && (
           <p className="notice notice--green">
-            🌿 Only licensed shops are listed.{' '}
+            🌿 {t('Only licensed shops are listed.')}{' '}
             {activeLand().cannabisNote ??
               'Thai rules require a medical certificate or prescription to buy (the shop can arrange one). No smoking in public, and never take cannabis out of Thailand.'}
           </p>
@@ -153,7 +155,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
         <PlaceList list={list} zone={zone} category={category} onSelectPlace={onSelectPlace} />
 
         <div className="section">
-          <TelegramCard compact title={`Going out in ${zone.name}? Ask on Telegram`} />
+          <TelegramCard compact title={t('Going out in {place}? Ask on Telegram', { place: zone.name })} />
         </div>
       </div>
     </div>
@@ -161,6 +163,7 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
 }
 
 function PlaceList({ list, zone, category, onSelectPlace }: { list: ListState; zone: Zone; category: Category; onSelectPlace: (p: Place) => void }) {
+  useLang();
   if (list.status === 'loading')
     return (
       <ul className="place-list" aria-busy="true">
@@ -177,12 +180,13 @@ function PlaceList({ list, zone, category, onSelectPlace }: { list: ListState; z
     );
   if (list.status === 'error') return <p className="empty">{list.message}</p>;
   if (list.status === 'clinics-not-set-up' || (list.status === 'ready' && !list.places.length && category === 'medical-cannabis'))
-    return <p className="empty">No licensed shops listed in this area yet.</p>;
-  if (!list.places.length) return <p className="empty">Nothing listed here yet.</p>;
+    return <p className="empty">{t('No licensed shops listed in this area yet.')}</p>;
+  if (!list.places.length) return <p className="empty">{t('Nothing listed here yet.')}</p>;
   return <ReadyList places={list.places} zone={zone} onSelectPlace={onSelectPlace} />;
 }
 
 function ReadyList({ places, zone, onSelectPlace }: { places: Place[]; zone: Zone; onSelectPlace: (p: Place) => void }) {
+  useLang();
   const [ratings, setRatings] = useState<Map<string, RatingSummary>>(new Map());
   const key = places.map((p) => p.id).join(',');
   useEffect(() => {
@@ -197,7 +201,7 @@ function ReadyList({ places, zone, onSelectPlace }: { places: Place[]; zone: Zon
   return (
     <>
       <p className="list-count">
-        {list.places.length} {list.places.length === 1 ? 'place' : 'places'}
+        {list.places.length === 1 ? t('1 place') : t('{n} places', { n: list.places.length })}
       </p>
       <ul className="place-list">
         {list.places.map((p) => {
@@ -218,8 +222,8 @@ function ReadyList({ places, zone, onSelectPlace }: { places: Place[]; zone: Zon
                       </span>
                     )}
                     {p.kind && <span className="place-row__kind">{p.kind}</span>}
-                    {st && <span className={st.open ? 'is-open' : 'is-closed'}>{st.open ? 'Open' : 'Closed'}</span>}
-                    {p.source !== 'mapbox' && <span className="tag tag--green">{p.licence ? 'DTAM licensed' : 'Sabai pick'}</span>}
+                    {st && <span className={st.open ? 'is-open' : 'is-closed'}>{st.open ? t('Open') : t('Closed')}</span>}
+                    {p.source !== 'mapbox' && <span className="tag tag--green">{p.licence ? t('DTAM licensed') : t('Sabai pick')}</span>}
                     {zone.level === 'town' && <span>{km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}</span>}
                   </span>
                 </span>

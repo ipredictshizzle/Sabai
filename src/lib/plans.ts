@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import type { Profile } from './auth';
 import { fromLocal, toLocal } from './land';
+import { dateLocale, t } from '../i18n';
 
 export interface Plan {
   id: string;
@@ -58,10 +59,10 @@ export function isoToThaiInput(iso: string): string {
 
 /** Quick picks for the plan form. */
 export function quickTimes(now = new Date()): { label: string; iso: string }[] {
-  const t = thai(now);
-  const y = t.getUTCFullYear();
-  const m = t.getUTCMonth();
-  const d = t.getUTCDate();
+  const w = thai(now);
+  const y = w.getUTCFullYear();
+  const m = w.getUTCMonth();
+  const d = w.getUTCDate();
   const out: { label: string; iso: string }[] = [];
   const inOneHour = new Date(Math.ceil((now.getTime() + HOUR) / (30 * 60 * 1000)) * 30 * 60 * 1000);
   out.push({ label: 'In an hour', iso: inOneHour.toISOString() });
@@ -69,29 +70,28 @@ export function quickTimes(now = new Date()): { label: string; iso: string }[] {
   if (tonight.getTime() > now.getTime() + 30 * 60 * 1000) out.push({ label: 'Tonight 8pm', iso: tonight.toISOString() });
   out.push({ label: 'Tomorrow 10am', iso: fromThai(y, m, d + 1, 10).toISOString() });
   out.push({ label: 'Tomorrow 8pm', iso: fromThai(y, m, d + 1, 20).toISOString() });
-  const toSat = (6 - t.getUTCDay() + 7) % 7 || 7;
+  const toSat = (6 - w.getUTCDay() + 7) % 7 || 7;
   if (toSat > 1) out.push({ label: 'Saturday 8pm', iso: fromThai(y, m, d + toSat, 20).toISOString() });
   return out;
 }
 
-/** "Tonight · 9:00 pm", "Tomorrow · 10:00 am", "Sat 20 Dec · 8:00 pm" (Thai time). */
+/** "Tonight · 9:00 pm", "Tomorrow · 10:00 am", "Sat 20 Dec · 8:00 pm" (Thai time), in the active language. */
 export function whenLabel(iso: string, now = new Date()): string {
-  const t = thai(new Date(iso));
+  const w = thai(new Date(iso));
   const n = thai(now);
   const dayIndex = (x: Date) => Math.floor(Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()) / DAY);
-  const diff = dayIndex(t) - dayIndex(n);
-  const h = t.getUTCHours();
-  const time = `${((h + 11) % 12) + 1}:${String(t.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+  const diff = dayIndex(w) - dayIndex(n);
+  const h = w.getUTCHours();
+  const loc = dateLocale();
+  // `w` holds local wall-clock time in its UTC fields, so format it as UTC.
+  const time = w.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC', ...(loc === 'en-GB' ? { hour12: true } : {}) });
   const start = new Date(iso).getTime();
-  if (start <= now.getTime() && start > now.getTime() - 3 * HOUR) return `Happening now · started ${time}`;
+  if (start <= now.getTime() && start > now.getTime() - 3 * HOUR) return t('Happening now · started {time}', { time });
   let day: string;
-  if (diff === 0) day = h >= 17 || h < 5 ? 'Tonight' : 'Today';
-  else if (diff === 1 && h < 5 && n.getUTCHours() >= 17) day = 'Tonight';
-  else if (diff === 1) day = 'Tomorrow';
-  else
-    day = `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][t.getUTCDay()]} ${t.getUTCDate()} ${
-      ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()]
-    }`;
+  if (diff === 0) day = h >= 17 || h < 5 ? t('Tonight') : t('Today');
+  else if (diff === 1 && h < 5 && n.getUTCHours() >= 17) day = t('Tonight');
+  else if (diff === 1) day = t('Tomorrow');
+  else day = w.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
   return `${day} · ${time}`;
 }
 
@@ -161,7 +161,7 @@ export async function fetchPlans(): Promise<Plan[]> {
     .lt('starts_at', new Date(now + 60 * DAY).toISOString())
     .order('starts_at')
     .limit(300);
-  if (error) throw new Error('Could not load plans right now.');
+  if (error) throw new Error(t('Could not load plans right now.'));
   return ((data ?? []) as unknown as Row[]).map(toPlan);
 }
 
@@ -172,35 +172,35 @@ export async function fetchPlan(id: string): Promise<Plan | null> {
 }
 
 function friendly(message: string, fallback: string) {
-  if (/full/i.test(message)) return 'Sorry, this plan is full.';
-  if (/plans_not_in_past/i.test(message)) return 'Pick a time that hasn’t passed yet.';
-  if (/JWT|auth/i.test(message)) return 'Please sign in again.';
+  if (/full/i.test(message)) return t('Sorry, this plan is full.');
+  if (/plans_not_in_past/i.test(message)) return t('Pick a time that hasn’t passed yet.');
+  if (/JWT|auth/i.test(message)) return t('Please sign in again.');
   return fallback;
 }
 
 export async function createPlan(p: NewPlan): Promise<string> {
-  if (!supabase) throw new Error('Plans are not available right now.');
+  if (!supabase) throw new Error(t('Plans are not available right now.'));
   const { data, error } = await supabase.from('plans').insert(p).select('id').single();
-  if (error) throw new Error(friendly(error.message, 'Could not post your plan. Please try again.'));
+  if (error) throw new Error(friendly(error.message, t('Could not post your plan. Please try again.')));
   return (data as { id: string }).id;
 }
 
 export async function joinPlan(planId: string, userId: string) {
   if (!supabase) return;
   const { error } = await supabase.from('plan_attendees').insert({ plan_id: planId, user_id: userId });
-  if (error && !/duplicate/i.test(error.message)) throw new Error(friendly(error.message, 'Could not join. Please try again.'));
+  if (error && !/duplicate/i.test(error.message)) throw new Error(friendly(error.message, t('Could not join. Please try again.')));
 }
 
 export async function leavePlan(planId: string, userId: string) {
   if (!supabase) return;
   const { error } = await supabase.from('plan_attendees').delete().eq('plan_id', planId).eq('user_id', userId);
-  if (error) throw new Error('Could not leave. Please try again.');
+  if (error) throw new Error(t('Could not leave. Please try again.'));
 }
 
 export async function deletePlan(planId: string) {
   if (!supabase) return;
   const { error } = await supabase.from('plans').delete().eq('id', planId);
-  if (error) throw new Error('Could not delete the plan. Please try again.');
+  if (error) throw new Error(t('Could not delete the plan. Please try again.'));
 }
 
 /** Link that opens Sabai straight on this plan. */
@@ -209,7 +209,10 @@ export function planUrl(id: string) {
 }
 
 export function shareText(p: Plan) {
-  return `${p.title} · ${whenLabel(p.starts_at)}${p.place_name ? ` at ${p.place_name}` : ''}. Who's coming? Join on Sabai:`;
+  const vars = { title: p.title, when: whenLabel(p.starts_at), place: p.place_name ?? '' };
+  return p.place_name
+    ? t('{title} · {when} at {place}. Who’s coming? Join on Sabai:', vars)
+    : t('{title} · {when}. Who’s coming? Join on Sabai:', vars);
 }
 
 /** Loads plans once, refreshes on demand and every 2 minutes while the app is open. */

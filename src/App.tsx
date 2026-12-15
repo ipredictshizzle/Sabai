@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Flag from './components/Flag';
-import SabaiMap, { thaiLight, type LightPreset, type MapPoi, type SabaiMapHandle, type View } from './components/SabaiMap';
+import SabaiMap, { thaiLight, type LightPreset, type MapPoi, type SabaiMapHandle, type UserCamera, type View } from './components/SabaiMap';
 import PlansSheet from './components/PlansSheet';
 import PlanForm from './components/PlanForm';
 import MoodBar from './components/MoodBar';
@@ -31,7 +31,7 @@ import { cityById, cityOfZone, eventCityId, zoneById, CITIES, type Mood } from '
 import { getZonePlaces, lookupMapPoi, type Place } from './lib/places';
 import { getLicensedClinics } from './lib/cannabis';
 import type { Route } from './lib/directions';
-import { landById, landOf } from './data/lands';
+import { LANDS, landById, landOf } from './data/lands';
 import { localToday, setActiveLand } from './lib/land';
 import SurpriseSheet from './components/SurpriseSheet';
 import { pollMessage, tripMessage } from './lib/tripShare';
@@ -170,12 +170,12 @@ export default function App() {
             r.status === 'not-set-up'
               ? { status: 'clinics-not-set-up' }
               : r.status === 'error'
-                ? { status: 'error', message: 'Could not load licensed clinics right now.' }
+                ? { status: 'error', message: t('Could not load licensed clinics right now.') }
                 : { status: 'ready', places: r.places },
           )
         : getZonePlaces(zone, category).then(
             (p): ListState => ({ status: 'ready', places: p }),
-            (): ListState => ({ status: 'error', message: 'Could not load places right now. Check your connection and try again.' }),
+            (): ListState => ({ status: 'error', message: t('Could not load places right now. Check your connection and try again.') }),
           );
     load.then((s) => !cancelled && setList(s));
     return () => {
@@ -320,7 +320,7 @@ export default function App() {
   }, []);
 
   const makePlan = useCallback(() => {
-    if (!userId) return needSignIn('Sign in to post a plan, so people know who they’re meeting.');
+    if (!userId) return needSignIn(t('Sign in to post a plan, so people know who they’re meeting.'));
     setPlanPreset(null);
     setPlanForm(true);
   }, [userId, needSignIn]);
@@ -338,8 +338,8 @@ export default function App() {
     }
     const next = announceable().find((e) => !seenEvents().includes(e.id));
     if (!next) return;
-    const t = window.setTimeout(() => setToast(next), 2500);
-    return () => window.clearTimeout(t);
+    const timer = window.setTimeout(() => setToast(next), 2500);
+    return () => window.clearTimeout(timer);
   }, [showWelcome, inThailand]);
 
   const dismissToast = useCallback(() => {
@@ -351,8 +351,8 @@ export default function App() {
 
   // Event pins on the city maps: what's on in the next 6 weeks.
   useEffect(() => {
-    const t = window.setTimeout(() => mapApi.current?.showEvents(upcomingEvents().filter((e) => !e.dateText && eventTiming(e).daysToStart <= 90)), 1500);
-    return () => window.clearTimeout(t);
+    const timer = window.setTimeout(() => mapApi.current?.showEvents(upcomingEvents().filter((e) => !e.dateText && eventTiming(e).daysToStart <= 90)), 1500);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const goCity = useCallback(
@@ -389,7 +389,7 @@ export default function App() {
 
   const planForEvent = useCallback(
     (e: SabaiEvent) => {
-      if (!userId) return needSignIn('Sign in to find people to go with.');
+      if (!userId) return needSignIn(t('Sign in to find people to go with.'));
       const start = eventTiming(e).live ? undefined : thaiInputToIso(`${e.start}T20:00`);
       setPlanPreset({ title: e.planTitle, townId: e.town, startIso: start });
       setPlanForm(true);
@@ -462,8 +462,8 @@ export default function App() {
   const shareTrips = useCallback(
     (trips: Trip[]) => {
       if (!trips.length) return;
-      if (!userId) return needSignIn('Sign in to send trips to your friends and groups.');
-      setShare(trips.length > 1 ? { body: pollMessage(trips), label: 'group vote' } : { body: tripMessage(trips[0]), label: 'surprise trip' });
+      if (!userId) return needSignIn(t('Sign in to send trips to your friends and groups.'));
+      setShare(trips.length > 1 ? { body: pollMessage(trips), label: t('group vote') } : { body: tripMessage(trips[0]), label: t('surprise trip') });
       setSurprise(null);
       setHubTab('chats');
       setChatId(null);
@@ -474,11 +474,59 @@ export default function App() {
 
   const onRoute = useCallback((r: Route | null) => mapApi.current?.showRoute(r?.geometry ?? null), []);
 
+  // Pinch / scroll navigation: zoom into a country or a city to open it, zoom back out to leave it.
+  const onUserCamera = useCallback(
+    (cam: UserCamera) => {
+      const small = window.matchMedia('(max-width: 640px)').matches;
+      const [lng, lat] = cam.center;
+      const km = (a: [number, number]) => Math.hypot((a[0] - lng) * 111 * Math.cos((lat * Math.PI) / 180), (a[1] - lat) * 111);
+      const liveRegions = (countryId?: string) => REGIONS.filter((r) => r.status === 'live' && r.camera && (!countryId || landOf(r) === countryId));
+      /** The live city nearest the middle of the screen, if it's close enough to be "in" it. */
+      const nearCity = (countryId?: string) => {
+        let best: { r: Region; d: number } | null = null;
+        for (const r of liveRegions(countryId)) {
+          const d = km(r.camera!.center);
+          if (!best || d < best.d) best = { r, d };
+        }
+        return best && best.d < 45 ? best.r : undefined;
+      };
+      if (view === 'world') {
+        // Smallest live country whose box holds the middle of the screen.
+        const live = LANDS.filter((l) => countryById(l.id)?.live && lng >= l.bounds[0][0] && lng <= l.bounds[1][0] && lat >= l.bounds[0][1] && lat <= l.bounds[1][1]);
+        const area = (l: (typeof LANDS)[number]) => (l.bounds[1][0] - l.bounds[0][0]) * (l.bounds[1][1] - l.bounds[0][1]);
+        const l = cam.countryId ? landById(cam.countryId) : live.sort((a, b) => area(a) - area(b))[0];
+        if (!l) return;
+        // Zoomed straight down onto a city from the globe: go right in.
+        const c = cam.zoom >= 7.5 ? nearCity(l.id) : undefined;
+        if (c) return goCity(c.id);
+        if (cam.zoom >= (small ? 3.0 : 3.5)) enterCountry(l.id);
+        return;
+      }
+      const l = landById(landId);
+      const countryZoom = small ? l.phoneCamera.zoom : l.camera.zoom;
+      if (view === 'country') {
+        if (cam.zoom < countryZoom - 0.9) return backToWorld();
+        const r = (cam.regionId ? REGIONS.find((x) => x.id === cam.regionId && x.status === 'live') : undefined) ?? nearCity(landId);
+        if (r && landOf(r) === landId) {
+          const need = Math.max(countryZoom + 1.4, (r.camera?.zoom ?? countryZoom + 4) - 3);
+          if (cam.zoom >= need) goCity(r.id);
+        }
+        return;
+      }
+      if (view === 'city' && !zone && !place) {
+        const arrived = cam.cityZoom ?? countryZoom + 4;
+        if (cam.zoom < Math.max(countryZoom + 0.8, arrived - 2.4)) backToCountry();
+      }
+    },
+    [view, landId, zone, place, enterCountry, backToWorld, goCity, backToCountry],
+  );
+
   return (
     <div className="app">
       <SabaiMap
         ref={mapApi}
         view={view}
+        onUserCamera={onUserCamera}
         cityId={cityId}
         countryId={landId}
         light={light}
@@ -505,47 +553,47 @@ export default function App() {
           {view === 'city' ? (
             <>
               <button className="crumb-btn" onClick={backToCountry}>
-                ← <Flag emoji={land.flag} size={13} /> {land.id === 'uk' ? 'UK' : land.name}
+                ← <Flag emoji={land.flag} size={13} /> {land.id === 'uk' ? t('UK') : t(land.name)}
               </button>
               <span className="crumb-current">{city.name}</span>
             </>
           ) : view === 'country' ? (
             <>
               <button className="crumb-btn" onClick={backToWorld}>
-                ← 🌍 World
+                ← 🌍 {t('World')}
               </button>
-              <span className="crumb-current"><Flag emoji={land.flag} size={13} /> {land.name}</span>
+              <span className="crumb-current"><Flag emoji={land.flag} size={13} /> {t(land.name)}</span>
             </>
           ) : (
-            <span className="crumb-current">🌍 World</span>
+            <span className="crumb-current">🌍 {t('World')}</span>
           )}
         </nav>
         <div className="topbar__actions">
-          <button className="icon-btn icon-btn--social" onClick={() => setHubOpen(true)} aria-label={`Chats, friends and photos${social.badge ? ` (${social.badge} new)` : ''}`}>
+          <button className="icon-btn icon-btn--social" onClick={() => setHubOpen(true)} aria-label={social.badge ? t('Chats, friends and photos ({n} new)', { n: social.badge }) : t('Chats, friends and photos')}>
             💬{social.badge > 0 && <b className="icon-btn__badge">{social.badge > 9 ? '9+' : social.badge}</b>}
           </button>
-          <a className="icon-btn icon-btn--tg" href={TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label="Sabai on Telegram">
+          <a className="icon-btn icon-btn--tg" href={TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label={t('Sabai on Telegram')}>
             <TelegramIcon size={19} />
           </a>
-          <button className="icon-btn icon-btn--help" onClick={() => setShowWelcome(true)} aria-label="How Sabai works">
+          <button className="icon-btn icon-btn--help" onClick={() => setShowWelcome(true)} aria-label={t('How Sabai works')}>
             ?
           </button>
           {session ? (
-            <button className="icon-btn icon-btn--me" onClick={() => setShowAccount(true)} aria-label="Your account">
+            <button className="icon-btn icon-btn--me" onClick={() => setShowAccount(true)} aria-label={t('Your account')}>
               <Avatar profile={profile} size={38} />
             </button>
           ) : (
-            <button className="signin-btn" onClick={() => setShowAccount(true)} aria-label="Sign in">
+            <button className="signin-btn" onClick={() => setShowAccount(true)} aria-label={t('Sign in')}>
               <span className="signin-btn__icon" aria-hidden>
                 👤
               </span>
-              <span className="signin-btn__text">Sign in</span>
+              <span className="signin-btn__text">{t('Sign in')}</span>
             </button>
           )}
         </div>
       </header>
 
-      {view === 'city' && !zone && !place && !plansOpen && !eventsOpen && <MoodBar moods={city.moods} onPick={pickMood} onEvents={() => showEvent(null)} eventsLabel={soonCount ? `🎟️ Big events · ${soonCount} soon` : '🎟️ Big events'} onFilters={() => setFiltersOpen((o) => !o)} filtersOn={filtersOpen} filterCount={filterCount(filters)} />}
+      {view === 'city' && !zone && !place && !plansOpen && !eventsOpen && <MoodBar moods={city.moods} onPick={pickMood} onEvents={() => showEvent(null)} eventsLabel={`🎟️ ${soonCount ? t('Big events · {n} soon', { n: soonCount }) : t('Big events')}`} onFilters={() => setFiltersOpen((o) => !o)} filtersOn={filtersOpen} filterCount={filterCount(filters)} />}
       {view === 'city' && filtersOpen && !zone && !place && !plansOpen && !eventsOpen && (
         <FilterPanel
           city={city}
@@ -562,8 +610,8 @@ export default function App() {
       <button
         className={`light-btn ${view === 'city' && !zone && !place && !plansOpen && !eventsOpen ? 'light-btn--low' : ''}`}
         onClick={() => setLight((l) => ({ day: 'dusk', dusk: 'night', night: 'dawn', dawn: 'day' })[l] as LightPreset)}
-        aria-label={`Map lighting: ${light}. Tap to change`}
-        title="Change the light"
+        aria-label={t('Map lighting: {light}. Tap to change', { light: t({ day: 'Day', dusk: 'Dusk', night: 'Night', dawn: 'Dawn' }[light]) })}
+        title={t('Change the light')}
       >
         {{ day: '☀️', dusk: '🌇', night: '🌙', dawn: '🌅' }[light]}
       </button>
@@ -577,8 +625,8 @@ export default function App() {
             🎲
           </span>
           <span>
-            <strong>{view === 'country' ? `Surprise me in ${land.name}` : 'Surprise Travels'}</strong>
-            <small>{view === 'country' ? 'A random city and a trip, planned for you' : 'A random trip anywhere, planned for you'}</small>
+            <strong>{view === 'country' ? t('Surprise me in {country}', { country: t(land.name) }) : t('Surprise Travels')}</strong>
+            <small>{view === 'country' ? t('A random city and a trip, planned for you') : t('A random trip anywhere, planned for you')}</small>
           </span>
         </button>
       )}
@@ -666,9 +714,9 @@ export default function App() {
         />
       )}
       {openPost && (
-        <div className="modal" role="dialog" aria-label="Photo" onClick={() => setOpenPost(null)}>
+        <div className="modal" role="dialog" aria-label={t('Photo')} onClick={() => setOpenPost(null)}>
           <div className="modal__card post-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="card__close" onClick={() => setOpenPost(null)} aria-label="Close">
+            <button className="card__close" onClick={() => setOpenPost(null)} aria-label={t('Close')}>
               ×
             </button>
             <ul className="feed">
@@ -723,7 +771,7 @@ export default function App() {
           onSelect={setOpenPlan}
           onMakePlan={makePlan}
           onChanged={refreshPlans}
-          onNeedSignIn={() => needSignIn('Sign in to join plans and meet people.')}
+          onNeedSignIn={() => needSignIn(t('Sign in to join plans and meet people.'))}
           onOpenProfile={setProfileId}
           onClose={() => {
             setPlansOpen(false);

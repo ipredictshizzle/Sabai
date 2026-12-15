@@ -1,5 +1,6 @@
 // Routes from the visitor's location to a place, via the Mapbox Directions API.
 import { activeLand } from './land';
+import { t } from '../i18n';
 
 const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN as string;
 
@@ -24,10 +25,10 @@ export async function getRoute(from: [number, number], to: [number, number]): Pr
   const coords = `${from.join(',')};${to.join(',')}`;
   const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${coords}?geometries=geojson&overview=full&access_token=${TOKEN}`;
   const res = await fetch(url);
-  if (!res.ok) throw new Error('Could not get a route right now.');
+  if (!res.ok) throw new Error(t('Could not get a route right now.'));
   const data = await res.json();
   const r = data.routes?.[0];
-  if (!r) throw new Error('No route found to this place.');
+  if (!r) throw new Error(t('No route found to this place.'));
   return { geometry: r.geometry, minutes: Math.round(r.duration / 60), km: Math.round(r.distance / 100) / 10 };
 }
 

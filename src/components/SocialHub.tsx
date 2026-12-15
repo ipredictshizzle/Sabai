@@ -19,13 +19,27 @@ import {
   type ChatSummary,
 } from '../lib/chat';
 import { createPost, deletePost, fetchPosts, setLike, type Post } from '../lib/posts';
-import { CITIES, LIVE_LANDS, cityOfZone, townsOf, zoneById } from '../data/cities';
+import { CITIES, LIVE_LANDS, cityById, cityOfZone, townsOf, zoneById } from '../data/cities';
 import { Avatar } from './AccountSheet';
 import TelegramJoin from './TelegramJoin';
 import { TELEGRAM_URL, reportUrl } from '../config/contact';
-import { LANDS, landById } from '../data/lands';
+import { LANDS, landById, landOf } from '../data/lands';
 import { TripBubble, PollBubble, SurpriseComposer, collectVotes } from './TripChat';
 import { parseMessage } from '../lib/tripShare';
+import { t, useLang } from '../i18n';
+
+/** A chat-list preview line in the viewer's language (trip/poll/vote cards are sent in English). */
+function previewText(body: string): string {
+  const parsed = parseMessage(body);
+  if (parsed.kind === 'text') return parsed.text;
+  const place = (c: string) => {
+    const city = cityById(c);
+    return `${city?.name ?? c} ${landById(landOf(city)).flag}`;
+  };
+  if (parsed.kind === 'trip') return `🎲 ${t('Surprise trip')}: ${place(parsed.trip.c)}`;
+  if (parsed.kind === 'poll') return `🗳️ ${t('Vote: where should we go?')} ${parsed.poll.o.map((o) => place(o.c)).join(' / ')}`;
+  return `🗳️ ${t('Voted')}`;
+}
 
 export type HubTab = 'chats' | 'friends' | 'photos';
 
@@ -49,6 +63,7 @@ interface Props {
 
 /** Sabai's social side: chats (friends, groups, public country chat), friends and photos. */
 export default function SocialHub({ userId, social, tab, onTab, chatId, onChat, onOpenProfile, onNeedSignIn, onClose, share, onShared, onOpenCity }: Props) {
+  useLang();
   const [shareError, setShareError] = useState<string | null>(null);
   // With something to share, opening a chat sends it there first.
   const openChat = async (id: string | null) => {
@@ -64,25 +79,25 @@ export default function SocialHub({ userId, social, tab, onTab, chatId, onChat, 
     onChat(id);
   };
   return (
-    <div className="hub" role="dialog" aria-label="Social">
+    <div className="hub" role="dialog" aria-label={t('Social')}>
       {chatId && userId ? (
         <ChatView key={chatId} chatId={chatId} userId={userId} social={social} onBack={() => onChat(null)} onOpenProfile={onOpenProfile} onOpenCity={onOpenCity} />
       ) : (
         <>
           <header className="hub__head">
-            <h2>Sabai social</h2>
-            <button className="card__close" onClick={onClose} aria-label="Close">
+            <h2>{t('Sabai social')}</h2>
+            <button className="card__close" onClick={onClose} aria-label={t('Close')}>
               ×
             </button>
             <nav className="hub__tabs" role="tablist">
               <button role="tab" aria-selected={tab === 'chats'} className={tab === 'chats' ? 'is-on' : ''} onClick={() => onTab('chats')}>
-                💬 Chats{social.unreadChats > 0 && <b className="dot-badge">{social.unreadChats}</b>}
+                💬 {t('Chats')}{social.unreadChats > 0 && <b className="dot-badge">{social.unreadChats}</b>}
               </button>
               <button role="tab" aria-selected={tab === 'friends'} className={tab === 'friends' ? 'is-on' : ''} onClick={() => onTab('friends')}>
-                👥 Friends{social.incoming.length > 0 && <b className="dot-badge">{social.incoming.length}</b>}
+                👥 {t('Friends')}{social.incoming.length > 0 && <b className="dot-badge">{social.incoming.length}</b>}
               </button>
               <button role="tab" aria-selected={tab === 'photos'} className={tab === 'photos' ? 'is-on' : ''} onClick={() => onTab('photos')}>
-                📸 Photos
+                📸 {t('Photos')}
               </button>
             </nav>
           </header>
@@ -92,10 +107,10 @@ export default function SocialHub({ userId, social, tab, onTab, chatId, onChat, 
             ) : !userId ? (
               <div className="hub__signin">
                 <span className="hub__big">{tab === 'chats' ? '💬' : '👥'}</span>
-                <h3>{tab === 'chats' ? 'Chat with friends and travellers' : 'Add friends on Sabai'}</h3>
-                <p>Sign in to add friends, send messages, make group chats and join the public chats for each country.</p>
-                <button className="btn btn--sunset" onClick={() => onNeedSignIn('Sign in to add friends and chat.')}>
-                  Sign in
+                <h3>{tab === 'chats' ? t('Chat with friends and travellers') : t('Add friends on Sabai')}</h3>
+                <p>{t('Sign in to add friends, send messages, make group chats and join the public chats for each country.')}</p>
+                <button className="btn btn--sunset" onClick={() => onNeedSignIn(t('Sign in to add friends and chat.'))}>
+                  {t('Sign in')}
                 </button>
                 <TelegramJoin />
               </div>
@@ -104,10 +119,12 @@ export default function SocialHub({ userId, social, tab, onTab, chatId, onChat, 
                 {share && (
                   <div className="share-banner">
                     <span>
-                      📤 Pick a chat to send your <strong>{share.label}</strong> to, or make a new group.
+                      📤 {t('Pick a chat to send your {item} to, or make a new group.')
+                        .split('{item}')
+                        .map((part, i) => (i === 0 ? part : [<strong key={i}>{share.label}</strong>, part]))}
                     </span>
                     <button className="mini-btn" onClick={onShared}>
-                      Cancel
+                      {t('Cancel')}
                     </button>
                   </div>
                 )}
@@ -127,6 +144,7 @@ export default function SocialHub({ userId, social, tab, onTab, chatId, onChat, 
 /* ---------------------------------- Chats --------------------------------- */
 
 function ChatsTab({ userId, social, onChat, onFriends }: { userId: string; social: Social; onChat: (id: string) => void; onFriends: () => void }) {
+  useLang();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [newGroup, setNewGroup] = useState(false);
@@ -151,8 +169,8 @@ function ChatsTab({ userId, social, onChat, onFriends }: { userId: string; socia
         <button key={l.id} className="public-chat" onClick={() => openCountry(l.id)} disabled={busy}>
           <Flag emoji={l.flag} size={30} className="public-chat__flag" />
           <span className="public-chat__text">
-            <strong>{l.name} public chat</strong>
-            <small>Everyone on Sabai in {l.id === 'uk' ? 'the UK' : l.name}. Ask questions, find people to go out with.</small>
+            <strong>{t('{country} public chat', { country: t(l.name) })}</strong>
+            <small>{t('Everyone on Sabai in {place}. Ask questions, find people to go out with.', { place: l.id === 'uk' ? t('the UK') : t(l.name) })}</small>
           </span>
           <span aria-hidden="true">›</span>
         </button>
@@ -160,16 +178,16 @@ function ChatsTab({ userId, social, onChat, onFriends }: { userId: string; socia
       {error && <p className="form-error">{error}</p>}
 
       <div className="hub__row">
-        <h3 className="section__title">Your chats</h3>
+        <h3 className="section__title">{t('Your chats')}</h3>
         <button className="mini-btn" onClick={() => (social.friends.length ? setNewGroup(true) : onFriends())}>
-          ＋ New group
+          ＋ {t('New group')}
         </button>
       </div>
       {social.chats.length === 0 ? (
         <div className="hub__empty">
-          <p>No chats yet. Add friends, then tap 💬 Message on their profile, or make a group.</p>
+          <p>{t('No chats yet. Add friends, then tap 💬 Message on their profile, or make a group.')}</p>
           <button className="btn btn--ghost" onClick={onFriends}>
-            👥 Find friends
+            👥 {t('Find friends')}
           </button>
         </div>
       ) : (
@@ -179,15 +197,16 @@ function ChatsTab({ userId, social, onChat, onFriends }: { userId: string; socia
           ))}
         </ul>
       )}
-      <TelegramJoin small label="Sabai Paradise on Telegram" />
+      <TelegramJoin small label={t('Sabai Paradise on Telegram')} />
     </>
   );
 }
 
 function ChatRow({ chat, userId, onOpen }: { chat: ChatSummary; userId: string; onOpen: () => void }) {
+  useLang();
   const { title, others } = chatLabel(chat, userId);
   const unread = isUnread(chat, userId);
-  const sender = chat.last_sender === userId ? 'You: ' : chat.kind === 'group' ? `${(chat.members ?? []).find((m) => m.id === chat.last_sender)?.display_name ?? ''}: ` : '';
+  const sender = chat.last_sender === userId ? `${t('You')}: ` : chat.kind === 'group' ? `${(chat.members ?? []).find((m) => m.id === chat.last_sender)?.display_name ?? ''}: ` : '';
   return (
     <li>
       <button className={`chat-row ${unread ? 'is-unread' : ''}`} onClick={onOpen}>
@@ -205,11 +224,11 @@ function ChatRow({ chat, userId, onOpen }: { chat: ChatSummary; userId: string; 
             {chat.kind === 'group' && '👥 '}
             {title}
           </strong>
-          <small>{chat.last_body ? `${sender}${parseMessage(chat.last_body).text}` : 'Say hi 👋'}</small>
+          <small>{chat.last_body ? `${sender}${previewText(chat.last_body)}` : `${t('Say hi')} 👋`}</small>
         </span>
         <span className="chat-row__meta">
           {chat.last_body && <small>{timeLabel(chat.last_message_at)}</small>}
-          {unread && <b className="unread-dot" aria-label="Unread" />}
+          {unread && <b className="unread-dot" aria-label={t('Unread')} />}
         </span>
       </button>
     </li>
@@ -217,13 +236,14 @@ function ChatRow({ chat, userId, onOpen }: { chat: ChatSummary; userId: string; 
 }
 
 function NewGroup({ social, onCancel, onCreated }: { social: Social; onCancel: () => void; onCreated: (id: string) => void }) {
+  useLang();
   const [title, setTitle] = useState('');
   const [picked, setPicked] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function create() {
-    if (!picked.length) return setError('Pick at least one friend.');
+    if (!picked.length) return setError(t('Pick at least one friend.'));
     setBusy(true);
     setError(null);
     try {
@@ -240,12 +260,12 @@ function NewGroup({ social, onCancel, onCreated }: { social: Social; onCancel: (
   return (
     <div className="new-group">
       <button className="link-btn" onClick={onCancel}>
-        ‹ Back
+        ‹ {t('Back')}
       </button>
-      <h3>New group chat</h3>
-      <label htmlFor="ng-title">Group name</label>
-      <input id="ng-title" maxLength={60} placeholder="e.g. Patong Saturday crew" value={title} onChange={(e) => setTitle(e.target.value)} />
-      <label>Add friends ({picked.length})</label>
+      <h3>{t('New group chat')}</h3>
+      <label htmlFor="ng-title">{t('Group name')}</label>
+      <input id="ng-title" maxLength={60} placeholder={t('e.g. Patong Saturday crew')} value={title} onChange={(e) => setTitle(e.target.value)} />
+      <label>{t('Add friends ({n})', { n: picked.length })}</label>
       <ul className="pick-list">
         {social.friends.map(({ profile: f }) => (
           <li key={f.id}>
@@ -262,13 +282,14 @@ function NewGroup({ social, onCancel, onCreated }: { social: Social; onCancel: (
       </ul>
       {error && <p className="form-error">{error}</p>}
       <button className="btn btn--sunset" disabled={busy} onClick={create}>
-        {busy ? 'Making group…' : 'Make group 👥'}
+        {busy ? t('Making group…') : `${t('Make group')} 👥`}
       </button>
     </div>
   );
 }
 
 function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }: { chatId: string; userId: string; social: Social; onBack: () => void; onOpenProfile: (id: string) => void; onOpenCity?: (cityId: string) => void }) {
+  useLang();
   const [conv, setConv] = useState<Awaited<ReturnType<typeof fetchConversation>> | null>(null);
   const [convError, setConvError] = useState<string | null>(null);
   const { messages, status, hasMore, loadOlder, addLocal, removeLocal } = useMessages(chatId);
@@ -344,32 +365,32 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }:
   }
   const isCountry = conv?.kind === 'country';
   const chatLand = landById(conv?.country_id);
-  const inLand = chatLand.id === 'uk' ? 'the UK' : chatLand.name;
-  const label = conv ? (isCountry ? { title: `${chatLand.name} public chat`, others: [] } : chatLabel(conv, userId)) : { title: 'Chat', others: [] };
+  const inLand = chatLand.id === 'uk' ? t('the UK') : t(chatLand.name);
+  const label = conv ? (isCountry ? { title: t('{country} public chat', { country: t(chatLand.name) }), others: [] } : chatLabel(conv, userId)) : { title: t('Chat'), others: [] };
   const other = conv?.kind === 'dm' ? label.others[0] : null;
 
   return (
     <div className="chat">
       <header className="chat__head">
-        <button className="chat__back" onClick={onBack} aria-label="Back to chats">
+        <button className="chat__back" onClick={onBack} aria-label={t('Back to chats')}>
           ‹
         </button>
         <button className="chat__who" onClick={() => other && onOpenProfile(other.id)} disabled={!other}>
           {isCountry ? <Flag emoji={chatLand.flag} size={26} className="chat__flag" /> : other ? <Avatar profile={other} size={36} /> : <span className="chat__flag">👥</span>}
           <span>
             <strong>{label.title}</strong>
-            <small>{isCountry ? `Public · everyone in ${inLand}` : conv?.kind === 'group' ? `${conv.members?.length ?? 0} people` : other?.username ? `@${other.username}` : 'Friend'}</small>
+            <small>{isCountry ? t('Public · everyone in {place}', { place: inLand }) : conv?.kind === 'group' ? t('{n} people', { n: conv.members?.length ?? 0 }) : other?.username ? `@${other.username}` : t('Friend')}</small>
           </span>
         </button>
         {conv && !isCountry && (
-          <button className="chat__menu-btn" onClick={() => setMenu((m) => !m)} aria-label="Chat options">
+          <button className="chat__menu-btn" onClick={() => setMenu((m) => !m)} aria-label={t('Chat options')}>
             ⋯
           </button>
         )}
         {menu && conv && (
           <div className="chat__menu">
             {conv.kind === 'group' && (
-              <button onClick={() => (setAdding(true), setMenu(false))}>➕ Add friends</button>
+              <button onClick={() => (setAdding(true), setMenu(false))}>➕ {t('Add friends')}</button>
             )}
             {conv.kind === 'group' &&
               (conv.members ?? []).map((m) => (
@@ -377,15 +398,15 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }:
                   👤 {m.display_name}
                 </button>
               ))}
-            {other && <button onClick={() => onOpenProfile(other.id)}>👤 View profile</button>}
+            {other && <button onClick={() => onOpenProfile(other.id)}>👤 {t('View profile')}</button>}
             <button
               className="danger"
               onClick={() => {
-                if (!window.confirm(conv.kind === 'group' ? 'Leave this group?' : 'Remove this chat from your list?')) return;
+                if (!window.confirm(conv.kind === 'group' ? t('Leave this group?') : t('Remove this chat from your list?'))) return;
                 leaveChat(chatId, userId).then(() => social.refresh().then(onBack));
               }}
             >
-              {conv.kind === 'group' ? '🚪 Leave group' : '🗑️ Delete chat'}
+              {conv.kind === 'group' ? `🚪 ${t('Leave group')}` : `🗑️ ${t('Delete chat')}`}
             </button>
           </div>
         )}
@@ -412,9 +433,9 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }:
       >
         {isCountry && (
           <p className="chat__notice">
-            Be kind and stay safe: meet in busy public places and never share your address. See something wrong?{' '}
+            {t('Be kind and stay safe: meet in busy public places and never share your address. See something wrong?')}{' '}
             <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">
-              Tell us on Telegram
+              {t('Tell us on Telegram')}
             </a>
             .
           </p>
@@ -422,11 +443,11 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }:
         {convError && <p className="form-error">{convError}</p>}
         {hasMore && messages.length >= 60 && (
           <button className="mini-btn chat__older" onClick={() => ((atBottom.current = false), loadOlder())}>
-            Load older messages
+            {t('Load older messages')}
           </button>
         )}
-        {status === 'loading' && <p className="chat__empty">Loading…</p>}
-        {status === 'ready' && messages.length === 0 && <p className="chat__empty">No messages yet. Say hi 👋</p>}
+        {status === 'loading' && <p className="chat__empty">{t('Loading…')}</p>}
+        {status === 'ready' && messages.length === 0 && <p className="chat__empty">{t('No messages yet. Say hi')} 👋</p>}
         {messages
           .filter((m) => !blocked.has(m.sender_id) && parseMessage(m.body).kind !== 'vote')
           .map((m, i, all) => {
@@ -437,7 +458,7 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }:
             return (
               <div key={m.id} className={`msg ${mine ? 'msg--mine' : ''}`}>
                 {!mine && conv?.kind !== 'dm' && (
-                  <button className="msg__avatar" onClick={() => onOpenProfile(m.sender_id)} aria-label={`${p?.display_name ?? 'Someone'}’s profile`} style={{ visibility: showName ? 'visible' : 'hidden' }}>
+                  <button className="msg__avatar" onClick={() => onOpenProfile(m.sender_id)} aria-label={t('{name}’s profile', { name: p?.display_name ?? t('Someone') })} style={{ visibility: showName ? 'visible' : 'hidden' }}>
                     <Avatar profile={p} size={28} />
                   </button>
                 )}
@@ -463,7 +484,7 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }:
                         deleteMessage(m.id).then(() => removeLocal(m.id));
                       }}
                     >
-                      Delete
+                      {t('Delete')}
                     </button>
                   )}
                 </div>
@@ -477,7 +498,7 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }:
         <textarea
           rows={1}
           maxLength={1000}
-          placeholder={isCountry ? `Message everyone in ${inLand}…` : 'Message…'}
+          placeholder={isCountry ? t('Message everyone in {place}…', { place: inLand }) : t('Message…')}
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
@@ -487,7 +508,7 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }:
             }
           }}
         />
-        <button className="chat__send" type="submit" disabled={sending || !text.trim()} aria-label="Send">
+        <button className="chat__send" type="submit" disabled={sending || !text.trim()} aria-label={t('Send')}>
           ➤
         </button>
       </form>
@@ -497,6 +518,7 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }:
 }
 
 function AddToGroup({ conv, social, onDone }: { conv: { id: string; members: PublicProfile[] | null }; social: Social; onDone: () => void }) {
+  useLang();
   const inGroup = new Set((conv.members ?? []).map((m) => m.id));
   const options = social.friends.filter((f) => !inGroup.has(f.profile.id));
   const [picked, setPicked] = useState<string[]>([]);
@@ -504,7 +526,7 @@ function AddToGroup({ conv, social, onDone }: { conv: { id: string; members: Pub
   return (
     <div className="chat__add">
       {options.length === 0 ? (
-        <p>All your friends are already in this group.</p>
+        <p>{t('All your friends are already in this group.')}</p>
       ) : (
         <ul className="pick-list">
           {options.map(({ profile: f }) => (
@@ -529,10 +551,10 @@ function AddToGroup({ conv, social, onDone }: { conv: { id: string; members: Pub
               .catch((e) => setError((e as Error).message))
           }
         >
-          Add {picked.length || ''}
+          {t('Add')} {picked.length || ''}
         </button>
         <button className="btn btn--ghost" onClick={onDone}>
-          Cancel
+          {t('Cancel')}
         </button>
       </div>
     </div>
@@ -542,6 +564,7 @@ function AddToGroup({ conv, social, onDone }: { conv: { id: string; members: Pub
 /* --------------------------------- Friends -------------------------------- */
 
 function FriendsTab({ userId, social, onOpenProfile, onChat }: { userId: string; social: Social; onOpenProfile: (id: string) => void; onChat: (id: string) => void }) {
+  useLang();
   const [query, setQuery] = useState('');
   const [found, setFound] = useState<PublicProfile | null | 'none' | 'searching'>(null);
   const [code, setCode] = useState<string | null>(null);
@@ -571,15 +594,15 @@ function FriendsTab({ userId, social, onOpenProfile, onChat }: { userId: string;
   return (
     <>
       <form className="find-friend" onSubmit={search}>
-        <label htmlFor="ff-q">Add a friend</label>
+        <label htmlFor="ff-q">{t('Add a friend')}</label>
         <div className="find-friend__row">
-          <input id="ff-q" placeholder="@username or friend code" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input id="ff-q" placeholder={t('@username or friend code')} autoCapitalize="none" autoCorrect="off" spellCheck={false} value={query} onChange={(e) => setQuery(e.target.value)} />
           <button className="btn btn--sunset" type="submit">
-            Find
+            {t('Find')}
           </button>
         </div>
-        {found === 'searching' && <p className="find-friend__note">Looking…</p>}
-        {found === 'none' && <p className="find-friend__note">No one found. Check the @username or code, or tap people in a plan’s “going” list.</p>}
+        {found === 'searching' && <p className="find-friend__note">{t('Looking…')}</p>}
+        {found === 'none' && <p className="find-friend__note">{t('No one found. Check the @username or code, or tap people in a plan’s “going” list.')}</p>}
         {found && typeof found === 'object' && (
           <button type="button" className="person-row" onClick={() => onOpenProfile(found.id)}>
             <Avatar profile={found} size={44} />
@@ -587,14 +610,14 @@ function FriendsTab({ userId, social, onOpenProfile, onChat }: { userId: string;
               <strong>{found.display_name}</strong>
               {found.username && <small>@{found.username}</small>}
             </span>
-            <span className="mini-btn">Open profile ›</span>
+            <span className="mini-btn">{t('Open profile')} ›</span>
           </button>
         )}
       </form>
 
       <div className="my-code">
         <span>
-          <small>Your friend code</small>
+          <small>{t('Your friend code')}</small>
           <strong>{code ? prettyCode(code) : '…'}</strong>
         </span>
         {code && (
@@ -607,17 +630,17 @@ function FriendsTab({ userId, social, onOpenProfile, onChat }: { userId: string;
                 .catch(() => {})
             }
           >
-            {copied ? '✓ Copied' : 'Copy'}
+            {copied ? `✓ ${t('Copied')}` : t('Copy')}
           </button>
         )}
         <button className="mini-btn" onClick={() => onOpenProfile(userId)}>
-          My profile
+          {t('My profile')}
         </button>
       </div>
 
       {social.incoming.length > 0 && (
         <section className="section">
-          <h3 className="section__title">📨 Friend requests ({social.incoming.length})</h3>
+          <h3 className="section__title">📨 {t('Friend requests ({n})', { n: social.incoming.length })}</h3>
           <ul className="req-list">
             {social.incoming.map((r) => (
               <IncomingRequest key={r.id} request={r} social={social} onOpenProfile={onOpenProfile} />
@@ -627,9 +650,9 @@ function FriendsTab({ userId, social, onOpenProfile, onChat }: { userId: string;
       )}
 
       <section className="section">
-        <h3 className="section__title">👥 Friends ({social.friends.length})</h3>
+        <h3 className="section__title">👥 {t('Friends ({n})', { n: social.friends.length })}</h3>
         {social.friends.length === 0 ? (
-          <p className="profile__empty">No friends yet. Share your @username or friend code, or join a plan and add the people you meet.</p>
+          <p className="profile__empty">{t('No friends yet. Share your @username or friend code, or join a plan and add the people you meet.')}</p>
         ) : (
           <ul className="friend-list">
             {social.friends.map(({ profile: f }) => (
@@ -653,7 +676,7 @@ function FriendsTab({ userId, social, onOpenProfile, onChat }: { userId: string;
 
       {social.sent.length > 0 && (
         <section className="section">
-          <h3 className="section__title">⏳ Sent requests</h3>
+          <h3 className="section__title">⏳ {t('Sent requests')}</h3>
           <ul className="req-list">
             {social.sent.map((r) => (
               <li key={r.id} className="req">
@@ -661,28 +684,29 @@ function FriendsTab({ userId, social, onOpenProfile, onChat }: { userId: string;
                   <Avatar profile={r.to} size={36} />
                   <span>
                     <strong>{r.to?.display_name}</strong>
-                    <small>Waiting for them to accept</small>
+                    <small>{t('Waiting for them to accept')}</small>
                   </span>
                 </button>
                 {r.reply && (
                   <p className="request-reply">
-                    <strong>They replied:</strong> {r.reply}
+                    <strong>{t('They replied:')}</strong> {r.reply}
                   </p>
                 )}
                 <button className="link-btn" onClick={() => removeFriend(r.id).then(social.refresh)}>
-                  Cancel
+                  {t('Cancel')}
                 </button>
               </li>
             ))}
           </ul>
         </section>
       )}
-      <TelegramJoin small label="Sabai Paradise on Telegram" />
+      <TelegramJoin small label={t('Sabai Paradise on Telegram')} />
     </>
   );
 }
 
 function IncomingRequest({ request: r, social, onOpenProfile }: { request: FriendRequest; social: Social; onOpenProfile: (id: string) => void }) {
+  useLang();
   const [replying, setReplying] = useState(false);
   const [reply, setReply] = useState(r.reply ?? '');
   const [busy, setBusy] = useState(false);
@@ -707,37 +731,37 @@ function IncomingRequest({ request: r, social, onOpenProfile }: { request: Frien
         <Avatar profile={r.from} size={44} />
         <span>
           <strong>{r.from?.display_name}</strong>
-          <small>{r.from?.username ? `@${r.from.username} · ` : ''}wants to be friends</small>
+          <small>{r.from?.username ? `@${r.from.username} · ` : ''}{t('wants to be friends')}</small>
         </span>
       </button>
       {r.message && <p className="request-reply">“{r.message}”</p>}
       {r.reply && !replying && (
         <p className="request-reply request-reply--mine">
-          <strong>You replied:</strong> {r.reply}
+          <strong>{t('You replied:')}</strong> {r.reply}
         </p>
       )}
       {replying ? (
         <div className="request-note">
-          <textarea maxLength={200} rows={2} placeholder="Write a reply…" value={reply} onChange={(e) => setReply(e.target.value)} />
+          <textarea maxLength={200} rows={2} placeholder={t('Write a reply…')} value={reply} onChange={(e) => setReply(e.target.value)} />
           <div className="two-btns">
             <button className="btn btn--sunset" disabled={busy || !reply.trim()} onClick={() => act(() => replyToRequest(r.id, reply)).then(() => setReplying(false))}>
-              Send reply
+              {t('Send reply')}
             </button>
             <button className="btn btn--ghost" onClick={() => setReplying(false)}>
-              Cancel
+              {t('Cancel')}
             </button>
           </div>
         </div>
       ) : (
         <div className="req__btns">
           <button className="mini-btn mini-btn--go" disabled={busy} onClick={() => act(() => answerRequest(r.id, true, reply))}>
-            ✓ Accept
+            ✓ {t('Accept')}
           </button>
           <button className="mini-btn" disabled={busy} onClick={() => act(() => answerRequest(r.id, false, reply))}>
-            Decline
+            {t('Decline')}
           </button>
           <button className="mini-btn" disabled={busy} onClick={() => setReplying(true)}>
-            ↩ Reply
+            ↩ {t('Reply')}
           </button>
         </div>
       )}
@@ -749,6 +773,7 @@ function IncomingRequest({ request: r, social, onOpenProfile }: { request: Frien
 /* --------------------------------- Photos --------------------------------- */
 
 function PhotosTab({ userId, onOpenProfile, onNeedSignIn }: { userId: string | null; onOpenProfile: (id: string) => void; onNeedSignIn: (reason: string) => void }) {
+  useLang();
   const [posts, setPosts] = useState<Post[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [more, setMore] = useState(true);
@@ -784,15 +809,15 @@ function PhotosTab({ userId, onOpenProfile, onNeedSignIn }: { userId: string | n
 
   return (
     <>
-      <button className="btn btn--sunset post-cta" onClick={() => (userId ? setComposing(true) : onNeedSignIn('Sign in to post photos.'))}>
-        📷 Post a photo
+      <button className="btn btn--sunset post-cta" onClick={() => (userId ? setComposing(true) : onNeedSignIn(t('Sign in to post photos.')))}>
+        📷 {t('Post a photo')}
       </button>
-      {status === 'loading' && <p className="profile__empty">Loading photos…</p>}
-      {status === 'error' && <p className="form-error">Could not load photos right now.</p>}
+      {status === 'loading' && <p className="profile__empty">{t('Loading photos…')}</p>}
+      {status === 'error' && <p className="form-error">{t('Could not load photos right now.')}</p>}
       {status === 'ready' && posts.length === 0 && (
         <div className="hub__empty">
           <span className="hub__big">🌅</span>
-          <p>No photos yet. Be the first to share a moment from your trip!</p>
+          <p>{t('No photos yet. Be the first to share a moment from your trip!')}</p>
         </div>
       )}
       <ul className="feed">
@@ -809,7 +834,7 @@ function PhotosTab({ userId, onOpenProfile, onNeedSignIn }: { userId: string | n
       </ul>
       {more && posts.length > 0 && (
         <button className="btn btn--ghost" onClick={() => load(false)}>
-          Load more
+          {t('Load more')}
         </button>
       )}
     </>
@@ -829,9 +854,10 @@ export function PostCard({
   onNeedSignIn: (reason: string) => void;
   onChange: (p: Post | null) => void;
 }) {
+  useLang();
   const town = zoneById(p.zone_id);
   async function like() {
-    if (!userId) return onNeedSignIn('Sign in to like photos.');
+    if (!userId) return onNeedSignIn(t('Sign in to like photos.'));
     const next = { ...p, liked: !p.liked, likes: p.likes + (p.liked ? -1 : 1) };
     onChange(next);
     try {
@@ -845,26 +871,26 @@ export function PostCard({
       <button className="post__author" onClick={() => onOpenProfile(p.author_id)}>
         <Avatar profile={p.author} size={34} />
         <span>
-          <strong>{p.author?.display_name ?? 'Someone'}</strong>
+          <strong>{p.author?.display_name ?? t('Someone')}</strong>
           <small>
-            {town ? `📍 ${town.name}, ${cityOfZone(town.id)?.name ?? 'Thailand'} · ` : ''}
+            {town ? `📍 ${town.name}, ${cityOfZone(town.id)?.name ?? t('Thailand')} · ` : ''}
             {timeLabel(p.created_at)}
           </small>
         </span>
       </button>
-      <img className="post__img" src={p.image_url} alt={p.caption ?? 'Photo'} loading="lazy" onDoubleClick={() => !p.liked && like()} />
+      <img className="post__img" src={p.image_url} alt={p.caption ?? t('Photo')} loading="lazy" onDoubleClick={() => !p.liked && like()} />
       <div className="post__foot">
         <button className={`like-btn ${p.liked ? 'is-on' : ''}`} onClick={like} aria-pressed={p.liked}>
           {p.liked ? '❤️' : '🤍'} {p.likes > 0 ? p.likes : ''}
         </button>
         {userId === p.author_id && (
-          <button className="link-btn link-btn--danger" onClick={() => window.confirm('Delete this photo?') && deletePost(p).then(() => onChange(null))}>
-            Delete
+          <button className="link-btn link-btn--danger" onClick={() => window.confirm(t('Delete this photo?')) && deletePost(p).then(() => onChange(null))}>
+            {t('Delete')}
           </button>
         )}
         {userId !== p.author_id && (
           <a className="link-btn link-btn--danger post__report" href={reportUrl(`a photo by ${p.author?.display_name ?? 'someone'}`, p.image_url)} target="_blank" rel="noreferrer">
-            Report
+            {t('Report')}
           </a>
         )}
       </div>
@@ -878,6 +904,7 @@ export function PostCard({
 }
 
 function PostComposer({ userId, onCancel, onPosted }: { userId: string; onCancel: () => void; onPosted: () => void }) {
+  useLang();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [caption, setCaption] = useState('');
@@ -894,7 +921,7 @@ function PostComposer({ userId, onCancel, onPosted }: { userId: string; onCancel
   }, [file]);
 
   async function post() {
-    if (!file) return setError('Pick a photo first.');
+    if (!file) return setError(t('Pick a photo first.'));
     setBusy(true);
     setError(null);
     try {
@@ -909,23 +936,23 @@ function PostComposer({ userId, onCancel, onPosted }: { userId: string; onCancel
   return (
     <div className="composer">
       <button className="link-btn" onClick={onCancel}>
-        ‹ Back
+        ‹ {t('Back')}
       </button>
-      <h3>Post a photo</h3>
+      <h3>{t('Post a photo')}</h3>
       <button className="composer__pick" onClick={() => fileRef.current?.click()}>
-        {preview ? <img src={preview} alt="Your photo" /> : <span>📷 Tap to choose a photo</span>}
+        {preview ? <img src={preview} alt={t('Your photo')} /> : <span>📷 {t('Tap to choose a photo')}</span>}
       </button>
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-      <label htmlFor="pc-cap">Caption</label>
-      <textarea id="pc-cap" maxLength={500} rows={3} placeholder="Sunset at Promthep with the crew 🌅" value={caption} onChange={(e) => setCaption(e.target.value)} />
-      <label htmlFor="pc-town">Where? (optional)</label>
+      <label htmlFor="pc-cap">{t('Caption')}</label>
+      <textarea id="pc-cap" maxLength={500} rows={3} placeholder={`${t('Sunset at Promthep with the crew')} 🌅`} value={caption} onChange={(e) => setCaption(e.target.value)} />
+      <label htmlFor="pc-town">{t('Where? (optional)')}</label>
       <select id="pc-town" value={town} onChange={(e) => setTown(e.target.value)}>
-        <option value="">No place</option>
+        <option value="">{t('No place')}</option>
         {CITIES.map((c) => (
           <optgroup key={c.id} label={c.name}>
-            {townsOf(c).map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.emoji} {t.name}
+            {townsOf(c).map((tw) => (
+              <option key={tw.id} value={tw.id}>
+                {tw.emoji} {tw.name}
               </option>
             ))}
           </optgroup>
@@ -933,9 +960,9 @@ function PostComposer({ userId, onCancel, onPosted }: { userId: string; onCancel
       </select>
       {error && <p className="form-error">{error}</p>}
       <button className="btn btn--sunset" disabled={busy || !file} onClick={post}>
-        {busy ? 'Posting…' : 'Post photo'}
+        {busy ? t('Posting…') : t('Post photo')}
       </button>
-      <p className="fine-print">Photos are public. Only post photos you took, and ask people before posting them.</p>
+      <p className="fine-print">{t('Photos are public. Only post photos you took, and ask people before posting them.')}</p>
     </div>
   );
 }

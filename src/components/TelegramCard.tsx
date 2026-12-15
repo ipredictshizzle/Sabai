@@ -1,6 +1,7 @@
 import { TELEGRAM_HANDLE, TELEGRAM_URL } from '../config/contact';
 import { activeLand } from '../lib/land';
 import TelegramIcon from './TelegramIcon';
+import { t, useLang } from '../i18n';
 
 interface Props {
   title?: string;
@@ -14,31 +15,33 @@ export default function TelegramCard({
   text,
   compact = false,
 }: Props) {
+  useLang();
   const land = activeLand();
+  const name = t(land.name);
   const own = land.telegram;
   const thai = land.id === 'thailand';
   const url = own?.url ?? TELEGRAM_URL;
   const handle = own?.handle ?? TELEGRAM_HANDLE;
-  const scope = own ? `Sabai ${land.name}` : thai ? 'all of Thailand' : 'message the Sabai team';
+  const scope = own ? `Sabai ${name}` : thai ? t('all of Thailand') : t('message the Sabai team');
   const body =
     text ??
     (own
-      ? `Sabai’s group for ${land.name}: meet people, ask questions and find out what’s on.`
+      ? t('Sabai’s group for {country}: meet people, ask questions and find out what’s on.', { country: name })
       : thai
-        ? 'Sabai Paradise, for all of Thailand: meet people, ask questions, find out what’s on and message the Sabai team.'
-        : `Questions about ${land.name}? Message the Sabai team on Telegram. A ${land.name} group is coming soon.`);
+        ? t('Sabai Paradise, for all of Thailand: meet people, ask questions, find out what’s on and message the Sabai team.')
+        : t('Questions about {country}? Message the Sabai team on Telegram. A {country} group is coming soon.', { country: name }));
   return (
     <a className={`tg-card ${compact ? 'tg-card--compact' : ''}`} href={url} target="_blank" rel="noreferrer">
       <span className="tg-card__icon">
         <TelegramIcon size={compact ? 18 : 22} />
       </span>
       <span className="tg-card__text">
-        <strong>{title}</strong>
+        <strong>{t(title)}</strong>
         {!compact && <small>{body}</small>}
         <small className="tg-card__handle">{handle} · {scope}</small>
       </span>
       <span className="tg-card__go" aria-hidden>
-        Join →
+        {t('Join')} →
       </span>
     </a>
   );

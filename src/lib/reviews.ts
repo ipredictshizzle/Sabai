@@ -2,6 +2,7 @@
 // Table `reviews` (migration 0002): public read, you write/edit/delete only your own.
 
 import { supabase } from './supabase';
+import { t } from '../i18n';
 
 export interface Review {
   id: string;
@@ -49,18 +50,18 @@ export function summarise(reviews: Review[]): RatingSummary {
 }
 
 export async function saveReview(place: { id: string; name: string }, userId: string, rating: number, body: string) {
-  if (!supabase) throw new Error('Reviews are not available right now.');
+  if (!supabase) throw new Error(t('Reviews are not available right now.'));
   const text = body.trim().slice(0, 1000);
   const { error } = await supabase
     .from('reviews')
     .upsert({ place_id: place.id, place_name: place.name.slice(0, 200), user_id: userId, rating, body: text || null }, { onConflict: 'place_id,user_id' });
-  if (error) throw new Error('Could not save your review. Please try again.');
+  if (error) throw new Error(t('Could not save your review. Please try again.'));
 }
 
 export async function deleteReview(id: string) {
   if (!supabase) return;
   const { error } = await supabase.from('reviews').delete().eq('id', id);
-  if (error) throw new Error('Could not delete your review.');
+  if (error) throw new Error(t('Could not delete your review.'));
 }
 
 export function starsText(avg: number) {

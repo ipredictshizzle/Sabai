@@ -23,8 +23,11 @@ export default function LangPicker({ low }: { low?: boolean }) {
                   aria-selected={l.id === lang}
                   className={l.id === lang ? 'is-on' : ''}
                   onClick={() => {
+                    if (l.id === lang) return setOpen(false);
                     setLang(l.id);
                     setOpen(false);
+                    // Map pins are drawn once, outside React: a quick reload redraws everything in the new language.
+                    window.setTimeout(() => window.location.reload(), 120);
                   }}
                 >
                   <Flag emoji={l.flag} size={16} /> <span lang={l.id}>{l.name}</span>

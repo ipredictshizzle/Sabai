@@ -72,3 +72,11 @@ export function t(text: string, vars?: Record<string, string | number>): string 
   const out = (current === 'en' ? undefined : DICTS[current]?.[text]) ?? text;
   return vars ? out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : out;
 }
+
+/**
+ * BCP 47 locale for Intl dates/times in the active language: English → British style,
+ * Arabic keeps Latin digits like the rest of the UI, Thai keeps Gregorian years (event data uses them).
+ */
+export function dateLocale(): string {
+  return current === 'en' ? 'en-GB' : current === 'ar' ? 'ar-u-nu-latn' : current === 'th' ? 'th-u-ca-gregory' : current;
+}

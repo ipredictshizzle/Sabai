@@ -12,6 +12,7 @@ import { ORIGIN_NAMES, originFlag } from '../data/origins';
 import { Avatar } from './AccountSheet';
 import TelegramJoin from './TelegramJoin';
 import { TELEGRAM_URL, reportUrl } from '../config/contact';
+import { t, useLang } from '../i18n';
 
 interface Props {
   profileId: string;
@@ -29,6 +30,7 @@ interface Props {
 
 /** Anyone's public profile; your own has "Edit profile", your @username and friend code. */
 export default function ProfileSheet({ profileId, userId, social, onClose, onOpenPlan, onOpenChat, onOpenPost, onNeedSignIn, onSaved }: Props) {
+  useLang();
   const [profile, setProfile] = useState<FullProfile | null | 'loading'>('loading');
   const [plans, setPlans] = useState<ProfilePlan[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
@@ -66,7 +68,7 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
 
   async function share() {
     const url = profileUrl(profileId);
-    const title = profile && profile !== 'loading' ? `${profile.display_name} on Sabai` : 'Sabai';
+    const title = profile && profile !== 'loading' ? t('{name} on Sabai', { name: profile.display_name }) : 'Sabai';
     if (navigator.share) {
       try {
         await navigator.share({ title, url });
@@ -79,15 +81,15 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
   }
 
   return (
-    <div className="modal" role="dialog" aria-label="Profile" onClick={onClose}>
+    <div className="modal" role="dialog" aria-label={t('Profile')} onClick={onClose}>
       <div className="modal__card profile" onClick={(e) => e.stopPropagation()}>
-        <button className="card__close" onClick={onClose} aria-label="Close">
+        <button className="card__close" onClick={onClose} aria-label={t('Close')}>
           ×
         </button>
         {profile === 'loading' ? (
-          <p className="profile__loading">Loading profile…</p>
+          <p className="profile__loading">{t('Loading profile…')}</p>
         ) : !profile ? (
-          <p className="profile__loading">This profile isn’t available.</p>
+          <p className="profile__loading">{t('This profile isn’t available.')}</p>
         ) : editing ? (
           <EditProfile
             profile={profile}
@@ -104,56 +106,56 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
               <Avatar profile={profile} size={96} />
               <h2>{profile.display_name}</h2>
               {profile.username && (
-                <button className="profile__handle" onClick={() => copy(`@${profile.username}`, 'handle')} title="Copy @username">
-                  @{profile.username} {copied === 'handle' ? '✓ copied' : ''}
+                <button className="profile__handle" onClick={() => copy(`@${profile.username}`, 'handle')} title={t('Copy @username')}>
+                  @{profile.username} {copied === 'handle' ? `✓ ${t('copied')}` : ''}
                 </button>
               )}
               <div className="profile__chips">
                 {profile.home_country && (
                   <span className="chip-soft">
-                    <Flag emoji={originFlag(profile.home_country)} size={14} /> From {profile.home_country}
+                    <Flag emoji={originFlag(profile.home_country)} size={14} /> {t('From {country}', { country: profile.home_country })}
                   </span>
                 )}
                 {hereLabel(profile.here_until) && <span className="chip-soft chip-soft--sun">🏝️ {hereLabel(profile.here_until)}</span>}
               </div>
               {profile.bio && <p className="profile__bio">{profile.bio}</p>}
               {mine && (!profile.username || !profile.home_country) && (
-                <p className="profile__nudge">Pick an @username and add where you’re from, so friends can find you.</p>
+                <p className="profile__nudge">{t('Pick an @username and add where you’re from, so friends can find you.')}</p>
               )}
             </div>
 
             {mine ? (
               <div className="profile__actions">
                 <div className="add-me">
-                  <span className="add-me__title">👋 How friends add you</span>
+                  <span className="add-me__title">👋 {t('How friends add you')}</span>
                   <div className="add-me__row">
                     <span>
-                      <small>Username</small>
-                      <strong>{profile.username ? `@${profile.username}` : 'Not set yet'}</strong>
+                      <small>{t('Username')}</small>
+                      <strong>{profile.username ? `@${profile.username}` : t('Not set yet')}</strong>
                     </span>
                     {profile.username && (
                       <button className="mini-btn" onClick={() => copy(`@${profile.username}`, 'handle2')}>
-                        {copied === 'handle2' ? '✓' : 'Copy'}
+                        {copied === 'handle2' ? '✓' : t('Copy')}
                       </button>
                     )}
                   </div>
                   <div className="add-me__row">
                     <span>
-                      <small>Friend code</small>
+                      <small>{t('Friend code')}</small>
                       <strong className="add-me__code">{code ? prettyCode(code) : '…'}</strong>
                     </span>
                     {code && (
                       <button className="mini-btn" onClick={() => copy(code, 'code')}>
-                        {copied === 'code' ? '✓' : 'Copy'}
+                        {copied === 'code' ? '✓' : t('Copy')}
                       </button>
                     )}
                   </div>
                 </div>
                 <button className="btn btn--sunset" onClick={() => setEditing(true)}>
-                  ✏️ Edit profile
+                  ✏️ {t('Edit profile')}
                 </button>
                 <button className="share-btn" onClick={share}>
-                  {copied === 'link' ? '✓ Link copied' : '🔗 Share my profile'}
+                  {copied === 'link' ? `✓ ${t('Link copied')}` : `🔗 ${t('Share my profile')}`}
                 </button>
               </div>
             ) : (
@@ -170,10 +172,10 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
 
             {posts.length > 0 && (
               <section className="section">
-                <h3 className="section__title">📸 Photos</h3>
+                <h3 className="section__title">📸 {t('Photos')}</h3>
                 <div className="photo-grid">
                   {posts.map((p) => (
-                    <button key={p.id} onClick={() => onOpenPost(p)} aria-label={p.caption ?? 'Photo'}>
+                    <button key={p.id} onClick={() => onOpenPost(p)} aria-label={p.caption ?? t('Photo')}>
                       <img src={p.image_url} alt="" loading="lazy" />
                     </button>
                   ))}
@@ -182,9 +184,9 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
             )}
 
             <section className="section">
-              <h3 className="section__title">🙌 {mine ? 'Your plans' : 'Going to'}</h3>
+              <h3 className="section__title">🙌 {mine ? t('Your plans') : t('Going to')}</h3>
               {plans.length === 0 ? (
-                <p className="profile__empty">{mine ? 'No plans yet. Post one or join one from the “Tonight” feed.' : 'No upcoming plans right now.'}</p>
+                <p className="profile__empty">{mine ? t('No plans yet. Post one or join one from the “Tonight” feed.') : t('No upcoming plans right now.')}</p>
               ) : (
                 <ul className="profile__plans">
                   {plans.map((p) => (
@@ -194,8 +196,8 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
                         <span className="profile__plan-text">
                           <strong>{p.title}</strong>
                           <small>
-                            {whenLabel(p.starts_at)} · {p.place_name ?? zoneById(p.zone_id)?.name ?? 'Thailand'}
-                            {p.created_by === profileId ? ' · Organiser' : ''}
+                            {whenLabel(p.starts_at)} · {p.place_name ?? zoneById(p.zone_id)?.name ?? t('Thailand')}
+                            {p.created_by === profileId ? ` · ${t('Organiser')}` : ''}
                           </small>
                         </span>
                         <span aria-hidden="true">›</span>
@@ -210,9 +212,9 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
 
             {!mine && (
               <p className="fine-print">
-                Meet in busy public places. Problem with this person?{' '}
+                {t('Meet in busy public places. Problem with this person?')}{' '}
                 <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">
-                  Tell us on Telegram
+                  {t('Tell us on Telegram')}
                 </a>
                 .
               </p>
@@ -241,6 +243,7 @@ function FriendButtons({
   share: () => void;
   copied: boolean;
 }) {
+  useLang();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState('');
@@ -273,14 +276,14 @@ function FriendButtons({
 
   const shareBtn = (
     <button className="share-btn" onClick={share}>
-      {copied ? '✓ Link copied' : '🔗 Share profile'}
+      {copied ? `✓ ${t('Link copied')}` : `🔗 ${t('Share profile')}`}
     </button>
   );
 
   if (!userId)
     return (
       <div className="profile__actions">
-        <button className="btn btn--sunset" onClick={() => onNeedSignIn('Sign in to add friends and chat.')}>
+        <button className="btn btn--sunset" onClick={() => onNeedSignIn(t('Sign in to add friends and chat.'))}>
           ➕ Add friend
         </button>
         {shareBtn}
@@ -291,18 +294,18 @@ function FriendButtons({
     <div className="profile__actions">
       {relation === 'friends' && (
         <>
-          <span className="friends-tag">✓ Friends</span>
+          <span className="friends-tag">✓ {t('Friends')}</span>
           <button className="btn btn--sunset" disabled={busy} onClick={message}>
-            💬 Message
+            💬 {t('Message')}
           </button>
         </>
       )}
       {relation === 'none' &&
         (writing ? (
           <div className="request-note">
-            <textarea maxLength={200} rows={2} placeholder={`Say hi to ${other.display_name} (optional)`} value={note} onChange={(e) => setNote(e.target.value)} />
+            <textarea maxLength={200} rows={2} placeholder={t('Say hi to {name} (optional)', { name: other.display_name })} value={note} onChange={(e) => setNote(e.target.value)} />
             <button className="btn btn--sunset" disabled={busy} onClick={() => act(() => sendFriendRequest(other.id, note)).then(() => setWriting(false))}>
-              {busy ? 'Sending…' : 'Send friend request'}
+              {busy ? t('Sending…') : t('Send friend request')}
             </button>
           </div>
         ) : (
@@ -312,14 +315,14 @@ function FriendButtons({
         ))}
       {relation === 'sent' && request && (
         <>
-          <span className="friends-tag friends-tag--wait">⏳ Friend request sent</span>
+          <span className="friends-tag friends-tag--wait">⏳ {t('Friend request sent')}</span>
           {request.reply && (
             <p className="request-reply">
-              <strong>{other.display_name} replied:</strong> {request.reply}
+              <strong>{t('{name} replied:', { name: other.display_name })}</strong> {request.reply}
             </p>
           )}
           <button className="link-btn" disabled={busy} onClick={() => act(() => removeFriend(request.id))}>
-            Cancel request
+            {t('Cancel request')}
           </button>
         </>
       )}
@@ -328,19 +331,19 @@ function FriendButtons({
           {request.message && <p className="request-reply">“{request.message}”</p>}
           <div className="two-btns">
             <button className="btn btn--sunset" disabled={busy} onClick={() => act(() => answerRequest(request.id, true))}>
-              ✓ Accept
+              ✓ {t('Accept')}
             </button>
             <button className="btn btn--ghost" disabled={busy} onClick={() => act(() => answerRequest(request.id, false))}>
-              Decline
+              {t('Decline')}
             </button>
           </div>
         </>
       )}
       {relation === 'blocked' && (
         <>
-          <span className="friends-tag friends-tag--blocked">🚫 You blocked {other.display_name}</span>
+          <span className="friends-tag friends-tag--blocked">🚫 {t('You blocked {name}', { name: other.display_name })}</span>
           <button className="link-btn" disabled={busy} onClick={() => act(() => unblockUser(other.id))}>
-            Unblock
+            {t('Unblock')}
           </button>
         </>
       )}
@@ -352,23 +355,23 @@ function FriendButtons({
             <button
               className="link-btn"
               disabled={busy}
-              onClick={() => window.confirm(`Remove ${other.display_name} from your friends?`) && act(() => removeFriend(request.id))}
+              onClick={() => window.confirm(t('Remove {name} from your friends?', { name: other.display_name })) && act(() => removeFriend(request.id))}
             >
-              Unfriend
+              {t('Unfriend')}
             </button>
           )}
           <button
             className="link-btn link-btn--danger"
             disabled={busy}
             onClick={() =>
-              window.confirm(`Block ${other.display_name}? They won’t be able to message you or send you friend requests.`) &&
+              window.confirm(t('Block {name}? They won’t be able to message you or send you friend requests.', { name: other.display_name })) &&
               act(() => blockUser(userId, other.id, social.requests))
             }
           >
-            Block
+            {t('Block')}
           </button>
           <a className="link-btn link-btn--danger" href={reportUrl(`${other.display_name}${other.username ? ` (@${other.username})` : ''}`, profileUrl(other.id))} target="_blank" rel="noreferrer">
-            Report
+            {t('Report')}
           </a>
         </div>
       )}
@@ -377,6 +380,7 @@ function FriendButtons({
 }
 
 function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onCancel: () => void; onSaved: (p: FullProfile) => void }) {
+  useLang();
   const [name, setName] = useState(profile.display_name);
   const [handle, setHandle] = useState(profile.username ?? '');
   const [from, setFrom] = useState(profile.home_country ?? '');
@@ -406,9 +410,9 @@ function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onC
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const display_name = name.trim().slice(0, 40);
-    if (!display_name) return setError('Please add your name.');
+    if (!display_name) return setError(t('Please add your name.'));
     const username = handle.trim() ? cleanUsername(handle) : null;
-    if (handle.trim() && !username) return setError('Usernames are 3–20 letters, numbers or underscores (no spaces).');
+    if (handle.trim() && !username) return setError(t('Usernames are 3–20 letters, numbers or underscores (no spaces).'));
     const edit = {
       display_name,
       username,
@@ -429,25 +433,25 @@ function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onC
 
   return (
     <form className="profile-edit" onSubmit={save}>
-      <h2>Edit profile</h2>
+      <h2>{t('Edit profile')}</h2>
       <div className="profile-edit__photo">
         <Avatar profile={{ id: profile.id, display_name: name || profile.display_name, avatar_url: photo }} size={88} />
         <button type="button" className="btn btn--ghost" disabled={busy !== 'idle'} onClick={() => fileRef.current?.click()}>
-          {busy === 'photo' ? 'Uploading…' : photo ? '📷 Change photo' : '📷 Add a photo'}
+          {busy === 'photo' ? t('Uploading…') : photo ? `📷 ${t('Change photo')}` : `📷 ${t('Add a photo')}`}
         </button>
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={pickPhoto} />
       </div>
 
-      <label htmlFor="pe-name">Name</label>
+      <label htmlFor="pe-name">{t('Name')}</label>
       <input id="pe-name" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} required />
 
-      <label htmlFor="pe-handle">Username (how friends find you)</label>
+      <label htmlFor="pe-handle">{t('Username (how friends find you)')}</label>
       <div className="handle-input">
         <span>@</span>
         <input
           id="pe-handle"
           maxLength={21}
-          placeholder="yourname"
+          placeholder={t('yourname')}
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
@@ -456,37 +460,37 @@ function EditProfile({ profile, onCancel, onSaved }: { profile: FullProfile; onC
         />
       </div>
 
-      <label htmlFor="pe-from">Where are you from?</label>
-      <input id="pe-from" list="pe-origins" maxLength={60} placeholder="e.g. England" value={from} onChange={(e) => setFrom(e.target.value)} />
+      <label htmlFor="pe-from">{t('Where are you from?')}</label>
+      <input id="pe-from" list="pe-origins" maxLength={60} placeholder={t('e.g. England')} value={from} onChange={(e) => setFrom(e.target.value)} />
       <datalist id="pe-origins">
         {ORIGIN_NAMES.map((n) => (
           <option key={n} value={n} />
         ))}
       </datalist>
 
-      <label htmlFor="pe-until">Here until</label>
+      <label htmlFor="pe-until">{t('Here until')}</label>
       <div className="profile-edit__row">
         <input id="pe-until" type="date" min={today} value={until} onChange={(e) => setUntil(e.target.value)} />
         {until && (
           <button type="button" className="link-btn" onClick={() => setUntil('')}>
-            I live here
+            {t('I live here')}
           </button>
         )}
       </div>
 
-      <label htmlFor="pe-bio">About you</label>
-      <textarea id="pe-bio" maxLength={300} rows={3} placeholder="Into Muay Thai, sunsets and finding the best khao soi…" value={bio} onChange={(e) => setBio(e.target.value)} />
+      <label htmlFor="pe-bio">{t('About you')}</label>
+      <textarea id="pe-bio" maxLength={300} rows={3} placeholder={t('Into Muay Thai, sunsets and finding the best khao soi…')} value={bio} onChange={(e) => setBio(e.target.value)} />
       <small className="profile-edit__count">{bio.length}/300</small>
 
       {error && <p className="form-error">{error}</p>}
       <button className="btn btn--sunset" type="submit" disabled={busy !== 'idle'}>
-        {busy === 'saving' ? 'Saving…' : 'Save profile'}
+        {busy === 'saving' ? t('Saving…') : t('Save profile')}
       </button>
       <button type="button" className="link-btn" onClick={onCancel}>
-        Cancel
+        {t('Cancel')}
       </button>
-      <TelegramJoin small label="Join Sabai Paradise on Telegram" />
-      <p className="fine-print">Your profile is public: anyone on Sabai can see it. Don’t add your phone number or address.</p>
+      <TelegramJoin small label={t('Join Sabai Paradise on Telegram')} />
+      <p className="fine-print">{t('Your profile is public: anyone on Sabai can see it. Don’t add your phone number or address.')}</p>
     </form>
   );
 }

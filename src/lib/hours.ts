@@ -3,6 +3,7 @@
 
 import type { OpenPeriod } from './places';
 import { toLocal } from './land';
+import { dateLocale, t } from '../i18n';
 
 const DAY_MIN = 24 * 60;
 const WEEK_MIN = 7 * DAY_MIN;
@@ -40,7 +41,7 @@ function clean(periods: OpenPeriod[] | undefined): { list: OpenPeriod[]; always:
 /** "Open · closes 23:00" / "Closed · opens 16:00" / null when unknown. */
 export function openState(raw: OpenPeriod[] | undefined, now = new Date()): OpenState {
   const { list: periods, always } = clean(raw);
-  if (always) return { open: true, label: 'Open 24 hours' };
+  if (always) return { open: true, label: t('Open 24 hours') };
   if (!periods.length) return null;
   const { day, minutes } = thaiNow(now);
   const nowMin = day * DAY_MIN + minutes;
@@ -50,7 +51,7 @@ export function openState(raw: OpenPeriod[] | undefined, now = new Date()): Open
     let end = toMin(p.close.day, p.close.time);
     if (end <= start) end += WEEK_MIN; // wraps past Saturday night
     for (const n of [nowMin, nowMin + WEEK_MIN]) {
-      if (n >= start && n < end) return { open: true, label: `Open · closes ${fmt(p.close.time)}` };
+      if (n >= start && n < end) return { open: true, label: t('Open · closes {time}', { time: fmt(p.close.time) }) };
     }
   }
 
@@ -61,21 +62,32 @@ export function openState(raw: OpenPeriod[] | undefined, now = new Date()): Open
     if (wait <= 0) wait += WEEK_MIN;
     if (!best || wait < best.wait) best = { wait, p };
   }
-  if (!best) return { open: false, label: 'Closed' };
-  const when = best.wait < DAY_MIN - minutes ? '' : best.wait < 2 * DAY_MIN - minutes ? ' tomorrow' : ` ${DAYS[best.p.open.day]}`;
-  return { open: false, label: `Closed · opens${when} ${fmt(best.p.open.time)}` };
+  if (!best) return { open: false, label: t('Closed') };
+  const time = fmt(best.p.open.time);
+  const label =
+    best.wait < DAY_MIN - minutes
+      ? t('Closed · opens {time}', { time })
+      : best.wait < 2 * DAY_MIN - minutes
+        ? t('Closed · opens tomorrow {time}', { time })
+        : t('Closed · opens {day} {time}', { day: dayName(best.p.open.day), time });
+  return { open: false, label };
 }
 
 export const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
+/** Short weekday name (0 = Sunday) in the active language. 4 Jan 1970 was a Sunday. */
+export function dayName(day: number): string {
+  return new Date(Date.UTC(1970, 0, 4 + day)).toLocaleDateString(dateLocale(), { weekday: 'short', timeZone: 'UTC' });
+}
+
 /** Week schedule lines, Monday first, e.g. ["Mon 11:00–23:00", "Tue Closed", …]. */
 export function weekLines(raw: OpenPeriod[] | undefined): string[] {
   const { list: periods, always } = clean(raw);
-  if (always) return ['Open 24 hours'];
+  if (always) return [t('Open 24 hours')];
   if (!periods.length) return [];
   return [1, 2, 3, 4, 5, 6, 0].map((d) => {
     const today = periods.filter((p) => p.open.day === d);
-    const text = today.length ? today.map((p) => `${fmt(p.open.time)}–${fmt(p.close.time)}`).join(', ') : 'Closed';
-    return `${DAYS[d]} ${text}`;
+    const text = today.length ? today.map((p) => `${fmt(p.open.time)}–${fmt(p.close.time)}`).join(', ') : t('Closed');
+    return `${dayName(d)} ${text}`;
   });
 }
