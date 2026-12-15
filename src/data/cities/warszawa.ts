@@ -38,10 +38,10 @@ export const WARSZAWA_SPOTS: Zone[] = [
   { id: 'waw-zoo', level: 'spot', townId: 'waw-praga', name: 'Warsaw Zoo', blurb: 'Large zoo by the river, with a famous wartime story.', center: [21.025, 52.2558], radiusKm: 0.4, wiki: ['Warsaw Zoo'], categories: ['activities'] },
 
   { id: 'waw-palace-isle', level: 'spot', townId: 'waw-lazienki', name: 'Palace on the Isle', blurb: 'The last king’s summer palace, set on a lake in Łazienki Park.', center: [21.0358, 52.2151], radiusKm: 0.2, wiki: ['Palace on the Isle', 'Łazienki Park'], categories: ['temples', 'viewpoints'] },
-  { id: 'waw-chopin-monument', level: 'spot', townId: 'waw-lazienki', name: 'Chopin Monument', blurb: 'Free piano concerts here on summer Sundays, by the rose garden.', center: [21.0268, 52.2143], radiusKm: 0.15, categories: ['activities', 'viewpoints'] },
+  { id: 'waw-chopin-monument', level: 'spot', townId: 'waw-lazienki', name: 'Chopin Monument', blurb: 'Free piano concerts here on summer Sundays, by the rose garden.', center: [21.0281, 52.2147], radiusKm: 0.15, categories: ['activities', 'viewpoints'] },
   { id: 'waw-legia-stadium', level: 'spot', townId: 'waw-lazienki', name: 'Legia Warsaw stadium', blurb: 'Home of Legia Warsaw, a short walk from the park.', center: [21.0408, 52.2211], radiusKm: 0.25, wiki: ['Polish Army Stadium'], categories: ['activities'] },
 
-  { id: 'waw-rising-museum', level: 'spot', townId: 'waw-wola', name: 'Warsaw Rising Museum', blurb: 'Moving museum of the 1944 Uprising, in an old tram power station.', center: [20.9824, 52.2329], radiusKm: 0.2, wiki: ['Warsaw Rising Museum'], categories: ['temples', 'activities'] },
+  { id: 'waw-rising-museum', level: 'spot', townId: 'waw-wola', name: 'Warsaw Rising Museum', blurb: 'Moving museum of the 1944 Uprising, in an old tram power station.', center: [20.9811, 52.2324], radiusKm: 0.2, wiki: ['Warsaw Rising Museum'], categories: ['temples', 'activities'] },
   { id: 'waw-browary', level: 'spot', townId: 'waw-wola', name: 'Browary Warszawskie', blurb: 'Old brewery site turned into a quarter of restaurants and bars.', center: [20.9885, 52.2358], radiusKm: 0.2, categories: ['food', 'nightlife'] },
   { id: 'waw-hala-mirowska', level: 'spot', townId: 'waw-wola', name: 'Hala Mirowska', blurb: 'Brick market halls with fruit, flowers and cheap local food.', center: [20.9961, 52.2383], radiusKm: 0.15, categories: ['food', 'activities'] },
 
