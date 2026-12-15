@@ -477,6 +477,34 @@ export const LANDS: Land[] = [
     whatLabels: { party: '🍹 Beach clubs & nights out', beach: '🏄 Beaches & surf', bike: '🛵 Rent a scooter or bike', trips: '🚤 Boats, tours & day trips', chill: '🧘 Yoga, spa & chill', hiking: '🌋 Hikes, volcanoes & waterfalls', sunsets: '🌅 Sunsets & views' },
   },
   {
+    id: 'mexico',
+    name: 'Mexico',
+    iso: 'MX',
+    flag: '🇲🇽',
+    bounds: [[-118.5, 14.0], [-86.0, 33.0]],
+    phoneCamera: { center: [-97.5, 21.0], zoom: 3.9 },
+    // Mexico City time. Cancún (Quintana Roo) is an hour ahead all year: its city sets its own tz.
+    tz: 'America/Mexico_City',
+    camera: { center: [-97.0, 21.3], zoom: 4.7, pitch: 35, bearing: 0 },
+    // "MX$", so peso prices are never mistaken for US dollars.
+    currency: {
+      format: (n) => `MX$${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under MX$200', range: [1, 200] },
+        { id: 'mid', label: 'MX$200 – 600', range: [200, 600] },
+        { id: 'high', label: 'MX$600 – 1,500', range: [600, 1500] },
+        { id: 'top', label: 'MX$1,500+', range: [1500, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, food: '🌮 Food', nightlife: '🍹 Bars & mezcalerías', temples: '🏛️ Ruins & landmarks', rentals: '🚗 Car & bike hire', activities: '🎟️ Things to do & cenotes' },
+    categoryIcons: { ...EUROPE.categoryIcons, food: '🌮', nightlife: '🍹', temples: '🏛️', rentals: '🚗' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], rentals: ['car_rental', 'bike_rental'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Ruins & landmarks', food: '🌮 Food', party: '🍹 Bars, mezcal & nights out', bike: '🚗 Hire a car, bike or cart', trips: '💧 Cenotes, tours & day trips', football: '🤼 Lucha libre & football', beach: '🏖️ Beaches & snorkelling' },
+  },
+  {
     id: 'vietnam',
     name: 'Vietnam',
     iso: 'VN',
@@ -505,6 +533,61 @@ export const LANDS: Land[] = [
       activities: ['tourist_attraction', 'museum', 'market', 'theatre', 'tours'],
     },
     whatLabels: { temples: '🛕 Pagodas & landmarks', party: '🍻 Bia hơi & nights out', bike: '🛵 Rent a scooter or bike', trips: '🚤 Boats, tours & day trips', sunsets: '🌅 Sunsets & views' },
+  },
+  {
+    id: 'australia',
+    name: 'Australia',
+    iso: 'AU',
+    flag: '🇦🇺',
+    // Only east-coast cities are live, so the camera stays over the east of the country.
+    bounds: [[128.0, -44.0], [156.0, -10.0]],
+    phoneCamera: { center: [147.5, -29.0], zoom: 3.4 },
+    // The country runs on Sydney time; Cairns and the Gold Coast & Brisbane set Australia/Brisbane (no daylight saving) per city.
+    tz: 'Australia/Sydney',
+    camera: { center: [148.0, -29.8], zoom: 4.0, pitch: 25, bearing: 0 },
+    currency: {
+      format: (n) => `A$${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under A$20', range: [1, 20] },
+        { id: 'mid', label: 'A$20 – 50', range: [20, 50] },
+        { id: 'high', label: 'A$50 – 120', range: [50, 120] },
+        { id: 'top', label: 'A$120+', range: [120, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, temples: '🏛️ Landmarks & galleries', viewpoints: '🌿 Views & nature', rentals: '🚗 Car & bike hire', fitness: '🏄 Surf & fitness' },
+    categoryIcons: { ...EUROPE.categoryIcons, temples: '🏛️', viewpoints: '🌿', rentals: '🚗', fitness: '🏄' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, temples: ['historic_site', 'monument', 'museum'], rentals: ['car_rental', 'bike_rental'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Landmarks & galleries', beach: '🏄 Beaches & surf', bike: '🚗 Hire a car or bike', sunsets: '🌅 Sunsets & views', trips: '🐠 Reef, tours & day trips', football: '🏉 Footy, cricket & tennis' },
+  },
+  {
+    id: 'egypt',
+    name: 'Egypt',
+    iso: 'EG',
+    flag: '🇪🇬',
+    // Only Cairo, the Nile valley from Luxor to Abu Simbel and the Red Sea coast are live.
+    bounds: [[29.5, 21.8], [35.0, 31.6]],
+    phoneCamera: { center: [32.4, 26.2], zoom: 4.9 },
+    tz: 'Africa/Cairo',
+    camera: { center: [32.2, 26.4], zoom: 5.6, pitch: 35, bearing: 0 },
+    // Prices for foreign visitors rise often: review these bands along with the prices in countries/egypt.ts.
+    currency: {
+      format: (n) => `E£${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under E£300', range: [1, 300] },
+        { id: 'mid', label: 'E£300 – 1,000', range: [300, 1000] },
+        { id: 'high', label: 'E£1,000 – 3,000', range: [1000, 3000] },
+        { id: 'top', label: 'E£3,000+', range: [3000, Infinity] },
+      ],
+    },
+    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍸 Bars & lounges', temples: '🏛️ Temples, mosques & landmarks', fitness: '🤿 Diving & fitness', rentals: '🚗 Car & bike hire' },
+    categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍸', temples: '🏛️', fitness: '🤿', rentals: '🚗' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], temples: ['historic_site', 'monument', 'museum', 'mosque', 'church'], rentals: ['car_rental', 'bike_rental', 'boat_rental'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Temples, tombs & mosques', party: '🍸 Bars & nights out', trips: '⛵ Nile, reef & day trips', bike: '🚗 Taxis & bike hire', sunsets: '🌅 Sunsets & views' },
   },
 ];
 

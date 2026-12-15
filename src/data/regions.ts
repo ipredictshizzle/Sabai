@@ -21,6 +21,8 @@ export interface Region {
   pinAnchor?: 'bottom' | 'top' | 'left' | 'right';
   /** Camera when you "visit" the region. */
   camera?: { center: [number, number]; zoom: number; pitch: number; bearing: number };
+  /** Only frame towns within this many km of the camera centre on arrival (far day trips stay off-screen). */
+  frameKm?: number;
   /** Wikipedia article titles to pull rotating photos from. */
   photoTitles: string[];
   /** Photos already confirmed to exist, used if the live lookup fails. */

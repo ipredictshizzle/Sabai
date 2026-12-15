@@ -170,6 +170,8 @@ export const VIETNAM_REGIONS: Region[] = [
     pin: [105.852, 21.029],
     pinAnchor: 'bottom',
     camera: { center: [105.845, 21.036], zoom: 12.6, pitch: 55, bearing: -10 },
+    // Ha Long Bay and Ninh Binh are day trips: open on the city itself.
+    frameKm: 10,
     photoTitles: ['Hoàn Kiếm Lake', 'Temple of Literature, Hanoi', 'Hanoi Old Quarter', 'Ha Long Bay', 'Tràng An'],
     fallbackPhotos: [],
   },
@@ -183,6 +185,8 @@ export const VIETNAM_REGIONS: Region[] = [
     pin: [106.7, 10.776],
     pinAnchor: 'top',
     camera: { center: [106.7, 10.778], zoom: 12.4, pitch: 55, bearing: -10 },
+    // The Cu Chi Tunnels and the Mekong Delta are day trips: open on the city itself.
+    frameKm: 12,
     photoTitles: ['Ho Chi Minh City', 'Saigon Central Post Office', 'Bến Thành Market', 'Landmark 81', 'Củ Chi tunnels'],
     fallbackPhotos: [],
   },

@@ -36,11 +36,11 @@ export const VIBES: { id: Vibe; label: string; whats: WhatId[] }[] = [
 export const DEFAULT_SURPRISE: SurpriseFilters = { climate: 'any', vibes: [], days: 2, budget: 'any' };
 
 /** Rough feel of the weather most of the year. */
-const HOT = new Set(['phuket', 'samui', 'bangkok', 'pattaya', 'chiangmai', 'krabi', 'dubai', 'la', 'miami', 'orlando', 'vegas', 'seville', 'malaga', 'lisbon', 'algarve', 'ibiza', 'barcelona', 'madrid', 'nice', 'rome', 'naples', 'antalya', 'bodrum', 'canggu', 'ubud', 'uluwatu', 'nusapenida', 'gili', 'hcmc', 'hoian']);
+const HOT = new Set(['phuket', 'samui', 'bangkok', 'pattaya', 'chiangmai', 'krabi', 'dubai', 'la', 'miami', 'orlando', 'vegas', 'seville', 'malaga', 'lisbon', 'algarve', 'ibiza', 'barcelona', 'madrid', 'nice', 'rome', 'naples', 'antalya', 'bodrum', 'canggu', 'ubud', 'uluwatu', 'nusapenida', 'gili', 'hcmc', 'hoian', 'riviera-maya', 'oaxaca', 'sydney', 'cairns', 'goldcoast', 'cairo', 'luxor', 'hurghada']);
 /** Cheap to visit for most travellers. */
-const BUDGET = new Set(['thailand', 'poland', 'portugal', 'turkey', 'indonesia', 'vietnam']);
+const BUDGET = new Set(['thailand', 'poland', 'portugal', 'turkey', 'indonesia', 'vietnam', 'mexico', 'egypt']);
 /** Places people go to splash out. */
-const TREAT = new Set(['dubai', 'ibiza', 'nice', 'la', 'nyc', 'vegas', 'miami', 'london', 'paris', 'amsterdam', 'munich', 'venice', 'naples', 'bodrum']);
+const TREAT = new Set(['dubai', 'ibiza', 'nice', 'la', 'nyc', 'vegas', 'miami', 'london', 'paris', 'amsterdam', 'munich', 'venice', 'naples', 'bodrum', 'sydney']);
 
 /** Ideas that are never part of a random trip. */
 const SKIP: WhatId[] = ['cannabis', 'events'];

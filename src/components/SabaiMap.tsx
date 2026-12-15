@@ -167,7 +167,9 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       const cam = region.camera;
       const map = mapRef.current;
       // Outside Thailand: frame all of the city's towns between the top bar and the bottom cards.
-      const towns = landOf(region) === 'thailand' ? [] : ALL_ZONES.filter((z) => z.level === 'town' && cityOfZone(z.id)?.id === region.id);
+      const near = (c: [number, number]) =>
+        !region.frameKm || Math.hypot((c[0] - cam.center[0]) * 111.3 * Math.cos((cam.center[1] * Math.PI) / 180), (c[1] - cam.center[1]) * 110.6) <= region.frameKm;
+      const towns = landOf(region) === 'thailand' ? [] : ALL_ZONES.filter((z) => z.level === 'town' && cityOfZone(z.id)?.id === region.id && near(z.center));
       if (map && towns.length > 1) {
         const b = new mapboxgl.LngLatBounds();
         for (const tw of towns) {
