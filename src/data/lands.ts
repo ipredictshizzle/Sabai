@@ -476,6 +476,36 @@ export const LANDS: Land[] = [
     },
     whatLabels: { party: '🍹 Beach clubs & nights out', beach: '🏄 Beaches & surf', bike: '🛵 Rent a scooter or bike', trips: '🚤 Boats, tours & day trips', chill: '🧘 Yoga, spa & chill', hiking: '🌋 Hikes, volcanoes & waterfalls', sunsets: '🌅 Sunsets & views' },
   },
+  {
+    id: 'vietnam',
+    name: 'Vietnam',
+    iso: 'VN',
+    flag: '🇻🇳',
+    bounds: [[102.0, 8.3], [110.0, 23.5]],
+    phoneCamera: { center: [106.2, 15.9], zoom: 4.5 },
+    tz: 'Asia/Ho_Chi_Minh',
+    camera: { center: [106.6, 16.0], zoom: 5.2, pitch: 35, bearing: 0 },
+    currency: {
+      format: (n) => `${num(n)} ₫`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under 100,000 ₫', range: [1, 100000] },
+        { id: 'mid', label: '100,000 – 300,000 ₫', range: [100000, 300000] },
+        { id: 'high', label: '300,000 – 1,000,000 ₫', range: [300000, 1000000] },
+        { id: 'top', label: '1,000,000 ₫+', range: [1000000, Infinity] },
+      ],
+    },
+    categoryLabels: { nightlife: '🍻 Bars & bia hơi', temples: '🛕 Pagodas & landmarks', rentals: '🛵 Scooter & bike hire', activities: '🎟️ Things to do' },
+    categoryIcons: { nightlife: '🍻', activities: '🎟️' },
+    mapboxCategories: {
+      nightlife: ['bar', 'pub', 'nightclub', 'karaoke_bar'],
+      temples: ['buddhist_temple', 'temple', 'place_of_worship', 'historic_site', 'museum'],
+      viewpoints: ['viewpoint', 'park', 'garden'],
+      activities: ['tourist_attraction', 'museum', 'market', 'theatre', 'tours'],
+    },
+    whatLabels: { temples: '🛕 Pagodas & landmarks', party: '🍻 Bia hơi & nights out', bike: '🛵 Rent a scooter or bike', trips: '🚤 Boats, tours & day trips', sunsets: '🌅 Sunsets & views' },
+  },
 ];
 
 /** The country a region/city belongs to (default Thailand). */

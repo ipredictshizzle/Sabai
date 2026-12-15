@@ -329,7 +329,7 @@ export const VIETNAM_EVENTS: SabaiEvent[] = [
       'Hotels in Da Nang fill up and raise prices on show weekends.',
     ],
     kind: 'show',
-    source: { label: 'Wikipedia: Da Nang International Fireworks Festival', url: 'https://en.wikipedia.org/wiki/Da_Nang_International_Fireworks_Festival' },
+    source: { label: 'Wikipedia: Da Nang', url: 'https://en.wikipedia.org/wiki/Da_Nang' },
     planTitle: 'Fireworks in Da Nang',
   },
   {

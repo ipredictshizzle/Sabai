@@ -166,7 +166,9 @@ export const SOUTH_KOREA_REGIONS: Region[] = [
     pinAnchor: 'top',
     camera: { center: [126.995, 37.548], zoom: 11.0, pitch: 55, bearing: -10 },
     photoTitles: ['Gyeongbokgung', 'N Seoul Tower', 'Bukchon Hanok Village', 'Lotte World Tower', 'Changdeokgung'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Gyeongbokgung%2C_Sinmunmun_gate.jpg/1280px-Gyeongbokgung%2C_Sinmunmun_gate.jpg',
+    ],
   },
   {
     id: 'busan',
@@ -179,7 +181,9 @@ export const SOUTH_KOREA_REGIONS: Region[] = [
     pinAnchor: 'top',
     camera: { center: [129.1, 35.15], zoom: 10.7, pitch: 55, bearing: -10 },
     photoTitles: ['Haeundae Beach', 'Gamcheon Culture Village', 'Gwangan Bridge', 'Haedong Yonggungsa', 'Jagalchi Market'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Haeundae_Beach_Night_View.jpg/1280px-Haeundae_Beach_Night_View.jpg',
+    ],
   },
   {
     id: 'jeju',
@@ -192,7 +196,9 @@ export const SOUTH_KOREA_REGIONS: Region[] = [
     pinAnchor: 'bottom',
     camera: { center: [126.56, 33.33], zoom: 9.4, pitch: 45, bearing: 0 },
     photoTitles: ['Seongsan Ilchulbong', 'Hallasan', 'Jeongbang Falls', 'Hyeopjae Beach', 'Jusangjeolli'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg/1280px-Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg',
+    ],
   },
 ];
 
