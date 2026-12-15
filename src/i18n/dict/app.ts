@@ -40,7 +40,8 @@ export default {
     'Spin the globe and tap a glowing country, then pick a place: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Kraków, Dubai, LA and more.':
       'Gira el globo y toca un país iluminado, luego elige un lugar: Phuket, Bangkok, Londres, Ámsterdam, Barcelona, París, Berlín, Cracovia, Dubái, LA y más.',
     'Choose a town': 'Elige una zona',
-    'Patong for parties, Chalong for Muay Thai, Bang Tao for beach clubs…': 'Patong para fiesta, Chalong para Muay Thai, Bang Tao para beach clubs…',
+    'Chiang Mai for temples, Krabi for islands, Edinburgh for castles, Venice for canals, Santorini for sunsets…': 'Chiang Mai para templos, Krabi para islas, Edimburgo para castillos, Venecia para canales, Santorini para atardeceres…',
+    'Tap the green button to start': 'Pulsa el botón verde para empezar',
     'Find things to do': 'Encuentra qué hacer',
     'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.': 'Comida, bares, gimnasios, playas y miradores, con fotos, horarios y cómo llegar.',
     'Meet people': 'Conoce gente',
@@ -153,8 +154,9 @@ export default {
     'Pick a country': 'เลือกประเทศ',
     'Spin the globe and tap a glowing country, then pick a place: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Kraków, Dubai, LA and more.':
       'หมุนลูกโลกแล้วแตะประเทศที่เรืองแสง จากนั้นเลือกสถานที่: ภูเก็ต กรุงเทพฯ ลอนดอน อัมสเตอร์ดัม บาร์เซโลนา ปารีส เบอร์ลิน คราคูฟ ดูไบ แอลเอ และอื่นๆ',
-    'Choose a town': 'เลือกย่าน',
-    'Patong for parties, Chalong for Muay Thai, Bang Tao for beach clubs…': 'ป่าตองสำหรับปาร์ตี้ ฉลองสำหรับมวยไทย บางเทาสำหรับบีชคลับ…',
+    'Choose a town': 'เลือกเมือง',
+    'Chiang Mai for temples, Krabi for islands, Edinburgh for castles, Venice for canals, Santorini for sunsets…': 'เชียงใหม่สำหรับวัด กระบี่สำหรับเกาะ เอดินบะระสำหรับปราสาท เวนิสสำหรับคลอง ซานโตรินีสำหรับพระอาทิตย์ตก…',
+    'Tap the green button to start': 'กดปุ่มสีเขียวเพื่อเริ่มต้น',
     'Find things to do': 'หาสิ่งที่น่าทำ',
     'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.': 'อาหาร บาร์ ยิม ชายหาด และจุดชมวิว พร้อมรูป เวลาเปิด และเส้นทาง',
     'Meet people': 'พบปะผู้คน',
@@ -262,7 +264,8 @@ export default {
     'Spin the globe and tap a glowing country, then pick a place: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Kraków, Dubai, LA and more.':
       'Obróć globus i dotknij świecący kraj, potem wybierz miejsce: Phuket, Bangkok, Londyn, Amsterdam, Barcelona, Paryż, Berlin, Kraków, Dubaj, LA i więcej.',
     'Choose a town': 'Wybierz okolicę',
-    'Patong for parties, Chalong for Muay Thai, Bang Tao for beach clubs…': 'Patong na imprezy, Chalong na Muay Thai, Bang Tao na beach cluby…',
+    'Chiang Mai for temples, Krabi for islands, Edinburgh for castles, Venice for canals, Santorini for sunsets…': 'Chiang Mai na świątynie, Krabi na wyspy, Edynburg na zamki, Wenecja na kanały, Santorini na zachody słońca…',
+    'Tap the green button to start': 'Naciśnij zielony przycisk, aby zacząć',
     'Find things to do': 'Znajdź, co robić',
     'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.': 'Jedzenie, bary, siłownie, plaże i punkty widokowe, ze zdjęciami, godzinami otwarcia i dojazdem.',
     'Meet people': 'Poznawaj ludzi',
@@ -370,7 +373,8 @@ export default {
     'Spin the globe and tap a glowing country, then pick a place: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Kraków, Dubai, LA and more.':
       'Fais tourner le globe et touche un pays lumineux, puis choisis un lieu : Phuket, Bangkok, Londres, Amsterdam, Barcelone, Paris, Berlin, Cracovie, Dubaï, LA et plus.',
     'Choose a town': 'Choisis un quartier',
-    'Patong for parties, Chalong for Muay Thai, Bang Tao for beach clubs…': 'Patong pour faire la fête, Chalong pour le Muay Thai, Bang Tao pour les beach clubs…',
+    'Chiang Mai for temples, Krabi for islands, Edinburgh for castles, Venice for canals, Santorini for sunsets…': 'Chiang Mai pour les temples, Krabi pour les îles, Édimbourg pour les châteaux, Venise pour les canaux, Santorin pour les couchers de soleil…',
+    'Tap the green button to start': 'Appuie sur le bouton vert pour commencer',
     'Find things to do': 'Trouve quoi faire',
     'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.': 'Restos, bars, salles de sport, plages et points de vue, avec photos, horaires et itinéraires.',
     'Meet people': 'Rencontre du monde',
@@ -478,7 +482,8 @@ export default {
     'Spin the globe and tap a glowing country, then pick a place: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Kraków, Dubai, LA and more.':
       'أدِر الكرة الأرضية واضغط على بلد مضيء، ثم اختر مكانًا: بوكيت، بانكوك، لندن، أمستردام، برشلونة، باريس، برلين، كراكوف، دبي، لوس أنجلوس والمزيد.',
     'Choose a town': 'اختر منطقة',
-    'Patong for parties, Chalong for Muay Thai, Bang Tao for beach clubs…': 'باتونغ للحفلات، شالونغ للمواي تاي، بانغ تاو لنوادي الشاطئ…',
+    'Chiang Mai for temples, Krabi for islands, Edinburgh for castles, Venice for canals, Santorini for sunsets…': 'شيانغ ماي للمعابد، كرابي للجزر، إدنبرة للقلاع، البندقية للقنوات، سانتوريني لغروب الشمس…',
+    'Tap the green button to start': 'اضغط على الزر الأخضر للبدء',
     'Find things to do': 'اكتشف ما تفعله',
     'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.': 'طعام وبارات وصالات رياضية وشواطئ ونقاط مشاهدة، مع صور ومواعيد عمل واتجاهات.',
     'Meet people': 'تعرّف على الناس',
@@ -586,7 +591,8 @@ export default {
     'Spin the globe and tap a glowing country, then pick a place: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Kraków, Dubai, LA and more.':
       'Draai de wereldbol en tik op een oplichtend land, kies dan een plek: Phuket, Bangkok, Londen, Amsterdam, Barcelona, Parijs, Berlijn, Krakau, Dubai, LA en meer.',
     'Choose a town': 'Kies een wijk',
-    'Patong for parties, Chalong for Muay Thai, Bang Tao for beach clubs…': 'Patong voor feesten, Chalong voor Muay Thai, Bang Tao voor beachclubs…',
+    'Chiang Mai for temples, Krabi for islands, Edinburgh for castles, Venice for canals, Santorini for sunsets…': 'Chiang Mai voor tempels, Krabi voor eilanden, Edinburgh voor kastelen, Venetië voor grachten, Santorini voor zonsondergangen…',
+    'Tap the green button to start': 'Tik op de groene knop om te beginnen',
     'Find things to do': 'Vind iets te doen',
     'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.': 'Eten, bars, sportscholen, stranden en uitzichtpunten, met foto’s, openingstijden en routes.',
     'Meet people': 'Ontmoet mensen',
@@ -694,7 +700,8 @@ export default {
     'Spin the globe and tap a glowing country, then pick a place: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Kraków, Dubai, LA and more.':
       'Dreh den Globus und tippe auf ein leuchtendes Land, dann wähle einen Ort: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Krakau, Dubai, LA und mehr.',
     'Choose a town': 'Wähle ein Viertel',
-    'Patong for parties, Chalong for Muay Thai, Bang Tao for beach clubs…': 'Patong für Partys, Chalong für Muay Thai, Bang Tao für Beach Clubs…',
+    'Chiang Mai for temples, Krabi for islands, Edinburgh for castles, Venice for canals, Santorini for sunsets…': 'Chiang Mai für Tempel, Krabi für Inseln, Edinburgh für Burgen, Venedig für Kanäle, Santorini für Sonnenuntergänge…',
+    'Tap the green button to start': 'Tippe auf den grünen Knopf, um loszulegen',
     'Find things to do': 'Finde etwas zu tun',
     'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.': 'Essen, Bars, Gyms, Strände und Aussichtspunkte, mit Fotos, Öffnungszeiten und Wegbeschreibung.',
     'Meet people': 'Leute treffen',
