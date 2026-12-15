@@ -11,8 +11,7 @@ export const CAPPADOCIA_TOWNS: Zone[] = [
   { id: 'cap-cavusin', level: 'town', name: 'Çavuşin, Paşabağ & Zelve', emoji: '🍄', vibes: ['Mushroom rocks', 'Ghost village', 'Camels'], blurb: 'The strangest rock shapes in Cappadocia: Paşabağ’s mushroom chimneys, Devrent’s “animals” and the abandoned cave town of Zelve.', center: [34.858, 38.672], radiusKm: 2.3, wiki: ['Çavuşin', 'Zelve'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
   { id: 'cap-avanos', level: 'town', name: 'Avanos', emoji: '🏺', vibes: ['Pottery', 'Red River', 'Local town'], blurb: 'A riverside town of potters on the Kızılırmak, Türkiye’s longest river, where you can try the wheel yourself.', center: [34.847, 38.717], radiusKm: 1.0, wiki: ['Avanos'], categories: CITY_NO_BEACH, pinAnchor: 'top' },
   { id: 'cap-urgup', level: 'town', name: 'Ürgüp & Ortahisar', emoji: '🍷', vibes: ['Wine', 'Old mansions', 'Restaurants'], blurb: 'The bigger town east of Göreme, with wine cellars, stone mansions and the best restaurants, plus Ortahisar’s rock castle.', center: [34.895, 38.628], radiusKm: 2.0, wiki: ['Ürgüp', 'Ortahisar'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
-  { id: 'cap-underground', level: 'town', name: 'Underground cities', emoji: '🕳️', vibes: ['Underground', 'Tunnels', 'History'], blurb: 'Kaymaklı and Derinkuyu: whole towns dug many floors deep into the rock, where people hid with their animals from raiders.', center: [34.743, 38.418], radiusKm: 5.5, wiki: ['Derinkuyu underground city', 'Kaymaklı Underground City'], categories: ['temples', 'activities', 'food'], pinAnchor: 'bottom' },
-  { id: 'cap-ihlara', level: 'town', name: 'Ihlara Valley', emoji: '🌿', vibes: ['Canyon walk', 'Rock churches', 'River'], blurb: 'A deep green gorge about 1.5 hours south-west, with a riverside trail past painted cave churches.', center: [34.3, 38.25], radiusKm: 3.0, wiki: ['Ihlara Valley'], categories: ['viewpoints', 'temples', 'fitness', 'food'], pinAnchor: 'left' },
+  { id: 'cap-underground', level: 'town', name: 'Underground cities & Ihlara', emoji: '🕳️', vibes: ['Underground', 'Tunnels', 'Canyon walk'], blurb: 'The classic day trip south: Kaymaklı and Derinkuyu, whole towns dug many floors into the rock, then the green Ihlara canyon further on.', center: [34.743, 38.418], radiusKm: 5.5, wiki: ['Derinkuyu underground city', 'Kaymaklı Underground City', 'Ihlara Valley'], categories: ['temples', 'activities', 'food', 'viewpoints', 'fitness'], pinAnchor: 'bottom' },
 ];
 
 export const CAPPADOCIA_SPOTS: Zone[] = [
@@ -39,8 +38,8 @@ export const CAPPADOCIA_SPOTS: Zone[] = [
   // Underground cities
   { id: 'cap-derinkuyu', level: 'spot', townId: 'cap-underground', name: 'Derinkuyu Underground City', blurb: 'The deepest underground city open to visitors, many floors down: stables, chapels and rolling stone doors.', center: [34.7351, 38.3734], radiusKm: 0.2, wiki: ['Derinkuyu underground city'], categories: ['temples', 'activities'] },
   { id: 'cap-kaymakli', level: 'spot', townId: 'cap-underground', name: 'Kaymaklı Underground City', blurb: 'Lower ceilings and more twisting tunnels than Derinkuyu, and closer to Göreme.', center: [34.7523, 38.46], radiusKm: 0.2, wiki: ['Kaymaklı Underground City'], categories: ['temples', 'activities'] },
-  // Ihlara Valley
-  { id: 'cap-ihlara-trail', level: 'spot', townId: 'cap-ihlara', name: 'Ihlara Valley trail', blurb: 'Steps down into a 100 m deep canyon, then a shady river path past rock churches to riverside lunch spots at Belisırma.', center: [34.3027, 38.2539], radiusKm: 1.2, wiki: ['Ihlara Valley'], categories: ['viewpoints', 'fitness', 'temples', 'food'] },
+  // Ihlara Valley, about 1.5 hours south-west of Göreme
+  { id: 'cap-ihlara-trail', level: 'spot', townId: 'cap-underground', name: 'Ihlara Valley trail', blurb: 'Steps down into a 100 m deep canyon, then a shady river path past rock churches to riverside lunch spots at Belisırma.', center: [34.3027, 38.2539], radiusKm: 1.2, wiki: ['Ihlara Valley'], categories: ['viewpoints', 'fitness', 'temples', 'food'] },
 ];
 
 export const CAPPADOCIA_ZONES: Zone[] = [...CAPPADOCIA_TOWNS, ...CAPPADOCIA_SPOTS];

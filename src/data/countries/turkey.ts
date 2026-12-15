@@ -233,10 +233,10 @@ export const TURKEY_REGIONS: Region[] = [
     tagline: 'Balloons at sunrise over fairy chimneys, cave hotels, rock-cut churches and whole cities underground.',
     status: 'live',
     country: 'turkey',
-    circle: { center: [34.66, 38.49], radiusKm: 36 },
+    circle: { center: [34.79, 38.54], radiusKm: 20 },
     pin: [34.83, 38.643],
     pinAnchor: 'bottom',
-    camera: { center: [34.72, 38.54], zoom: 9.7, pitch: 55, bearing: -10 },
+    camera: { center: [34.8, 38.56], zoom: 10.0, pitch: 55, bearing: -10 },
     photoTitles: ['Cappadocia', 'Göreme', 'Göreme Open Air Museum', 'Uçhisar', 'Derinkuyu underground city'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg/960px-Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg',

@@ -1,0 +1,41 @@
+// Oaxaca: the city (level 1 neighbourhoods and level 2 spots) and the valleys around it (Monte Albán, the Tule tree,
+// Mitla, Hierve el Agua, mezcal villages and craft towns). Coordinates checked against Mapbox search.
+// Cannabis has no legal retail market in Mexico, so nothing of the kind is listed.
+
+import { CITY_NO_BEACH, type Zone } from '../phuketZones';
+
+export const OAXACA_TOWNS: Zone[] = [
+  { id: 'oax-centro', level: 'town', name: 'Centro', emoji: '⛪', vibes: ['Colonial', 'Markets', 'Mezcal'], blurb: 'A UNESCO-listed grid of green-stone churches, painted houses, markets and mezcal bars, centred on Santo Domingo and the Zócalo.', center: [-96.7245, 17.0625], radiusKm: 0.8, wiki: ['Oaxaca City', 'Church of Santo Domingo de Guzmán (Oaxaca)'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
+  { id: 'oax-monte-alban', level: 'town', name: 'Monte Albán', emoji: '🏛️', vibes: ['Zapotec ruins', 'Mountain top', 'Views'], blurb: 'The ancient Zapotec capital on a flattened mountain top above the city, with views across all three valleys.', center: [-96.7659, 17.0466], radiusKm: 0.8, wiki: ['Monte Albán'], categories: CITY_NO_BEACH, pinAnchor: 'left' },
+  { id: 'oax-tlacolula', level: 'town', name: 'Tlacolula Valley', emoji: '🥃', vibes: ['Mezcal', 'Weavers', 'Ruins'], blurb: 'The valley east of the city: the giant Tule tree, rug-weaving Teotitlán, the Sunday market in Tlacolula, the Mitla ruins, mezcal distilleries and the petrified waterfalls of Hierve el Agua.', center: [-96.48, 16.96], radiusKm: 14, wiki: ['Tlacolula de Matamoros', 'Mitla'], categories: CITY_NO_BEACH, pinAnchor: 'top' },
+  { id: 'oax-crafts', level: 'town', name: 'Craft villages', emoji: '🦄', vibes: ['Alebrijes', 'Black pottery', 'Markets'], blurb: 'The southern valley’s craft towns: black pottery in San Bartolo Coyotepec, painted wooden alebrijes in San Martín Tilcajete and Ocotlán’s Friday market.', center: [-96.695, 16.875], radiusKm: 8, wiki: ['San Martín Tilcajete', 'San Bartolo Coyotepec'], categories: CITY_NO_BEACH, pinAnchor: 'bottom' },
+];
+
+export const OAXACA_SPOTS: Zone[] = [
+  // Centro
+  { id: 'oax-santo-domingo', level: 'spot', townId: 'oax-centro', name: 'Santo Domingo', blurb: 'A baroque church covered inside in gilded plasterwork, with the Museum of Oaxacan Cultures in the old monastery and a cactus garden behind.', center: [-96.7232, 17.0657], radiusKm: 0.12, wiki: ['Church of Santo Domingo de Guzmán (Oaxaca)'], categories: ['temples'] },
+  { id: 'oax-etnobotanico', level: 'spot', townId: 'oax-centro', name: 'Ethnobotanical Garden', blurb: 'A garden of Oaxaca’s native plants, from giant cacti to agaves, behind Santo Domingo, visited by guided tour.', center: [-96.722, 17.0656], radiusKm: 0.1, categories: ['viewpoints'] },
+  { id: 'oax-alcala', level: 'spot', townId: 'oax-centro', name: 'Andador Macedonio Alcalá', blurb: 'The pedestrian street from Santo Domingo down to the Zócalo, lined with galleries, craft shops, rooftop bars and street musicians.', center: [-96.7242, 17.0636], radiusKm: 0.25, categories: ['food', 'nightlife', 'activities'] },
+  { id: 'oax-zocalo', level: 'spot', townId: 'oax-centro', name: 'Zócalo', blurb: 'The shady main square under Indian laurel trees, with café terraces, the cathedral and balloon sellers.', center: [-96.7255, 17.0612], radiusKm: 0.12, categories: ['food', 'temples'] },
+  { id: 'oax-markets', level: 'spot', townId: 'oax-centro', name: '20 de Noviembre & Benito Juárez markets', blurb: 'Twin markets south of the Zócalo: the smoky grill hall (pasillo de humo), mole, chocolate, chapulines and every Oaxacan snack.', center: [-96.7269, 17.0585], radiusKm: 0.12, categories: ['food', 'activities'] },
+  { id: 'oax-textil', level: 'spot', townId: 'oax-centro', name: 'Textile Museum', blurb: 'A small, free museum of Oaxaca’s weaving and embroidery traditions, with a good shop of work by local artisans.', center: [-96.723, 17.0607], radiusKm: 0.05, categories: ['temples', 'activities'] },
+  { id: 'oax-tamayo', level: 'spot', townId: 'oax-centro', name: 'Rufino Tamayo Museum', blurb: 'The painter Rufino Tamayo’s collection of pre-Hispanic art, shown as art rather than archaeology, in a colonial house.', center: [-96.7269, 17.0634], radiusKm: 0.05, categories: ['temples'] },
+  { id: 'oax-soledad', level: 'spot', townId: 'oax-centro', name: 'Basilica of La Soledad', blurb: 'The church of the city’s patron Virgin, with a plaza famous for its ice-cream stalls (nieves).', center: [-96.73, 17.0635], radiusKm: 0.1, categories: ['temples', 'food'] },
+  { id: 'oax-jalatlaco', level: 'spot', townId: 'oax-centro', name: 'Jalatlaco', blurb: 'A quiet old barrio of cobbled lanes, murals and small cafés, a few blocks east of the centre.', center: [-96.7173, 17.0658], radiusKm: 0.25, categories: ['food', 'activities'] },
+  { id: 'oax-fortin', level: 'spot', townId: 'oax-centro', name: 'Cerro del Fortín', blurb: 'The hill above the city, with the Guelaguetza auditorium, a stairway walk and a sunset view over Oaxaca.', center: [-96.7309, 17.0686], radiusKm: 0.3, categories: ['viewpoints', 'fitness'] },
+  // Monte Albán
+  { id: 'oax-gran-plaza', level: 'spot', townId: 'oax-monte-alban', name: 'Gran Plaza', blurb: 'The great levelled plaza of temples, platforms, a ball court and carved “dancers” stones, 400 m above the valley.', center: [-96.7677, 17.0436], radiusKm: 0.35, wiki: ['Monte Albán'], categories: ['temples', 'viewpoints'] },
+  // Tlacolula Valley
+  { id: 'oax-tule', level: 'spot', townId: 'oax-tlacolula', name: 'Árbol del Tule', blurb: 'A Montezuma cypress with perhaps the stoutest trunk of any tree on Earth, more than 2,000 years old, by the village church.', center: [-96.6362, 17.0465], radiusKm: 0.1, wiki: ['Árbol del Tule'], categories: ['viewpoints'] },
+  { id: 'oax-teotitlan', level: 'spot', townId: 'oax-tlacolula', name: 'Teotitlán del Valle', blurb: 'A Zapotec weaving village, where families dye wool with cochineal and indigo and weave rugs on foot looms.', center: [-96.5208, 17.0302], radiusKm: 0.8, wiki: ['Teotitlán del Valle'], categories: ['activities', 'food'] },
+  { id: 'oax-tlacolula-market', level: 'spot', townId: 'oax-tlacolula', name: 'Tlacolula Sunday market', blurb: 'One of the biggest traditional markets in the valleys, every Sunday, with a smoky barbacoa and grilled-meat hall.', center: [-96.4783, 16.9571], radiusKm: 0.4, categories: ['food', 'activities'] },
+  { id: 'oax-mitla', level: 'spot', townId: 'oax-tlacolula', name: 'Mitla', blurb: 'The Zapotec “place of the dead”, its walls covered in intricate stone mosaics found nowhere else.', center: [-96.3592, 16.9271], radiusKm: 0.3, wiki: ['Mitla'], categories: ['temples'] },
+  { id: 'oax-matatlan', level: 'spot', townId: 'oax-tlacolula', name: 'Santiago Matatlán', blurb: 'The self-styled world capital of mezcal, with family palenques roasting agave in earth pits along the highway.', center: [-96.3832, 16.8661], radiusKm: 1.0, categories: ['food', 'activities'] },
+  { id: 'oax-hierve', level: 'spot', townId: 'oax-tlacolula', name: 'Hierve el Agua', blurb: 'Mineral springs that have built cliffs that look like frozen waterfalls, with natural infinity pools on the edge.', center: [-96.276, 16.8657], radiusKm: 0.4, wiki: ['Hierve el Agua'], categories: ['viewpoints', 'activities'] },
+  // Craft villages
+  { id: 'oax-coyotepec', level: 'spot', townId: 'oax-crafts', name: 'San Bartolo Coyotepec', blurb: 'The home of barro negro, the shiny black pottery polished with quartz stones, with workshops and a folk-art museum.', center: [-96.7074, 16.9573], radiusKm: 0.6, wiki: ['San Bartolo Coyotepec'], categories: ['activities'] },
+  { id: 'oax-tilcajete', level: 'spot', townId: 'oax-crafts', name: 'San Martín Tilcajete', blurb: 'A village of workshops carving and painting alebrijes, the brightly patterned fantasy animals.', center: [-96.6949, 16.8585], radiusKm: 0.6, wiki: ['San Martín Tilcajete'], categories: ['activities'] },
+  { id: 'oax-ocotlan', level: 'spot', townId: 'oax-crafts', name: 'Ocotlán de Morelos', blurb: 'A market town with a big Friday market and a church painted inside by local artist Rodolfo Morales.', center: [-96.675, 16.7932], radiusKm: 0.6, wiki: ['Ocotlán de Morelos'], categories: ['food', 'activities', 'temples'] },
+];
+
+export const OAXACA_ZONES: Zone[] = [...OAXACA_TOWNS, ...OAXACA_SPOTS];
