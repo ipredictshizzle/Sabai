@@ -173,7 +173,11 @@ export const VIETNAM_REGIONS: Region[] = [
     // Ha Long Bay and Ninh Binh are day trips: open on the city itself.
     frameKm: 10,
     photoTitles: ['Hoàn Kiếm Lake', 'Temple of Literature, Hanoi', 'Hanoi Old Quarter', 'Ha Long Bay', 'Tràng An'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Night_in_Hanoi%2C_over_Hoan_Kiem_Lake_%282005%29.jpg/960px-Night_in_Hanoi%2C_over_Hoan_Kiem_Lake_%282005%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Temple_of_Literature%2C_Hanoi_by_Xiquinho_Silva_02.jpg/960px-Temple_of_Literature%2C_Hanoi_by_Xiquinho_Silva_02.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Halong_Bay_junk.jpg/960px-Halong_Bay_junk.jpg',
+    ],
   },
   {
     id: 'hcmc',
@@ -188,7 +192,11 @@ export const VIETNAM_REGIONS: Region[] = [
     // The Cu Chi Tunnels and the Mekong Delta are day trips: open on the city itself.
     frameKm: 12,
     photoTitles: ['Ho Chi Minh City', 'Saigon Central Post Office', 'Bến Thành Market', 'Landmark 81', 'Củ Chi tunnels'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Nguyen_Hue_Boulevard%2C_Saigon_%2820230705_1503%29.jpg/960px-Nguyen_Hue_Boulevard%2C_Saigon_%2820230705_1503%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Saigon_Opera_House_20190921-3.jpg/960px-Saigon_Opera_House_20190921-3.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Saigon_Notre-Dame_Cathedral_%2814242681624%29.jpg/960px-Saigon_Notre-Dame_Cathedral_%2814242681624%29.jpg',
+    ],
   },
   {
     id: 'hoian',
@@ -201,7 +209,11 @@ export const VIETNAM_REGIONS: Region[] = [
     pinAnchor: 'bottom',
     camera: { center: [108.27, 15.97], zoom: 10.4, pitch: 50, bearing: -10 },
     photoTitles: ['Hội An', 'Japanese Covered Bridge', 'Dragon Bridge (Da Nang)', 'Golden Bridge (Vietnam)', 'Marble Mountains (Vietnam)'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/H%E1%BB%99i_An%2C_Ancient_Town%2C_2020-01_CN-01.jpg/960px-H%E1%BB%99i_An%2C_Ancient_Town%2C_2020-01_CN-01.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/2024-12-20_Japanese_Bridge_in_Hoi_An.jpg/960px-2024-12-20_Japanese_Bridge_in_Hoi_An.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Da_Nang_-_Dragon_Bridge.jpg/960px-Da_Nang_-_Dragon_Bridge.jpg',
+    ],
   },
 ];
 
