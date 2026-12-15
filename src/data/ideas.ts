@@ -82,21 +82,21 @@ export const IDEAS: Idea[] = [
   { id: 'local-food', emoji: '🍜', name: 'Local Thai food', what: 'food', zone: 'phuket-town', category: 'food', price: [50, 150], note: 'Noodle soups and rice dishes from about ฿60.' },
   // Muay Thai
   { id: 'mt-class', emoji: '🥊', name: 'Muay Thai class', what: 'muaythai', zone: 'fitness-street', category: 'fitness', price: [400, 800], note: 'Drop-in group class. Weekly passes are better value.' },
-  { id: 'fight-night', emoji: '🏟️', name: 'Watch a fight night', what: 'muaythai', zone: 'bangla-road', category: 'fitness', price: [1500, 2500], note: 'Stadium seats; ringside costs more.' },
+  { id: 'fight-night', emoji: '🏟️', name: 'Watch a fight night', what: 'muaythai', zone: 'bangla-road', category: 'fitness', price: [1500, 2000], note: 'Bangla Boxing Stadium: about ฿1,500 for a stadium seat, ฿1,900–2,000 ringside.' },
   // Sunsets & views
   { id: 'promthep', emoji: '🌅', name: 'Sunset at Promthep Cape', what: 'sunsets', zone: 'rawai', category: 'viewpoints', price: [0, 0], note: 'Get there 30 minutes early, it gets busy.' },
   { id: 'khao-rang', emoji: '🌇', name: 'Khao Rang viewpoint', what: 'sunsets', zone: 'khao-rang', category: 'viewpoints', price: [0, 0], note: 'View over Phuket Town, with restaurants on the hill.' },
   { id: 'kathu-falls', emoji: '💦', name: 'Kathu Waterfall walk', what: 'sunsets', zone: 'kathu-waterfall', category: 'viewpoints', price: [0, 0], note: 'Short jungle walk. Best in rainy season.' },
   // Trips & tours
-  { id: 'phi-phi', emoji: '🚤', name: 'Phi Phi islands speedboat trip', what: 'trips', zone: 'chalong', category: 'activities', price: [1500, 3500], note: 'Full day from the pier, often with hotel pickup. National park fee extra.' },
+  { id: 'phi-phi', emoji: '🚤', name: 'Phi Phi islands speedboat trip', what: 'trips', zone: 'chalong', category: 'activities', price: [1500, 3500], note: 'Full day from the pier, often with hotel pickup. National park fee (฿400) extra.' },
   { id: 'snorkel', emoji: '🤿', name: 'Snorkelling trip', what: 'trips', zone: 'chalong', category: 'activities', price: [1000, 2500], note: 'Coral and Racha islands are the closest.' },
-  { id: 'phang-nga', emoji: '🛶', name: 'Phang Nga Bay & James Bond Island', what: 'trips', zone: 'chalong', category: 'activities', price: [1500, 3500], note: 'Limestone cliffs and sea-cave kayaking.' },
+  { id: 'phang-nga', emoji: '🛶', name: 'Phang Nga Bay & James Bond Island', what: 'trips', zone: 'chalong', category: 'activities', price: [1500, 3500], note: 'Limestone cliffs and sea-cave kayaking. National park fee (฿300) often extra.' },
   { id: 'dive', emoji: '🐠', name: 'Scuba diving day', what: 'trips', zone: 'chalong', category: 'activities', price: [3500, 5000], note: 'Two or three dives, gear included.' },
-  { id: 'elephants', emoji: '🐘', name: 'Ethical elephant sanctuary', what: 'trips', zone: 'thalang', category: 'activities', price: [2000, 3500], note: 'Choose a no-riding sanctuary.' },
+  { id: 'elephants', emoji: '🐘', name: 'Ethical elephant sanctuary', what: 'trips', zone: 'thalang', category: 'activities', price: [2500, 3500], note: 'Choose a no-riding sanctuary. Phuket Elephant Sanctuary’s half day is from ฿3,000.' },
   // Markets, museums & hikes
   { id: 'pk-lard-yai', emoji: '🏮', name: 'Sunday walking street (Lard Yai)', what: 'markets', zone: 'old-town', category: 'food', price: [0, 300], note: 'Thalang Road, Sunday from about 4 pm: street food, crafts and music.' },
-  { id: 'pk-thai-hua', emoji: '🏛️', name: 'Thai Hua Museum', what: 'museums', zone: 'old-town', category: 'activities', price: [200, 200], note: 'Old Chinese school telling Phuket’s tin-mining and Peranakan story.' },
-  { id: 'pk-bang-pae', emoji: '🥾', name: 'Khao Phra Thaeo jungle walk', what: 'hiking', zone: 'thalang', category: 'activities', price: [200, 200], note: 'National park fee. Walk to Bang Pae or Ton Sai waterfall; the Gibbon Project is by Bang Pae.' },
+  { id: 'pk-thai-hua', emoji: '🏛️', name: 'Thai Hua Museum', what: 'museums', zone: 'old-town', category: 'activities', price: [200, 200], note: '฿200 for foreigners. Old Chinese school telling Phuket’s tin-mining and Peranakan story.' },
+  { id: 'pk-bang-pae', emoji: '🥾', name: 'Khao Phra Thaeo jungle walk', what: 'hiking', zone: 'thalang', category: 'activities', price: [200, 200], note: 'National park fee ฿200 for foreigners. Walk to Bang Pae or Ton Sai waterfall; the Gibbon Project is by Bang Pae.' },
   { id: 'pk-black-rock', emoji: '⛰️', name: 'Black Rock Viewpoint hike', what: 'hiking', zone: 'nai-harn', category: 'viewpoints', price: [0, 0], note: 'Steep 30–40 minute climb above Nai Harn. Go early or for sunset; bring water.' },
   // Massage & chill
   { id: 'massage', emoji: '💆', name: 'Thai massage (1 hour)', what: 'chill', zone: 'patong', category: 'activities', price: [300, 500], note: 'Foot massage is usually a bit cheaper.' },
