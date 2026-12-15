@@ -85,7 +85,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Safaris, wine country and dramatic coastlines',
   },
   {
-    id: 'france', name: 'France', flag: '🇫🇷', at: [2.4, 46.6], tier: 2,
+    id: 'france', name: 'France', flag: '🇫🇷', at: [2.4, 46.6], tier: 2, live: true,
     topPlaces: ['Paris', 'Nice & the Riviera', 'Lyon', 'Marseille', 'Bordeaux'],
     mustSee: ['Eiffel Tower', 'The Louvre', 'Mont-Saint-Michel', 'French Riviera'],
     bestTime: 'April – June, September – October', money: 'Euro (€)', language: 'French',
