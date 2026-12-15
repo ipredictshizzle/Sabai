@@ -4,7 +4,7 @@ import { COUNTRIES } from '../data/countries';
 import { useEffect, useState } from 'react';
 import { TELEGRAM_URL } from '../config/contact';
 import { fetchPlacePhotos } from '../lib/photos';
-import { regionPhotos } from '../lib/localPhotos';
+import { countryPhotos, regionPhotos } from '../lib/localPhotos';
 import { REGIONS } from '../data/regions';
 import { landOf } from '../data/lands';
 
@@ -16,6 +16,8 @@ export default function CountryCard({ country: c, onEnter, onClose }: { country:
     const ph = regionPhotos(r.id)[0];
     return ph ? [{ place: r.name, src: ph.src }] : [];
   });
+  // Stored landmark photos, so every country has its own pictures even before it goes live.
+  countryPhotos(c.id).forEach((p) => own.length < 6 && own.push({ place: p.caption ?? c.name, src: p.src }));
   const [photos, setPhotos] = useState<{ place: string; src: string }[]>(own);
   useEffect(() => {
     let live = true;

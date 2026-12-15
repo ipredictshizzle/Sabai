@@ -5,7 +5,7 @@ import { cityOfZone, spotsInTown, zoneById } from '../data/cities';
 import { distanceKm, type Place } from '../lib/places';
 import { openState } from '../lib/hours';
 import { fetchAreaPhotos, satellitePhoto, type Photo } from '../lib/photos';
-import { townPhoto } from '../lib/localPhotos';
+import { townPhotos } from '../lib/localPhotos';
 import PhotoStrip from './PhotoStrip';
 import TelegramCard from './TelegramCard';
 import { PlanRow } from './PlansSheet';
@@ -36,12 +36,13 @@ function useAreaPhotos(zone: Zone) {
   const [photos, setPhotos] = useState<Photo[]>([]);
   useEffect(() => {
     let cancelled = false;
-    const own = zone.level === 'town' ? townPhoto(zone.id) : undefined;
-    setPhotos(own ? [own] : []);
+    const own = zone.level === 'town' ? townPhotos(zone.id) : [];
+    setPhotos(own);
     fetchAreaPhotos(zone.id, zone.center, zone.radiusKm, zone.wiki).then((p) => {
       if (cancelled) return;
-      const rest = own ? p.filter((x) => x.caption !== own.caption) : p;
-      setPhotos(own ? [own, ...rest] : rest);
+      // A town's own photos lead; live lookups (often shared with neighbours) follow.
+      const rest = p.filter((x) => !own.some((o) => o.caption === x.caption || o.src === x.src));
+      setPhotos([...own, ...rest]);
     });
     return () => {
       cancelled = true;

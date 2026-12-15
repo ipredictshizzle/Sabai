@@ -36,6 +36,8 @@ import { localToday, setActiveLand } from './lib/land';
 import SurpriseSheet from './components/SurpriseSheet';
 import { pollMessage, tripMessage } from './lib/tripShare';
 import type { Trip } from './lib/surprise';
+import LangPicker from './components/LangPicker';
+import { t, useLang } from './i18n';
 
 const WELCOME_KEY = 'sabai:welcomed';
 const SEEN_EVENTS_KEY = 'sabai:seen-events';
@@ -66,6 +68,7 @@ function seenWelcome() {
 }
 
 export default function App() {
+  useLang(); // re-render everything when the language changes
   const [showWelcome, setShowWelcome] = useState(() => !seenWelcome());
   const [showAccount, setShowAccount] = useState(false);
   const [profileId, setProfileId] = useState<string | null>(null);
@@ -564,6 +567,7 @@ export default function App() {
       >
         {{ day: '☀️', dusk: '🌇', night: '🌙', dawn: '🌅' }[light]}
       </button>
+      <LangPicker low={view === 'city' && !zone && !place && !plansOpen && !eventsOpen} />
       {!showWelcome && view === 'world' && !country && <WorldDeck onOpen={openCountry} />}
       {view === 'world' && country && <CountryCard key={country.id} country={country} onEnter={() => enterCountry(country.id)} onClose={() => setCountry(null)} />}
       {!showWelcome && view === 'country' && !region && <CountryDeck countryId={landId} onOpenRegion={setRegion} />}

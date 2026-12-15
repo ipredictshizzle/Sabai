@@ -1,5 +1,6 @@
 // Sabai's own photo library (public/photos): fast, always available, no API limits.
 import { PHOTO_INDEX } from '../data/photoIndex';
+import { PHOTO_LINKS } from '../data/photoLinks';
 import type { Photo } from './photos';
 
 const BASE = import.meta.env.BASE_URL;
@@ -16,15 +17,43 @@ function photo(key: string): Photo | undefined {
   };
 }
 
-/** Up to four photos of a city/region. */
+/** Stored Wikimedia Commons links ("h1/h2/File_name.jpg|width"): a unique backup set per place. */
+function linked(key: string): Photo[] {
+  return (PHOTO_LINKS[key] ?? []).map((entry) => {
+    const [path, w, place] = entry.split('|');
+    const name = path.split('/')[2];
+    const width = Math.min(1280, Number(w) || 1280);
+    const file = decodeURIComponent(name).replace(/_/g, ' ');
+    return {
+      src: `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${width}px-${name}`,
+      caption: place || file.replace(/\.(jpe?g)$/i, '').replace(/\s*\(\d+\)$/, ''),
+      credit: 'Wikimedia Commons',
+      link: `https://commons.wikimedia.org/wiki/File:${name}`,
+    };
+  });
+}
+
+/** Photos of a city/region: our own copies first, then the stored links. */
 export function regionPhotos(regionId: string): Photo[] {
   const keys = [1, 2, 3, 4].flatMap((n) => [`r-${regionId}-${n}`, `f-${regionId}-${n}`]);
-  const out = keys.map(photo).filter((p): p is Photo => Boolean(p));
+  const out = [...keys.map(photo).filter((p): p is Photo => Boolean(p)), ...linked(`r-${regionId}`)];
   // Same picture twice (from both sources)? Keep one.
-  return out.filter((p, i) => out.findIndex((q) => q.link === p.link) === i).slice(0, 6);
+  return out.filter((p, i) => out.findIndex((q) => q.link === p.link) === i).slice(0, 8);
 }
 
 /** The cover photo of a town (neighbourhood). */
 export function townPhoto(townId: string): Photo | undefined {
-  return photo(`t-${townId}`);
+  return townPhotos(townId)[0];
+}
+
+/** Every stored photo of a town: its own copy, then its unique links. */
+export function townPhotos(townId: string): Photo[] {
+  const own = photo(`t-${townId}`);
+  const links = linked(`t-${townId}`).filter((l) => l.link !== own?.link);
+  return own ? [own, ...links] : links;
+}
+
+/** Photos of a country (landmarks from its top places). */
+export function countryPhotos(countryId: string): Photo[] {
+  return linked(`c-${countryId}`);
 }
