@@ -38,7 +38,7 @@ export default function CountryCard({ country: c, onEnter, onClose }: { country:
       </button>
       <div
         className={`country-card__hero ${c.live ? 'country-card__hero--live' : ''} ${photos[0] ? 'country-card__hero--photo' : ''}`}
-        style={photos[0] ? { backgroundImage: `linear-gradient(180deg, rgba(20,12,40,.15) 0%, rgba(20,12,40,.75) 100%), url("${photos[0].src}")` } : undefined}
+        style={photos[0] ? { backgroundImage: `linear-gradient(180deg, rgba(15,17,26,.15) 0%, rgba(15,17,26,.75) 100%), url("${photos[0].src}")` } : undefined}
       >
         <Flag emoji={c.flag} size={34} className="country-card__flag" />
         <span className={`country-card__status ${c.live ? 'is-live' : ''}`}>{c.live ? `● ${t('Live on Sabai')}` : t('Coming soon')}</span>

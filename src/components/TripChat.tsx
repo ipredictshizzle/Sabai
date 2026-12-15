@@ -27,7 +27,7 @@ function Cover({ cityId, small }: { cityId: string; small?: boolean }) {
   const land = landById(landOf(city));
   const photo = regionPhotos(cityId)[0]?.src ?? (city as { fallbackPhotos?: string[] } | undefined)?.fallbackPhotos?.[0];
   return (
-    <div className={`trip-cover ${small ? 'trip-cover--small' : ''}`} style={photo ? { backgroundImage: `linear-gradient(180deg, transparent 35%, rgba(15,10,35,.8)), url("${photo}")` } : undefined}>
+    <div className={`trip-cover ${small ? 'trip-cover--small' : ''}`} style={photo ? { backgroundImage: `linear-gradient(180deg, transparent 35%, rgba(15,17,26,.8)), url("${photo}")` } : undefined}>
       <strong>
         {city?.name ?? cityId} {land.flag}
       </strong>

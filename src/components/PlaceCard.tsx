@@ -1,6 +1,6 @@
 import { activeLand } from '../lib/land';
 import { useState } from 'react';
-import { CATEGORY_COLORS, CATEGORY_LABELS } from '../data/phuketZones';
+import { CATEGORY_LABELS } from '../data/phuketZones';
 import type { Place } from '../lib/places';
 import { openState, weekLines } from '../lib/hours';
 import { getMyLocation, getRoute, googlePlaceUrl, type Route } from '../lib/directions';
@@ -33,7 +33,6 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
   });
   const st = openState(place.hours);
   const week = weekLines(place.hours);
-  const color = CATEGORY_COLORS[place.category];
   const photos = [...(place.photos ?? []), satellitePhoto(place.lng, place.lat, 17.4, t('Exact location'))];
   const google = googlePlaceUrl(place.name, place.address);
 
@@ -56,7 +55,7 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
         ‹
       </button>
       <PhotoStrip photos={photos}>
-        <span className="hero__crumb" style={{ background: color }}>
+        <span className="hero__crumb">
           {t(CATEGORY_LABELS[place.category])}
         </span>
       </PhotoStrip>

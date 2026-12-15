@@ -5,6 +5,8 @@ import { fetchProfile, fetchProfilePlans, hereLabel, profileUrl, updateProfile, 
 import { answerRequest, blockUser, cleanUsername, myFriendCode, prettyCode, relationTo, removeFriend, sendFriendRequest, unblockUser } from '../lib/social';
 import { startDm } from '../lib/chat';
 import { fetchPosts, type Post } from '../lib/posts';
+import { followState, followsMe, profileStats, setPrivate, type ProfileStats } from '../lib/follows';
+import { FollowButton, PostCard, RequestsList } from './Feed';
 import type { Social } from '../lib/useSocial';
 import { whenLabel } from '../lib/plans';
 import { zoneById } from '../data/cities';
@@ -22,14 +24,14 @@ interface Props {
   onOpenPlan: (planId: string) => void;
   /** Open a chat (after "Message"). */
   onOpenChat: (conversationId: string) => void;
-  onOpenPost: (post: Post) => void;
+  onOpenPost?: (post: Post) => void;
   onNeedSignIn: (reason: string) => void;
   /** Your own profile changed (name or photo), so the top bar can update. */
   onSaved?: (p: Profile) => void;
 }
 
 /** Anyone's public profile; your own has "Edit profile", your @username and friend code. */
-export default function ProfileSheet({ profileId, userId, social, onClose, onOpenPlan, onOpenChat, onOpenPost, onNeedSignIn, onSaved }: Props) {
+export default function ProfileSheet({ profileId, userId, social, onClose, onOpenPlan, onOpenChat, onNeedSignIn, onSaved }: Props) {
   useLang();
   const [profile, setProfile] = useState<FullProfile | null | 'loading'>('loading');
   const [plans, setPlans] = useState<ProfilePlan[]>([]);
@@ -37,20 +39,44 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
   const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const [code, setCode] = useState<string | null>(null);
+  const [stats, setStats] = useState<ProfileStats | null>(null);
+  const [tab, setTab] = useState<'posts' | 'plans'>('posts');
+  const [privBusy, setPrivBusy] = useState(false);
   const mine = userId === profileId;
+  const followKey = social.follows.length + ':' + social.following.join(',');
 
   useEffect(() => {
     let cancelled = false;
     setProfile('loading');
     fetchProfile(profileId).then((p) => !cancelled && setProfile(p));
     fetchProfilePlans(profileId).then((p) => !cancelled && setPlans(p));
-    fetchPosts({ me: userId, author: profileId, limit: 12 })
+    fetchPosts({ me: userId, author: profileId, limit: 30 })
       .then((p) => !cancelled && setPosts(p))
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [profileId, userId]);
+  }, [profileId, userId, followKey]);
+
+  useEffect(() => {
+    let cancelled = false;
+    profileStats(profileId).then((st) => !cancelled && setStats(st));
+    return () => {
+      cancelled = true;
+    };
+  }, [profileId, followKey, posts.length]);
+
+  async function togglePrivate(p: FullProfile) {
+    setPrivBusy(true);
+    try {
+      await setPrivate(p.id, !p.is_private);
+      setProfile({ ...p, is_private: !p.is_private });
+    } catch (e) {
+      window.alert((e as Error).message);
+    } finally {
+      setPrivBusy(false);
+    }
+  }
 
   useEffect(() => {
     if (mine) myFriendCode().then(setCode);
@@ -104,7 +130,9 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
           <>
             <div className="profile__hero">
               <Avatar profile={profile} size={96} />
-              <h2>{profile.display_name}</h2>
+              <h2>
+                {profile.display_name} {profile.is_private && <span title={t('Private account')}>🔒</span>}
+              </h2>
               {profile.username && (
                 <button className="profile__handle" onClick={() => copy(`@${profile.username}`, 'handle')} title={t('Copy @username')}>
                   @{profile.username} {copied === 'handle' ? `✓ ${t('copied')}` : ''}
@@ -122,10 +150,36 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
               {mine && (!profile.username || !profile.home_country) && (
                 <p className="profile__nudge">{t('Pick an @username and add where you’re from, so friends can find you.')}</p>
               )}
+              <div className="profile__stats">
+                <span>
+                  <strong>{stats?.posts ?? '–'}</strong>
+                  <small>{t('Posts')}</small>
+                </span>
+                <span>
+                  <strong>{stats?.followers ?? '–'}</strong>
+                  <small>{t('Followers')}</small>
+                </span>
+                <span>
+                  <strong>{stats?.following ?? '–'}</strong>
+                  <small>{t('Following')}</small>
+                </span>
+                <span>
+                  <strong>{stats?.friends ?? '–'}</strong>
+                  <small>{t('Friends')}</small>
+                </span>
+              </div>
             </div>
 
+            {mine && userId && <RequestsList userId={userId} social={social} onOpenProfile={() => {}} compact />}
             {mine ? (
               <div className="profile__actions">
+                <label className="toggle-row">
+                  <span>
+                    <strong>🔒 {t('Private account')}</strong>
+                    <small>{profile.is_private ? t('Only followers you accept see your posts.') : t('Anyone can see your public posts. Turn on to approve followers.')}</small>
+                  </span>
+                  <input type="checkbox" role="switch" checked={Boolean(profile.is_private)} disabled={privBusy} onChange={() => togglePrivate(profile)} />
+                </label>
                 <div className="add-me">
                   <span className="add-me__title">👋 {t('How friends add you')}</span>
                   <div className="add-me__row">
@@ -161,6 +215,7 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
             ) : (
               <FriendButtons
                 other={profile}
+                canMessage={Boolean(userId && followState(social.follows, userId, profile.id) === 'following' && followsMe(social.follows, userId, profile.id))}
                 userId={userId}
                 social={social}
                 onOpenChat={onOpenChat}
@@ -170,21 +225,44 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
               />
             )}
 
-            {posts.length > 0 && (
-              <section className="section">
-                <h3 className="section__title">📸 {t('Photos')}</h3>
-                <div className="photo-grid">
-                  {posts.map((p) => (
-                    <button key={p.id} onClick={() => onOpenPost(p)} aria-label={p.caption ?? t('Photo')}>
-                      <img src={p.image_url} alt="" loading="lazy" />
-                    </button>
-                  ))}
-                </div>
-              </section>
-            )}
 
+            <div className="seg profile__tabs" role="tablist">
+              <button role="tab" aria-selected={tab === 'posts'} className={tab === 'posts' ? 'is-on' : ''} onClick={() => setTab('posts')}>
+                📝 {t('Posts')}
+              </button>
+              <button role="tab" aria-selected={tab === 'plans'} className={tab === 'plans' ? 'is-on' : ''} onClick={() => setTab('plans')}>
+                🙌 {mine ? t('Your plans') : t('Going to')}
+              </button>
+            </div>
+
+            {tab === 'posts' ? (
+              <section className="section">
+                {posts.length === 0 ? (
+                  profile.is_private && !mine && followState(social.follows, userId, profile.id) !== 'following' && relationTo(social.requests, social.blocked, userId ?? '', profile.id).relation !== 'friends' ? (
+                    <div className="hub__empty">
+                      <span className="hub__big">🔒</span>
+                      <p>{t('This account is private. Follow them to see their posts.')}</p>
+                    </div>
+                  ) : (
+                    <p className="profile__empty">{mine ? t('You haven’t posted yet. Open 💬 → Feed to share something.') : t('No posts yet.')}</p>
+                  )
+                ) : (
+                  <ul className="feed">
+                    {posts.map((p) => (
+                      <PostCard
+                        key={p.id}
+                        post={p}
+                        userId={userId}
+                        onOpenProfile={() => {}}
+                        onNeedSignIn={onNeedSignIn}
+                        onChange={(np) => setPosts((cur) => (np ? cur.map((x) => (x.id === np.id ? np : x)) : cur.filter((x) => x.id !== p.id)))}
+                      />
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ) : (
             <section className="section">
-              <h3 className="section__title">🙌 {mine ? t('Your plans') : t('Going to')}</h3>
               {plans.length === 0 ? (
                 <p className="profile__empty">{mine ? t('No plans yet. Post one or join one from the “Tonight” feed.') : t('No upcoming plans right now.')}</p>
               ) : (
@@ -207,6 +285,7 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
                 </ul>
               )}
             </section>
+            )}
 
             <TelegramJoin />
 
@@ -228,6 +307,7 @@ export default function ProfileSheet({ profileId, userId, social, onClose, onOpe
 
 function FriendButtons({
   other,
+  canMessage,
   userId,
   social,
   onOpenChat,
@@ -236,6 +316,7 @@ function FriendButtons({
   copied,
 }: {
   other: FullProfile;
+  canMessage: boolean;
   userId: string | null;
   social: Social;
   onOpenChat: (id: string) => void;
@@ -280,11 +361,23 @@ function FriendButtons({
     </button>
   );
 
+  const followRow = (
+    <div className="two-btns">
+      <FollowButton userId={userId} other={other.id} isPrivate={Boolean(other.is_private)} social={social} onNeedSignIn={onNeedSignIn} />
+      {(relation === 'friends' || canMessage) && (
+        <button className="btn btn--ghost" disabled={busy} onClick={message}>
+          💬 {t('Message')}
+        </button>
+      )}
+    </div>
+  );
+
   if (!userId)
     return (
       <div className="profile__actions">
-        <button className="btn btn--sunset" onClick={() => onNeedSignIn(t('Sign in to add friends and chat.'))}>
-          ➕ Add friend
+        {followRow}
+        <button className="btn btn--ghost" onClick={() => onNeedSignIn(t('Sign in to add friends and chat.'))}>
+          ➕ {t('Add friend')}
         </button>
         {shareBtn}
       </div>
@@ -292,14 +385,8 @@ function FriendButtons({
 
   return (
     <div className="profile__actions">
-      {relation === 'friends' && (
-        <>
-          <span className="friends-tag">✓ {t('Friends')}</span>
-          <button className="btn btn--sunset" disabled={busy} onClick={message}>
-            💬 {t('Message')}
-          </button>
-        </>
-      )}
+      {relation !== 'blocked' && followRow}
+      {relation === 'friends' && <span className="friends-tag">✓ {t('Friends')}</span>}
       {relation === 'none' &&
         (writing ? (
           <div className="request-note">
@@ -309,8 +396,8 @@ function FriendButtons({
             </button>
           </div>
         ) : (
-          <button className="btn btn--sunset" onClick={() => setWriting(true)}>
-            ➕ Add friend
+          <button className="btn btn--ghost" onClick={() => setWriting(true)}>
+            ➕ {t('Add friend')}
           </button>
         ))}
       {relation === 'sent' && request && (

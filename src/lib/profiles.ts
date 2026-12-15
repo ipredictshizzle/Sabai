@@ -10,6 +10,7 @@ export interface FullProfile extends Profile {
   here_until: string | null; // yyyy-mm-dd
   username: string | null;
   created_at: string;
+  is_private?: boolean;
 }
 
 export interface ProfilePlan {
@@ -35,7 +36,7 @@ export async function fetchProfile(id: string): Promise<FullProfile | null> {
   if (!supabase) return null;
   const { data } = await supabase
     .from('profiles')
-    .select('id,display_name,avatar_url,bio,home_country,here_until,username,created_at')
+    .select('id,display_name,avatar_url,bio,home_country,here_until,username,created_at,is_private')
     .eq('id', id)
     .maybeSingle();
   return (data as FullProfile | null) ?? null;

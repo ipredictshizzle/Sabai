@@ -86,7 +86,7 @@ export default function App() {
   /** Surprise Travels: open (anywhere, or inside one country) or closed. */
   const [surprise, setSurprise] = useState<{ country?: string } | null>(null);
   const [share, setShare] = useState<{ body: string; label: string } | null>(null);
-  const [hubTab, setHubTab] = useState<HubTab>('chats');
+  const [hubTab, setHubTab] = useState<HubTab>('feed');
   const [chatId, setChatId] = useState<string | null>(null);
   const [openPost, setOpenPost] = useState<Post | null>(null);
   const openChat = useCallback((id: string) => {
@@ -579,8 +579,9 @@ export default function App() {
             ?
           </button>
           {session ? (
-            <button className="icon-btn icon-btn--me" onClick={() => setShowAccount(true)} aria-label={t('Your account')}>
+            <button className="icon-btn icon-btn--me" onClick={() => setShowAccount(true)} aria-label={social.requestCount ? t('Your account ({n} requests)', { n: social.requestCount }) : t('Your account')}>
               <Avatar profile={profile} size={38} />
+              {social.requestCount > 0 && <b className="icon-btn__badge">{social.requestCount > 9 ? '9+' : social.requestCount}</b>}
             </button>
           ) : (
             <button className="signin-btn" onClick={() => setShowAccount(true)} aria-label={t('Sign in')}>
@@ -666,6 +667,12 @@ export default function App() {
           profile={profile}
           reason={signInReason}
           onProfile={setProfile}
+          social={social}
+          onOpenHub={(tab) => {
+            setShowAccount(false);
+            setHubTab(tab);
+            setHubOpen(true);
+          }}
           onOpenProfile={(id) => {
             setShowAccount(false);
             setProfileId(id);
@@ -692,6 +699,7 @@ export default function App() {
       {hubOpen && (
         <SocialHub
           userId={userId}
+          me={profile}
           social={social}
           tab={hubTab}
           onTab={setHubTab}

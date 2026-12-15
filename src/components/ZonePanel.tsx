@@ -1,6 +1,6 @@
 import { activeLand } from '../lib/land';
 import { useEffect, useState } from 'react';
-import { CATEGORY_COLORS, CATEGORY_ICONS, CATEGORY_LABELS, type Category, type Zone } from '../data/phuketZones';
+import { CATEGORY_ICONS, CATEGORY_LABELS, type Category, type Zone } from '../data/phuketZones';
 import { cityOfZone, spotsInTown, zoneById } from '../data/cities';
 import { distanceKm, type Place } from '../lib/places';
 import { openState } from '../lib/hours';
@@ -131,11 +131,6 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
                 role="tab"
                 aria-selected={c === category}
                 className={`chip ${c === category ? 'is-active' : ''}`}
-                style={
-                  c === category
-                    ? { background: CATEGORY_COLORS[c], borderColor: CATEGORY_COLORS[c] }
-                    : { background: `${CATEGORY_COLORS[c]}14`, borderColor: `${CATEGORY_COLORS[c]}40`, color: CATEGORY_COLORS[c] }
-                }
                 onClick={() => onCategory(c)}
               >
                 {t(CATEGORY_LABELS[c])}
@@ -210,7 +205,7 @@ function ReadyList({ places, zone, onSelectPlace }: { places: Place[]; zone: Zon
           return (
             <li key={p.id}>
               <button className="place-row" onClick={() => onSelectPlace(p)}>
-                <span className="place-row__icon" style={{ background: `${CATEGORY_COLORS[p.category]}1f`, color: CATEGORY_COLORS[p.category] }}>
+                <span className="place-row__icon">
                   {CATEGORY_ICONS[p.category]}
                 </span>
                 <span className="place-row__text">

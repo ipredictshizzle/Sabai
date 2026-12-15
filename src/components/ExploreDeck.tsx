@@ -117,7 +117,7 @@ export function CountryDeck({ countryId, onOpenRegion }: { countryId: string; on
           const cover = regionPhotos(r.id)[0]?.src ?? r.fallbackPhotos[0];
           return (
           <button key={r.id} role="listitem" className={`town-card region-tile ${r.status === 'live' ? 'region-tile--live' : ''}`} onClick={() => onOpenRegion(r)}>
-            <span className="town-card__img" style={cover ? { backgroundImage: `url("${cover}")` } : { background: 'linear-gradient(135deg,#7b5cff,#ff6b9a)' }} />
+            <span className="town-card__img" style={cover ? { backgroundImage: `url("${cover}")` } : { background: 'linear-gradient(135deg,#3b4256,#59607a)' }} />
             <span className="town-card__shade" />
             <span className={`town-card__badge ${r.status === 'live' ? 'town-card__badge--live' : 'town-card__badge--soon'}`}>{r.status === 'live' ? `● ${t('Live now')}` : t('Coming soon')}</span>
             <span className="town-card__text">

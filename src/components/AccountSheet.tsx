@@ -4,6 +4,9 @@ import { getAuthProviders, sendEmailLink, signInWithGoogle, signOut, updateDispl
 import TelegramCard from './TelegramCard';
 import TelegramJoin from './TelegramJoin';
 import { t, useLang } from '../i18n';
+import type { Social } from '../lib/useSocial';
+import type { HubTab } from './SocialHub';
+import { RequestsList } from './Feed';
 
 interface Props {
   session: Session | null;
@@ -11,12 +14,15 @@ interface Props {
   onProfile: (p: Profile) => void;
   onClose: () => void;
   onOpenProfile?: (id: string) => void;
+  /** Open the social hub on a tab (feed, chats, people). */
+  onOpenHub?: (tab: HubTab) => void;
+  social?: Social;
   /** Why we're asking, e.g. "Sign in to join plans". */
   reason?: string | null;
 }
 
 /** Sign in (Google or email link) or, when signed in, your profile. */
-export default function AccountSheet({ session, profile, onProfile, onClose, reason, onOpenProfile }: Props) {
+export default function AccountSheet({ session, profile, onProfile, onClose, reason, onOpenProfile, onOpenHub, social }: Props) {
   useLang();
   return (
     <div className="modal" role="dialog" aria-label={session ? t('Your account') : t('Sign in')} onClick={onClose}>
@@ -24,7 +30,7 @@ export default function AccountSheet({ session, profile, onProfile, onClose, rea
         <button className="card__close" onClick={onClose} aria-label={t('Close')}>
           ×
         </button>
-        {session ? <SignedIn session={session} profile={profile} onProfile={onProfile} onOpenProfile={onOpenProfile} /> : <SignIn reason={reason} />}
+        {session ? <SignedIn session={session} profile={profile} onProfile={onProfile} onOpenProfile={onOpenProfile} onOpenHub={onOpenHub} social={social} /> : <SignIn reason={reason} />}
         <TelegramCard />
         <div className="account__qr">
           <TelegramJoin small label={t('Show Telegram QR code')} />
@@ -122,7 +128,21 @@ function SignIn({ reason }: { reason?: string | null }) {
   );
 }
 
-function SignedIn({ session, profile, onProfile, onOpenProfile }: { session: Session; profile: Profile | null; onProfile: (p: Profile) => void; onOpenProfile?: (id: string) => void }) {
+function SignedIn({
+  session,
+  profile,
+  onProfile,
+  onOpenProfile,
+  onOpenHub,
+  social,
+}: {
+  session: Session;
+  profile: Profile | null;
+  onProfile: (p: Profile) => void;
+  onOpenProfile?: (id: string) => void;
+  onOpenHub?: (tab: HubTab) => void;
+  social?: Social;
+}) {
   useLang();
   const [name, setName] = useState(profile?.display_name ?? '');
   const [saved, setSaved] = useState<'idle' | 'saving' | 'saved' | string>('idle');
@@ -149,9 +169,28 @@ function SignedIn({ session, profile, onProfile, onOpenProfile }: { session: Ses
       <p>{session.user.email}</p>
       {onOpenProfile && (
         <button className="btn btn--sunset" onClick={() => onOpenProfile(session.user.id)}>
-          👤 {t('View & edit my profile')}
+          👤 {t('My profile')}
         </button>
       )}
+      {onOpenHub && (
+        <div className="me-grid">
+          <button onClick={() => onOpenHub('feed')}>
+            <span>🏠</span>
+            {t('Feed')}
+          </button>
+          <button onClick={() => onOpenHub('chats')}>
+            <span>💬</span>
+            {t('Chats')}
+            {social && social.unreadChats > 0 && <b className="dot-badge">{social.unreadChats}</b>}
+          </button>
+          <button onClick={() => onOpenHub('friends')}>
+            <span>👥</span>
+            {t('People')}
+            {social && social.requestCount > 0 && <b className="dot-badge">{social.requestCount}</b>}
+          </button>
+        </div>
+      )}
+      {social && onOpenProfile && <RequestsList userId={session.user.id} social={social} onOpenProfile={onOpenProfile} compact />}
       <form onSubmit={save} className="email-form">
         <label htmlFor="sabai-name">{t('Your name on Sabai')}</label>
         <input id="sabai-name" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
@@ -160,7 +199,6 @@ function SignedIn({ session, profile, onProfile, onOpenProfile }: { session: Ses
         </button>
       </form>
       {saved !== 'idle' && saved !== 'saving' && saved !== 'saved' && <p className="form-error">{saved}</p>}
-      <p className="account__soon">🙌 {t('Post plans, add friends and chat: tap 💬 at the top.')}</p>
       <button className="link-btn" onClick={() => signOut()}>
         {t('Sign out')}
       </button>
