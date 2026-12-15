@@ -107,7 +107,11 @@ export const REGIONS: Region[] = [
     province: 'Chiang Mai',
     pin: [98.98, 18.79],
     photoTitles: ['Wat Phra That Doi Suthep', 'Chiang Mai', 'Wat Chedi Luang'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg/1280px-Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg/1280px-0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/LN-Wat_Chediluang.png/1280px-LN-Wat_Chediluang.png',
+    ],
   },
   ...ABROAD_REGIONS,
 ];

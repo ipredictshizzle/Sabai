@@ -33,6 +33,9 @@ import { getLicensedClinics } from './lib/cannabis';
 import type { Route } from './lib/directions';
 import { landById, landOf } from './data/lands';
 import { localToday, setActiveLand } from './lib/land';
+import SurpriseSheet from './components/SurpriseSheet';
+import { pollMessage, tripMessage } from './lib/tripShare';
+import type { Trip } from './lib/surprise';
 
 const WELCOME_KEY = 'sabai:welcomed';
 const SEEN_EVENTS_KEY = 'sabai:seen-events';
@@ -77,6 +80,9 @@ export default function App() {
   // Social: friends, chats, photos
   const social = useSocial(userId);
   const [hubOpen, setHubOpen] = useState(false);
+  /** Surprise Travels: open (anywhere, or inside one country) or closed. */
+  const [surprise, setSurprise] = useState<{ country?: string } | null>(null);
+  const [share, setShare] = useState<{ body: string; label: string } | null>(null);
   const [hubTab, setHubTab] = useState<HubTab>('chats');
   const [chatId, setChatId] = useState<string | null>(null);
   const [openPost, setOpenPost] = useState<Post | null>(null);
@@ -425,6 +431,44 @@ export default function App() {
     [focusZone],
   );
 
+  const surpriseIdea = useCallback(
+    (id: string, i: Idea) => {
+      setSurprise(null);
+      if (view === 'city' && cityId === id) return pickIdea(i);
+      goCity(id);
+      window.setTimeout(() => pickIdea(i), 2800);
+    },
+    [view, cityId, goCity, pickIdea],
+  );
+
+  const surprisePlace = useCallback(
+    (id: string, p: Place) => {
+      setSurprise(null);
+      if (!(view === 'city' && cityId === id)) goCity(id);
+      window.setTimeout(
+        () => {
+          setPlace(p);
+          mapApi.current?.flyTo([p.lng, p.lat], 16);
+        },
+        view === 'city' && cityId === id ? 0 : 2800,
+      );
+    },
+    [view, cityId, goCity],
+  );
+
+  const shareTrips = useCallback(
+    (trips: Trip[]) => {
+      if (!trips.length) return;
+      if (!userId) return needSignIn('Sign in to send trips to your friends and groups.');
+      setShare(trips.length > 1 ? { body: pollMessage(trips), label: 'group vote' } : { body: tripMessage(trips[0]), label: 'surprise trip' });
+      setSurprise(null);
+      setHubTab('chats');
+      setChatId(null);
+      setHubOpen(true);
+    },
+    [userId, needSignIn],
+  );
+
   const onRoute = useCallback((r: Route | null) => mapApi.current?.showRoute(r?.geometry ?? null), []);
 
   return (
@@ -523,6 +567,31 @@ export default function App() {
       {!showWelcome && view === 'world' && !country && <WorldDeck onOpen={openCountry} />}
       {view === 'world' && country && <CountryCard key={country.id} country={country} onEnter={() => enterCountry(country.id)} onClose={() => setCountry(null)} />}
       {!showWelcome && view === 'country' && !region && <CountryDeck countryId={landId} onOpenRegion={setRegion} />}
+      {!showWelcome && !surprise && ((view === 'world' && !country) || (view === 'country' && !region)) && (
+        <button className={`surprise-fab ${view === 'country' ? 'surprise-fab--country' : ''}`} onClick={() => setSurprise(view === 'country' ? { country: landId } : {})}>
+          <span className="surprise-fab__dice" aria-hidden>
+            🎲
+          </span>
+          <span>
+            <strong>{view === 'country' ? `Surprise me in ${land.name}` : 'Surprise Travels'}</strong>
+            <small>{view === 'country' ? 'A random city and a trip, planned for you' : 'A random trip anywhere, planned for you'}</small>
+          </span>
+        </button>
+      )}
+      {surprise && (
+        <SurpriseSheet
+          key={surprise.country ?? 'world'}
+          country={surprise.country}
+          onClose={() => setSurprise(null)}
+          onGo={(id) => {
+            setSurprise(null);
+            goCity(id);
+          }}
+          onOpenIdea={surpriseIdea}
+          onOpenPlace={surprisePlace}
+          onShare={shareTrips}
+        />
+      )}
       {toast && !showWelcome && (
         <EventToast
           key={toast.id}
@@ -578,9 +647,17 @@ export default function App() {
           onChat={setChatId}
           onOpenProfile={setProfileId}
           onNeedSignIn={needSignIn}
+          share={share}
+          onShared={() => setShare(null)}
+          onOpenCity={(id) => {
+            setHubOpen(false);
+            setChatId(null);
+            goCity(id);
+          }}
           onClose={() => {
             setHubOpen(false);
             setChatId(null);
+            setShare(null);
           }}
         />
       )}

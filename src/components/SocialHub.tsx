@@ -24,6 +24,8 @@ import { Avatar } from './AccountSheet';
 import TelegramJoin from './TelegramJoin';
 import { TELEGRAM_URL, reportUrl } from '../config/contact';
 import { LANDS, landById } from '../data/lands';
+import { TripBubble, PollBubble, SurpriseComposer, collectVotes } from './TripChat';
+import { parseMessage } from '../lib/tripShare';
 
 export type HubTab = 'chats' | 'friends' | 'photos';
 
@@ -38,14 +40,33 @@ interface Props {
   onOpenProfile: (id: string) => void;
   onNeedSignIn: (reason: string) => void;
   onClose: () => void;
+  /** A trip or vote waiting to be sent: the next chat you pick gets it. */
+  share?: { body: string; label: string } | null;
+  onShared?: () => void;
+  /** Open a city on the map (from a trip card). */
+  onOpenCity?: (cityId: string) => void;
 }
 
 /** Sabai's social side: chats (friends, groups, public country chat), friends and photos. */
-export default function SocialHub({ userId, social, tab, onTab, chatId, onChat, onOpenProfile, onNeedSignIn, onClose }: Props) {
+export default function SocialHub({ userId, social, tab, onTab, chatId, onChat, onOpenProfile, onNeedSignIn, onClose, share, onShared, onOpenCity }: Props) {
+  const [shareError, setShareError] = useState<string | null>(null);
+  // With something to share, opening a chat sends it there first.
+  const openChat = async (id: string | null) => {
+    if (id && share) {
+      try {
+        await sendMessage(id, share.body);
+        onShared?.();
+      } catch (e) {
+        setShareError((e as Error).message);
+        return;
+      }
+    }
+    onChat(id);
+  };
   return (
     <div className="hub" role="dialog" aria-label="Social">
       {chatId && userId ? (
-        <ChatView key={chatId} chatId={chatId} userId={userId} social={social} onBack={() => onChat(null)} onOpenProfile={onOpenProfile} />
+        <ChatView key={chatId} chatId={chatId} userId={userId} social={social} onBack={() => onChat(null)} onOpenProfile={onOpenProfile} onOpenCity={onOpenCity} />
       ) : (
         <>
           <header className="hub__head">
@@ -79,7 +100,20 @@ export default function SocialHub({ userId, social, tab, onTab, chatId, onChat, 
                 <TelegramJoin />
               </div>
             ) : tab === 'chats' ? (
-              <ChatsTab userId={userId} social={social} onChat={onChat} onFriends={() => onTab('friends')} />
+              <>
+                {share && (
+                  <div className="share-banner">
+                    <span>
+                      📤 Pick a chat to send your <strong>{share.label}</strong> to, or make a new group.
+                    </span>
+                    <button className="mini-btn" onClick={onShared}>
+                      Cancel
+                    </button>
+                  </div>
+                )}
+                {shareError && <p className="form-error">{shareError}</p>}
+                <ChatsTab userId={userId} social={social} onChat={openChat} onFriends={() => onTab('friends')} />
+              </>
             ) : (
               <FriendsTab userId={userId} social={social} onOpenProfile={onOpenProfile} onChat={onChat} />
             )}
@@ -171,7 +205,7 @@ function ChatRow({ chat, userId, onOpen }: { chat: ChatSummary; userId: string; 
             {chat.kind === 'group' && '👥 '}
             {title}
           </strong>
-          <small>{chat.last_body ? `${sender}${chat.last_body}` : 'Say hi 👋'}</small>
+          <small>{chat.last_body ? `${sender}${parseMessage(chat.last_body).text}` : 'Say hi 👋'}</small>
         </span>
         <span className="chat-row__meta">
           {chat.last_body && <small>{timeLabel(chat.last_message_at)}</small>}
@@ -234,7 +268,7 @@ function NewGroup({ social, onCancel, onCreated }: { social: Social; onCancel: (
   );
 }
 
-function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: string; userId: string; social: Social; onBack: () => void; onOpenProfile: (id: string) => void }) {
+function ChatView({ chatId, userId, social, onBack, onOpenProfile, onOpenCity }: { chatId: string; userId: string; social: Social; onBack: () => void; onOpenProfile: (id: string) => void; onOpenCity?: (cityId: string) => void }) {
   const [conv, setConv] = useState<Awaited<ReturnType<typeof fetchConversation>> | null>(null);
   const [convError, setConvError] = useState<string | null>(null);
   const { messages, status, hasMore, loadOlder, addLocal, removeLocal } = useMessages(chatId);
@@ -298,6 +332,16 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: s
   }
 
   const blocked = new Set(social.blocked);
+  const votes = collectVotes(messages.filter((m) => !blocked.has(m.sender_id)));
+  async function post(body: string) {
+    setError(null);
+    try {
+      atBottom.current = true;
+      addLocal(await sendMessage(chatId, body));
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
   const isCountry = conv?.kind === 'country';
   const chatLand = landById(conv?.country_id);
   const inLand = chatLand.id === 'uk' ? 'the UK' : chatLand.name;
@@ -384,9 +428,10 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: s
         {status === 'loading' && <p className="chat__empty">Loading…</p>}
         {status === 'ready' && messages.length === 0 && <p className="chat__empty">No messages yet. Say hi 👋</p>}
         {messages
-          .filter((m) => !blocked.has(m.sender_id))
+          .filter((m) => !blocked.has(m.sender_id) && parseMessage(m.body).kind !== 'vote')
           .map((m, i, all) => {
             const mine = m.sender_id === userId;
+            const parsed = parseMessage(m.body);
             const p = people.current.get(m.sender_id) ?? null;
             const showName = !mine && conv?.kind !== 'dm' && all[i - 1]?.sender_id !== m.sender_id;
             return (
@@ -402,7 +447,13 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: s
                       {p?.display_name ?? '…'}
                     </button>
                   )}
-                  <span className="msg__body">{m.body}</span>
+                  {parsed.kind === 'trip' ? (
+                    <TripBubble trip={parsed.trip} onOpenCity={onOpenCity} />
+                  ) : parsed.kind === 'poll' ? (
+                    <PollBubble poll={parsed.poll} votes={votes.get(parsed.poll.id)} me={userId} people={people.current} onVote={post} onOpenCity={onOpenCity} />
+                  ) : (
+                    <span className="msg__body">{m.body}</span>
+                  )}
                   <small className="msg__time">{timeLabel(m.created_at)}</small>
                   {mine && picked === m.id && (
                     <button
@@ -422,6 +473,7 @@ function ChatView({ chatId, userId, social, onBack, onOpenProfile }: { chatId: s
       </div>
 
       <form className="chat__composer" onSubmit={send}>
+        {!isCountry && <SurpriseComposer onPost={post} />}
         <textarea
           rows={1}
           maxLength={1000}

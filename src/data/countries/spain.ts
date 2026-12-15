@@ -333,7 +333,11 @@ export const SPAIN_REGIONS: Region[] = [
     pinAnchor: 'left',
     camera: { center: [-5.991, 37.387], zoom: 12.1, pitch: 55, bearing: -10 },
     photoTitles: ['Plaza de España (Seville)', 'Alcázar of Seville', 'Seville Cathedral', 'Metropol Parasol', 'Seville'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg/1280px-Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sevilla-2-2_%2848040287512%29-edit.jpg/1280px-Sevilla-2-2_%2848040287512%29-edit.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Sevilla_Cathedral_-_Southeast.jpg/1280px-Sevilla_Cathedral_-_Southeast.jpg',
+    ],
   },
 ];
 
