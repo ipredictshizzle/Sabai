@@ -93,7 +93,7 @@ const XIAN_IDEAS: Idea[] = [
   { id: 'xa-i-yongxingfang', emoji: '🍢', name: 'Food lanes of Yongxingfang', what: 'food', zone: 'xa-yongxingfang-lanes', category: 'food', price: [20, 60], note: 'About ¥20–60. Snacks from all over Shaanxi; try the rice wine you drink, then smash the bowl.' },
   { id: 'xa-i-daming', emoji: '🏯', name: 'Daming Palace park', what: 'museums', zone: 'xa-daming-park', category: 'temples', price: [0, 60], note: 'The huge park is free to walk round; the museum and some sights inside cost extra.' },
   { id: 'xa-i-huaqing', emoji: '♨️', name: 'Huaqing Palace hot springs', what: 'temples', zone: 'xa-huaqing', category: 'temples', price: [120, 120], note: 'About ¥120. Tang-dynasty imperial baths at the foot of Mount Li, easy to combine with the Terracotta Army.' },
-  { id: 'xa-i-huashan', emoji: '🏔️', name: 'Hike Mount Hua', what: 'hiking', zone: 'xa-huashan', category: 'viewpoints', price: [160, 400], note: 'Entry about ¥160 (less in winter), cable cars about ¥80–150 each way. About two hours by high-speed train to Huashan North. The cliff-side plank walk is optional and costs extra.' },
+  { id: 'xa-i-huashan', emoji: '🏔️', name: 'Hike Mount Hua', what: 'hiking', zone: 'xa-lintong', category: 'viewpoints', price: [160, 400], note: 'Entry about ¥160 (less in winter), cable cars about ¥80–150 each way. Mount Hua is about two hours east of Xi’an by high-speed train, to Huashan North. The cliff-side plank walk is optional and costs extra.' },
 ];
 
 const CHENGDU_IDEAS: Idea[] = [
@@ -117,7 +117,7 @@ const CHENGDU_IDEAS: Idea[] = [
   { id: 'cd-i-dongjiao', emoji: '🎸', name: 'Live music at Eastern Suburb Memory', what: 'party', zone: 'cd-dongjiao', category: 'nightlife', price: [0, 150], note: 'Free to walk round this old factory turned music and art park; gig tickets vary.' },
   { id: 'cd-i-bike', emoji: '🚲', name: 'Shared bike along the Jin River', what: 'bike', zone: 'cd-jiuyanqiao', category: 'rentals', price: [2, 5], per: 'a ride', note: 'A few yuan a ride; unlock shared bikes in Alipay or WeChat. Flat riverside paths, best in the evening.' },
   { id: 'cd-i-foot-massage', emoji: '💆', name: 'Sichuan foot massage', what: 'chill', zone: 'cd-chunxi', category: 'activities', price: [120, 250], note: 'About ¥120–250 for an hour or more; Chengdu is known for its relaxed massage parlours.' },
-  { id: 'cd-i-leshan', emoji: '🗿', name: 'Leshan Giant Buddha day trip', what: 'trips', zone: 'cd-leshan', category: 'temples', price: [80, 200], note: 'About ¥80 to enter, plus a boat trip for the full view from the river. About an hour by high-speed train, then a bus or taxi. The cliff stairs can mean hours of queueing at weekends.' },
+  { id: 'cd-i-leshan', emoji: '🗿', name: 'Leshan Giant Buddha day trip', what: 'trips', zone: 'cd-chunxi', category: 'temples', price: [80, 200], note: 'About ¥80 to enter, plus a boat trip for the full view from the river. Leshan is about an hour south by high-speed train, then a bus or taxi. The cliff stairs can mean hours of queueing at weekends.' },
   { id: 'cd-i-dujiangyan', emoji: '💧', name: 'Dujiangyan irrigation system', what: 'trips', zone: 'cd-dujiangyan-irrigation', category: 'temples', price: [80, 80], note: 'About ¥80. Waterworks over 2,000 years old and still in use; about an hour from Chengdu by train.' },
   { id: 'cd-i-qingcheng', emoji: '🥾', name: 'Hike Mount Qingcheng', what: 'hiking', zone: 'cd-qingcheng-mountain', category: 'viewpoints', price: [80, 150], note: 'About ¥80 for the front mountain, plus a cable car if you want one. Taoist temples on misty forest paths; easy to combine with Dujiangyan.' },
   { id: 'cd-i-sanxingdui', emoji: '🎭', name: 'Sanxingdui Museum', what: 'museums', zone: 'cd-sanxingdui', category: 'temples', price: [70, 80], note: 'About ¥70–80. Huge bronze masks and figures more than 3,000 years old, in a new hall opened in 2023. About an hour from Chengdu.' },
@@ -171,7 +171,7 @@ export const CHINA_CITIES: City[] = [
       { label: '🔔 Bell & Drum Towers', town: 'xa-old-city', category: 'temples' },
       { label: '🛕 Pagodas', town: 'xa-qujiang', category: 'temples' },
       { label: '🏮 Tang nights', town: 'xa-qujiang', category: 'activities' },
-      { label: '🏔️ Mount Hua', town: 'xa-huashan', category: 'viewpoints' },
+      { label: '🏛️ Museums', town: 'xa-qujiang', category: 'temples' },
       { label: '🚲 Bike the wall', town: 'xa-city-wall', category: 'rentals' },
     ],
   },
@@ -188,7 +188,7 @@ export const CHINA_CITIES: City[] = [
       { label: '🛕 Temples', town: 'cd-wenshu', category: 'temples' },
       { label: '🎭 Sichuan opera', town: 'cd-dufu', category: 'activities' },
       { label: '🍻 Riverside bars', town: 'cd-jiuyanqiao', category: 'nightlife' },
-      { label: '🗿 Giant Buddha', town: 'cd-leshan', category: 'temples' },
+      { label: '🛍️ Shopping', town: 'cd-chunxi', category: 'activities' },
       { label: '⛰️ Mountains', town: 'cd-dujiangyan', category: 'viewpoints' },
     ],
   },
@@ -206,7 +206,11 @@ export const CHINA_REGIONS: Region[] = [
     pinAnchor: 'bottom',
     camera: { center: [116.4, 39.93], zoom: 11.2, pitch: 55, bearing: -10 },
     photoTitles: ['Forbidden City', 'Temple of Heaven', 'Great Wall of China', 'Summer Palace', 'Beihai Park'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Temple_of_Heaven_20160323_01.jpg/960px-Temple_of_Heaven_20160323_01.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Forbidden_City_-_View_from_Coal_Hill.jpg/960px-The_Forbidden_City_-_View_from_Coal_Hill.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Longevity_Hill_of_the_Summer_Palace.jpg/960px-Longevity_Hill_of_the_Summer_Palace.jpg',
+    ],
   },
   {
     id: 'shanghai',
@@ -219,7 +223,11 @@ export const CHINA_REGIONS: Region[] = [
     pinAnchor: 'top',
     camera: { center: [121.475, 31.222], zoom: 11.8, pitch: 55, bearing: -10 },
     photoTitles: ['The Bund', 'Lujiazui', 'Yu Garden', 'Shanghai Tower', 'Nanjing Road'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Pudong_Shanghai_November_2017_panorama.jpg/960px-Pudong_Shanghai_November_2017_panorama.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Bund_2.jpg/960px-The_Bund_2.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shanghai_-_Yu_Garden_-_0035.jpg/960px-Shanghai_-_Yu_Garden_-_0035.jpg',
+    ],
   },
   {
     id: 'xian',
@@ -232,7 +240,11 @@ export const CHINA_REGIONS: Region[] = [
     pinAnchor: 'top',
     camera: { center: [108.952, 34.246], zoom: 12.0, pitch: 55, bearing: -10 },
     photoTitles: ['Terracotta Army', 'Fortifications of Xi’an', 'Bell Tower of Xi’an', 'Giant Wild Goose Pagoda'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Giant_Wild_Goose_Pagoda.jpg/960px-Giant_Wild_Goose_Pagoda.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Xi%27an_Bell_Tower_2024.10.jpg/960px-Xi%27an_Bell_Tower_2024.10.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg',
+    ],
   },
   {
     id: 'chengdu',
@@ -244,8 +256,12 @@ export const CHINA_REGIONS: Region[] = [
     pin: [104.063, 30.66],
     pinAnchor: 'bottom',
     camera: { center: [104.068, 30.664], zoom: 12.0, pitch: 55, bearing: -10 },
-    photoTitles: ['Chengdu Research Base of Giant Panda Breeding', 'Kuanzhai Alley', 'Jinli', 'Leshan Giant Buddha'],
-    fallbackPhotos: [],
+    photoTitles: ['Chengdu Research Base of Giant Panda Breeding', 'Kuanzhai Alley', 'Jinli', 'Du Fu Thatched Cottage'],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Temple_of_Marquis_Wu%2C_Chengdu%2C_Oct-2019_05.jpg/960px-Temple_of_Marquis_Wu%2C_Chengdu%2C_Oct-2019_05.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Dacisi_Temple_in_chengdu.jpg/960px-Dacisi_Temple_in_chengdu.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Du_Fu_cao_tang.jpg/960px-Du_Fu_cao_tang.jpg',
+    ],
   },
 ];
 
