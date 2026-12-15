@@ -330,3 +330,6 @@ create trigger profiles_went_public after update of is_private on public.profile
 -------------------------------------------------------------------------------
 alter publication supabase_realtime add table public.friend_requests;
 alter publication supabase_realtime add table public.follows;
+
+-- Profiles use column-level SELECT grants (friend codes stay private), so the new column needs its own grant.
+grant select (is_private) on public.profiles to anon, authenticated;
