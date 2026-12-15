@@ -6,7 +6,7 @@ interface Props {
 }
 
 const STEPS = [
-  { icon: '🌍', title: 'Pick a country', text: 'Spin the globe and tap a glowing country, then pick a place: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Kraków, Dubai, LA and more.' },
+  { icon: '🌍', title: 'Pick a country', text: 'Spin the globe and tap a glowing country, then pick a place: Phuket, Bangkok, London, Amsterdam, Barcelona, Paris, Berlin, Kraków, Moscow, Dubai, LA and more.' },
   { icon: '🏝️', title: 'Choose a town', text: 'Chiang Mai for temples, Krabi for islands, Edinburgh for castles, Venice for canals, Santorini for sunsets…' },
   { icon: '📍', title: 'Find things to do', text: 'Food, bars, gyms, beaches and viewpoints, with photos, opening hours and directions.' },
   { icon: '🙌', title: 'Meet people', text: 'See who’s going out tonight, join plans or post your own.' },

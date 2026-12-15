@@ -17,6 +17,8 @@ export interface Country {
   money: string;
   language: string;
   knownFor: string;
+  /** Practical things to sort out before you go (apps, payments, entry rules), shown on the country card. */
+  goodToKnow?: string[];
 }
 
 export const COUNTRIES: Country[] = [
@@ -43,10 +45,12 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Big cities, national parks, theme parks and road trips',
   },
   {
-    id: 'japan', name: 'Japan', flag: '🇯🇵', at: [138.5, 36.5], tier: 1,
-    topPlaces: ['Tokyo', 'Kyoto', 'Osaka', 'Hiroshima', 'Hokkaido'],
+    id: 'japan', name: 'Japan', flag: '🇯🇵', at: [138.5, 36.5], tier: 1, live: true,
+    topPlaces: ['Tokyo', 'Kyoto', 'Osaka', 'Nara', 'Hiroshima'],
     mustSee: ['Mount Fuji', 'Fushimi Inari shrine', 'Shibuya Crossing', 'Nara’s deer park'],
-    bestTime: 'March – May (cherry blossom), October – November', money: 'Japanese yen (¥)', language: 'Japanese',
+    bestTime: 'Late March – May (cherry blossom), October – November',
+    money: 'Japanese yen (¥). Cards are widely taken, but carry cash for small places; 7-Eleven ATMs take foreign cards. No tipping.',
+    language: 'Japanese. Train signs are in English too; Google Maps is great for routes, and an IC card (Suica or ICOCA, also on your phone) pays fares.',
     knownFor: 'Sushi and ramen, bullet trains, temples and anime',
   },
   {
@@ -134,11 +138,18 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Mountains, lakes, wildlife and friendly cities',
   },
   {
-    id: 'china', name: 'China', flag: '🇨🇳', at: [104.0, 35.0], tier: 2,
+    id: 'china', name: 'China', flag: '🇨🇳', at: [104.0, 35.0], tier: 2, live: true,
     topPlaces: ['Beijing', 'Shanghai', 'Xi’an', 'Chengdu', 'Guilin'],
-    mustSee: ['Great Wall', 'Forbidden City', 'Terracotta Army', 'Li River, Guilin'],
-    bestTime: 'April – May, September – October', money: 'Renminbi (¥)', language: 'Mandarin',
-    knownFor: 'Ancient history, huge cities and regional food',
+    mustSee: ['Great Wall', 'Forbidden City', 'Terracotta Army', 'Giant pandas in Chengdu'],
+    bestTime: 'April – May, September – October', money: 'Renminbi yuan (¥, CNY)', language: 'Mandarin',
+    knownFor: 'Ancient history, huge cities, high-speed trains and regional food',
+    goodToKnow: [
+      'Google, WhatsApp, Instagram, Telegram and most Western apps don’t work in China without a roaming eSIM or a VPN. That includes Sabai’s Telegram groups, so set one up before you fly.',
+      'Pay by phone: Alipay and WeChat Pay now accept foreign cards. Install them and add your card before you arrive; cash is accepted but many stalls prefer phone payment.',
+      'Visa-free entry and transit rules have changed often and depend on your nationality. Check the current rules for your passport before you book.',
+      'Use Amap or Baidu Maps to get around (Google Maps is unreliable there), and DiDi instead of Uber; both work in English.',
+      'Carry your passport: you need it for trains, hotels and most sights. Many big sights, such as the Forbidden City, need real-name tickets booked days in advance.',
+    ],
   },
   {
     id: 'indonesia', name: 'Indonesia', flag: '🇮🇩', at: [115.2, -8.4], tier: 2,
@@ -231,6 +242,22 @@ export const COUNTRIES: Country[] = [
     mustSee: ['Angkor Wat', 'Royal Palace, Phnom Penh', 'Koh Rong beaches', 'Tonlé Sap floating villages'],
     bestTime: 'November – March', money: 'Cambodian riel (US dollars widely used)', language: 'Khmer',
     knownFor: 'Angkor temples, history and islands',
+  },
+  {
+    id: 'russia', name: 'Russia', flag: '🇷🇺', at: [45.0, 57.0], tier: 1, pinAnchor: 'left', live: true,
+    topPlaces: ['Moscow', 'St Petersburg', 'Sochi', 'Kazan', 'Lake Baikal'],
+    mustSee: ['Red Square & the Kremlin', 'The Hermitage', 'Moscow’s metro stations', 'Peterhof fountains'],
+    bestTime: 'May – September (White Nights in June); December – March for snow and skiing',
+    money: 'Russian rouble (₽). Foreign Visa and Mastercard cards don’t work: bring cash (euros or dollars) to exchange.',
+    language: 'Russian (signs in Moscow’s metro are also in English; little English elsewhere)',
+    knownFor: 'Palaces and onion domes, ballet, grand metro stations and the White Nights',
+    goodToKnow: [
+      'Most nationalities need a visa. Many can apply online for Russia’s unified e-visa (stays of up to 16 days); check the rules for your passport well before you book.',
+      'Visa and Mastercard cards issued abroad don’t work in Russia, in shops or at ATMs. Bring enough cash in euros or US dollars and change it at banks or exchange offices.',
+      'Locals pay with Russian bank cards on the Mir payment system or by QR code from a Russian bank app; both need a Russian bank account, so plan to pay cash.',
+      'Yandex Go is the taxi app to use instead of Uber, and Yandex Maps works best for directions and public transport.',
+      'The Moscow and St Petersburg metros are fast, cheap and beautiful. Buy a Troika card (Moscow) or Podorozhnik card (St Petersburg) with cash at the ticket windows.',
+    ],
   },
 ];
 

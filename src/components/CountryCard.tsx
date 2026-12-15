@@ -101,6 +101,18 @@ export default function CountryCard({ country: c, onEnter, onClose }: { country:
             <dt>🗣️ {t('Language')}</dt>
             <dd>{c.language}</dd>
           </div>
+          {c.goodToKnow?.length ? (
+            <div className="facts-grid__notes">
+              <dt>ℹ️ {t('Good to know')}</dt>
+              <dd>
+                <ul>
+                  {c.goodToKnow.map((g) => (
+                    <li key={g}>{g}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ) : null}
         </dl>
       </div>
     </div>

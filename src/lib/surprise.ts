@@ -36,11 +36,11 @@ export const VIBES: { id: Vibe; label: string; whats: WhatId[] }[] = [
 export const DEFAULT_SURPRISE: SurpriseFilters = { climate: 'any', vibes: [], days: 2, budget: 'any' };
 
 /** Rough feel of the weather most of the year. */
-const HOT = new Set(['phuket', 'samui', 'bangkok', 'pattaya', 'chiangmai', 'krabi', 'dubai', 'la', 'seville', 'malaga', 'ibiza', 'barcelona', 'madrid', 'nice', 'rome', 'naples']);
+const HOT = new Set(['phuket', 'samui', 'bangkok', 'pattaya', 'chiangmai', 'krabi', 'dubai', 'la', 'miami', 'orlando', 'vegas', 'seville', 'malaga', 'ibiza', 'barcelona', 'madrid', 'nice', 'rome', 'naples']);
 /** Cheap to visit for most travellers. */
 const BUDGET = new Set(['thailand', 'poland']);
 /** Places people go to splash out. */
-const TREAT = new Set(['dubai', 'ibiza', 'nice', 'la', 'london', 'paris', 'amsterdam', 'munich', 'venice', 'naples']);
+const TREAT = new Set(['dubai', 'ibiza', 'nice', 'la', 'nyc', 'vegas', 'miami', 'london', 'paris', 'amsterdam', 'munich', 'venice', 'naples']);
 
 /** Ideas that are never part of a random trip. */
 const SKIP: WhatId[] = ['cannabis', 'events'];

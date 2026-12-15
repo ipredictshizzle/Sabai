@@ -1,0 +1,44 @@
+// Shanghai: neighbourhoods (level 1) and spots (level 2). Coordinates checked against Mapbox search
+// and Wikipedia (WGS84, the same datum as the map; Chinese map apps use a shifted datum).
+// Cannabis: illegal in China with severe penalties, so nothing is listed here.
+
+import { CITY_NO_BEACH, type Zone } from '../phuketZones';
+
+export const SHANGHAI_TOWNS: Zone[] = [
+  { id: 'sh-bund', level: 'town', name: 'The Bund', emoji: '🌃', vibes: ['Skyline', 'Old banks', 'River'], blurb: 'The riverside promenade of 1920s banks and hotels, facing the Pudong skyline, with Nanjing Road’s neon running inland.', center: [121.4855, 31.24], radiusKm: 0.8, wiki: ['The Bund', 'Nanjing Road'], categories: CITY_NO_BEACH, pinAnchor: 'left' },
+  { id: 'sh-lujiazui', level: 'town', name: 'Lujiazui', emoji: '🏙️', vibes: ['Skyscrapers', 'Observation decks', 'Night views'], blurb: 'The forest of towers across the river: the Shanghai Tower, the Oriental Pearl and the elevated circular walkway between them.', center: [121.5, 31.237], radiusKm: 0.9, wiki: ['Lujiazui', 'Shanghai Tower'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
+  { id: 'sh-old-city', level: 'town', name: 'Old City & Yu Garden', emoji: '🏯', vibes: ['Classical garden', 'Dumplings', 'Bazaar'], blurb: 'The old walled town: the Ming-dynasty Yu Garden, the City God Temple and a busy bazaar of snacks and souvenirs.', center: [121.4875, 31.228], radiusKm: 0.6, wiki: ['Yu Garden', 'City God Temple of Shanghai'], categories: CITY_NO_BEACH, pinAnchor: 'bottom' },
+  { id: 'sh-peoples-square', level: 'town', name: 'People’s Square', emoji: '🏛️', vibes: ['Museums', 'Park', 'Central'], blurb: 'The city’s central square and park, home of the Shanghai Museum, with soup-dumpling shops in the streets around.', center: [121.472, 31.232], radiusKm: 0.7, wiki: ['People’s Square', 'Shanghai Museum'], categories: CITY_NO_BEACH, pinAnchor: 'top' },
+  { id: 'sh-french-concession', level: 'town', name: 'Former French Concession', emoji: '🌳', vibes: ['Plane trees', 'Cocktails', 'Old villas'], blurb: 'Leafy streets of old villas and shikumen lane houses, with Xintiandi, Tianzifang and the city’s best cafés and cocktail bars.', center: [121.452, 31.213], radiusKm: 1.9, wiki: ['Shanghai French Concession', 'Xintiandi'], categories: CITY_NO_BEACH, pinAnchor: 'bottom' },
+  { id: 'sh-jingan', level: 'town', name: 'Jing’an', emoji: '🛕', vibes: ['Temple', 'Shopping', 'Shows'], blurb: 'Smart shopping streets around the golden Jing’an Temple; Shanghai Circus World and Suzhou Creek are further north.', center: [121.445, 31.226], radiusKm: 0.8, wiki: ['Jing’an Temple', 'Jing’an District'], categories: CITY_NO_BEACH, pinAnchor: 'left' },
+  { id: 'sh-west-bund', level: 'town', name: 'West Bund', emoji: '🖼️', vibes: ['Art museums', 'Riverside', 'Skate park'], blurb: 'Old wharves and factories on the Huangpu turned into art museums and a long riverside park for walking and cycling.', center: [121.46, 31.18], radiusKm: 1.2, wiki: ['West Bund'], categories: CITY_NO_BEACH, pinAnchor: 'left' },
+  { id: 'sh-zhujiajiao', level: 'town', name: 'Zhujiajiao Water Town', emoji: '🛶', vibes: ['Canals', 'Stone bridges', 'Day trip'], blurb: 'An old canal town of stone bridges and boats about an hour west on metro Line 17.', center: [121.0518, 31.1116], radiusKm: 1.0, wiki: ['Zhujiajiao'], categories: ['activities', 'food', 'viewpoints', 'temples'], pinAnchor: 'left' },
+  { id: 'sh-disney', level: 'town', name: 'Shanghai Disney Resort', emoji: '🏰', vibes: ['Theme park', 'Rides', 'Fireworks'], blurb: 'Shanghai Disneyland and Disneytown in Pudong, at the end of metro Line 11.', center: [121.657, 31.144], radiusKm: 1.5, wiki: ['Shanghai Disneyland'], categories: ['activities', 'food'], pinAnchor: 'right' },
+];
+
+export const SHANGHAI_SPOTS: Zone[] = [
+  // The Bund
+  { id: 'sh-bund-promenade', level: 'spot', townId: 'sh-bund', name: 'Bund promenade', blurb: 'The raised riverside walk along the Bund, with the best view of Pudong’s towers. Busiest and best at dusk.', center: [121.4861, 31.238], radiusKm: 0.5, wiki: ['The Bund'], categories: ['viewpoints', 'activities', 'nightlife'] },
+  { id: 'sh-nanjing-road', level: 'spot', townId: 'sh-bund', name: 'Nanjing Road', blurb: 'China’s most famous shopping street: a pedestrian strip of neon and department stores from People’s Square to the Bund.', center: [121.48, 31.239], radiusKm: 0.4, wiki: ['Nanjing Road'], categories: ['activities', 'food'] },
+  { id: 'sh-garden-bridge', level: 'spot', townId: 'sh-bund', name: 'Waibaidu Bridge', blurb: 'The 1907 steel bridge over Suzhou Creek at the north end of the Bund, a favourite for wedding photos.', center: [121.4855, 31.2452], radiusKm: 0.15, wiki: ['Waibaidu Bridge'], categories: ['viewpoints', 'temples'] },
+  // Lujiazui
+  { id: 'sh-shanghai-tower', level: 'spot', townId: 'sh-lujiazui', name: 'Shanghai Tower', blurb: 'China’s tallest building, 632 m and twisting. The observation deck on the 118th floor is reached by one of the world’s fastest lifts.', center: [121.501, 31.2355], radiusKm: 0.2, wiki: ['Shanghai Tower'], categories: ['viewpoints', 'activities'] },
+  { id: 'sh-oriental-pearl', level: 'spot', townId: 'sh-lujiazui', name: 'Oriental Pearl Tower', blurb: 'The pink-baubled TV tower that defined the skyline in the 1990s, with a glass-floored viewing deck.', center: [121.4947, 31.2417], radiusKm: 0.2, wiki: ['Oriental Pearl Tower'], categories: ['viewpoints', 'activities'] },
+  // Old City & Yu Garden
+  { id: 'sh-yu-garden', level: 'spot', townId: 'sh-old-city', name: 'Yu Garden', blurb: 'A 16th-century classical garden of rockeries, ponds and pavilions, wrapped in a crowded bazaar with the zigzag bridge and teahouse.', center: [121.4875, 31.2292], radiusKm: 0.25, wiki: ['Yu Garden'], categories: ['temples', 'food', 'activities'] },
+  // People's Square
+  { id: 'sh-shanghai-museum', level: 'spot', townId: 'sh-peoples-square', name: 'Shanghai Museum', blurb: 'Bronzes, ceramics, calligraphy and jade in a building shaped like an ancient cooking pot. Free with a timed booking.', center: [121.4706, 31.2303], radiusKm: 0.2, wiki: ['Shanghai Museum'], categories: ['temples', 'activities'] },
+  { id: 'sh-peoples-park', level: 'spot', townId: 'sh-peoples-square', name: 'People’s Park', blurb: 'Green space in the middle of the city, famous for its weekend “marriage market”, where parents advertise their children.', center: [121.4678, 31.2339], radiusKm: 0.25, wiki: ['People’s Park (Shanghai)'], categories: ['viewpoints', 'activities'] },
+  // Former French Concession
+  { id: 'sh-wukang', level: 'spot', townId: 'sh-french-concession', name: 'Wukang Mansion & Wukang Road', blurb: 'The ship-shaped 1924 apartment block at the start of Wukang Road, a quiet street of old villas and cafés.', center: [121.4336, 31.2063], radiusKm: 0.3, wiki: ['Wukang Mansion', 'Wukang Road'], categories: ['viewpoints', 'food', 'rentals'] },
+  { id: 'sh-tianzifang', level: 'spot', townId: 'sh-french-concession', name: 'Tianzifang', blurb: 'A maze of old lane houses off Taikang Road, packed with small shops, cafés and bars.', center: [121.4635, 31.21], radiusKm: 0.2, wiki: ['Tianzifang'], categories: ['activities', 'food', 'nightlife'] },
+  { id: 'sh-xintiandi', level: 'spot', townId: 'sh-french-concession', name: 'Xintiandi', blurb: 'Restored shikumen houses turned into restaurants, terraces and bars: polished and pricey, lively at night.', center: [121.4703, 31.2205], radiusKm: 0.3, wiki: ['Xintiandi'], categories: ['nightlife', 'food', 'activities'] },
+  { id: 'sh-fuxing-park', level: 'spot', townId: 'sh-french-concession', name: 'Fuxing Park', blurb: 'A French-style park where locals dance, sing, play cards and do tai chi from early morning.', center: [121.4642, 31.219], radiusKm: 0.2, wiki: ['Fuxing Park'], categories: ['viewpoints', 'fitness'] },
+  // Jing'an
+  { id: 'sh-jingan-temple', level: 'spot', townId: 'sh-jingan', name: 'Jing’an Temple', blurb: 'A golden-roofed Buddhist temple squeezed between skyscrapers on Nanjing West Road.', center: [121.4408, 31.225], radiusKm: 0.15, wiki: ['Jing’an Temple'], categories: ['temples'] },
+  // West Bund
+  { id: 'sh-long-museum', level: 'spot', townId: 'sh-west-bund', name: 'Long Museum West Bund', blurb: 'A private art museum of concrete vaults built around an old coal-loading bridge on the river.', center: [121.4602, 31.1859], radiusKm: 0.2, wiki: ['Long Museum'], categories: ['activities', 'temples'] },
+  { id: 'sh-west-bund-museum', level: 'spot', townId: 'sh-west-bund', name: 'West Bund Museum', blurb: 'Riverside gallery that hosts long-running shows from the Centre Pompidou in Paris.', center: [121.4585, 31.1733], radiusKm: 0.2, wiki: ['West Bund Museum'], categories: ['activities', 'viewpoints'] },
+];
+
+export const SHANGHAI_ZONES: Zone[] = [...SHANGHAI_TOWNS, ...SHANGHAI_SPOTS];
