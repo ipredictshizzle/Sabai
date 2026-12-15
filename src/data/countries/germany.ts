@@ -296,11 +296,11 @@ export const GERMANY_EVENTS: SabaiEvent[] = [
     teaser: 'Germany’s biggest New Year party, with DJs, live TV and fireworks over the Gate.',
     start: '2026-12-31',
     end: '2027-01-01',
-    confirmed: true,
+    confirmed: false,
     town: 'ber-tiergarten',
     where: 'Brandenburg Gate and Straße des 17. Juni',
     at: [13.3777, 52.5163],
-    about: 'Berlin’s Senate has confirmed a free party at the Gate for 2026–27, with DJs and live acts and midnight fireworks. Entry is from the evening with a free ticket; tickets are released from mid-December. Elsewhere, Berliners set off their own fireworks in the streets all night.',
+    about: 'A free party at the Gate is planned for 2026–27 (reported, not yet on berlin.de), with DJs and live acts and midnight fireworks. Entry is from the evening with a free ticket; tickets are released from mid-December. Elsewhere, Berliners set off their own fireworks in the streets all night.',
     tips: [
       'Get a free ticket from the official site as soon as they are released; no ticket, no entry.',
       'No glass bottles, big bags or your own fireworks inside the party area.',

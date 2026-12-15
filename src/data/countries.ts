@@ -169,7 +169,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Pastéis de nata, surf, port wine and sunny coasts',
   },
   {
-    id: 'germany', name: 'Germany', flag: '🇩🇪', at: [10.4, 51.0], tier: 2,
+    id: 'germany', name: 'Germany', flag: '🇩🇪', at: [10.4, 51.0], tier: 2, live: true,
     topPlaces: ['Berlin', 'Munich', 'Hamburg', 'Cologne', 'Frankfurt'],
     mustSee: ['Brandenburg Gate', 'Neuschwanstein Castle', 'Oktoberfest', 'Cologne Cathedral'],
     bestTime: 'May – September', money: 'Euro (€)', language: 'German',
