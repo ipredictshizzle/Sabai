@@ -401,3 +401,121 @@
 .composer2 textarea {
   resize: none;
 }
+
+/* Language menu: 16 languages, two columns, scrolls on short screens */
+.lang__menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  min-width: 300px;
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+}
+.lang__menu button {
+  font-size: 14px;
+  padding: 9px 8px;
+}
+
+/* Place card: Google rating + reviews */
+.g-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 2px;
+  font-size: 14px;
+  color: #1c1e2b;
+  text-decoration: none;
+}
+.g-rating small {
+  color: #8a8f9c;
+}
+.reviews-anchor {
+  scroll-margin-top: 12px;
+}
+.g-reviews {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #eceef2;
+  border-radius: 16px;
+  background: #fff;
+}
+.g-reviews ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.g-review {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f2f5;
+}
+.g-review:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.g-review__head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.g-review__head img {
+  border-radius: 50%;
+}
+.g-review__head span {
+  display: grid;
+}
+.g-review__head a,
+.g-review__head strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1c1e2b;
+  text-decoration: none;
+}
+.g-review__head small {
+  font-size: 12px;
+  color: #8a8f9c;
+}
+.g-review p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4a4f5c;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.g-reviews__more {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #16a34a;
+  text-decoration: none;
+}
+
+/* Idea rows: a small photo of the place with its emoji */
+.fidea__thumb {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e9ebf0;
+}
+.fidea__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fidea__thumb span {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-size: 15px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}

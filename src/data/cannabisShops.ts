@@ -5,6 +5,12 @@
 // Unlisted shops (from general map search) are never shown.
 
 import type { Place } from '../lib/places';
+import type { Photo } from '../lib/photos';
+
+/** A shop-front photo sent by the Sabai team (public/photos/places/<file>.webp). */
+const front = (file: string, name: string): Photo[] => [
+  { src: `${import.meta.env.BASE_URL}photos/places/${file}.webp`, caption: `${name} entrance`, credit: 'Sabai' },
+];
 
 export interface ListedShop extends Omit<Place, 'category' | 'source'> {
   /** Towns whose panel lists this shop. */
@@ -21,6 +27,7 @@ export const LISTED_CANNABIS_SHOPS: ListedShop[] = [
     address: '82/26 Rawai, Mueang Phuket, Phuket 83130',
     phone: '+66917403276',
     website: 'https://growland.asia/',
+    photos: front('growland', 'GrowLand'),
     towns: ['rawai', 'chalong'],
   },
   {
@@ -52,6 +59,7 @@ export const LISTED_CANNABIS_SHOPS: ListedShop[] = [
     kind: 'cannabis club',
     lng: 98.3386753,
     lat: 7.8224841,
+    photos: front('cali-kingz', 'Cali Kingz'),
     towns: ['chalong', 'rawai'],
   },
   {

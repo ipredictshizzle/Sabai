@@ -18,11 +18,11 @@ function photo(key: string): Photo | undefined {
 }
 
 /** Stored Wikimedia Commons links ("h1/h2/File_name.jpg|width"): a unique backup set per place. */
-function linked(key: string): Photo[] {
+function linked(key: string, max = 1280): Photo[] {
   return (PHOTO_LINKS[key] ?? []).map((entry) => {
     const [path, w, place] = entry.split('|');
     const name = path.split('/')[2];
-    const width = Math.min(1280, Number(w) || 1280);
+    const width = Math.min(max, Number(w) || max);
     const file = decodeURIComponent(name).replace(/_/g, ' ');
     return {
       src: `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${width}px-${name}`,
@@ -56,4 +56,27 @@ export function townPhotos(townId: string): Photo[] {
 /** Photos of a country (landmarks from its top places). */
 export function countryPhotos(countryId: string): Photo[] {
   return linked(`c-${countryId}`);
+}
+
+/**
+ * Photos for an idea (a thing to do): its own stored photos first (the landmark itself), then
+ * photos of the town or spot it happens in, so every idea has a picture from the right place.
+ */
+export function ideaPhotos(idea: { id: string; zone: string }, townOf?: (zoneId: string) => string | undefined, max = 1280): Photo[] {
+  const own = linked(`i-${idea.id}`, max);
+  if (own.length) return own;
+  const zone = townPhotos(idea.zone);
+  if (zone.length) return zone;
+  const town = townOf?.(idea.zone);
+  return town ? townPhotos(town) : [];
+}
+
+/** A small thumbnail (for list rows). */
+export function ideaThumb(idea: { id: string; zone: string }, townOf?: (zoneId: string) => string | undefined): string | undefined {
+  const own = linked(`i-${idea.id}`, 240)[0];
+  if (own) return own.src;
+  const p = ideaPhotos(idea, townOf)[0];
+  if (!p) return undefined;
+  // Commons thumbs: ask for a smaller size.
+  return p.src.replace(/\/(\d+)px-([^/]+)$/, (_m, _w, n) => `/240px-${n}`);
 }

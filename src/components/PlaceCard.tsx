@@ -1,5 +1,5 @@
 import { activeLand } from '../lib/land';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CATEGORY_LABELS } from '../data/phuketZones';
 import type { Place } from '../lib/places';
 import { openState, weekLines } from '../lib/hours';
@@ -9,7 +9,9 @@ import PhotoStrip from './PhotoStrip';
 import TelegramCard from './TelegramCard';
 import { PlanRow } from './PlansSheet';
 import type { Plan } from '../lib/plans';
-import Reviews from './Reviews';
+import Reviews, { Stars } from './Reviews';
+import { googleInfo, type GoogleInfo } from '../lib/google';
+import { starsText } from '../lib/reviews';
 import { t, useLang } from '../i18n';
 
 interface Props {
@@ -27,14 +29,25 @@ interface Props {
 const prettyUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, onMakePlan, userId, onNeedSignIn, onOpenProfile }: Props) {
-  useLang();
+  const lang = useLang();
+  const [google, setGoogle] = useState<GoogleInfo | null>(null);
+  const reviewsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let live = true;
+    setGoogle(null);
+    googleInfo(place, lang === 'zh' ? 'zh-CN' : lang).then((g) => live && setGoogle(g));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one lookup per place and language
+  }, [place.id, lang]);
   const [routeState, setRouteState] = useState<{ status: 'idle' | 'loading' } | { status: 'done'; route: Route } | { status: 'error'; message: string }>({
     status: 'idle',
   });
   const st = openState(place.hours);
   const week = weekLines(place.hours);
-  const photos = [...(place.photos ?? []), satellitePhoto(place.lng, place.lat, 17.4, t('Exact location'))];
-  const google = googlePlaceUrl(place.name, place.address);
+  const photos = [...(place.photos ?? []), ...(google?.photos ?? []), satellitePhoto(place.lng, place.lat, 17.4, t('Exact location'))];
+  const googleUrl = google?.mapsUrl ?? googlePlaceUrl(place.name, place.address);
 
   async function showRoute() {
     setRouteState({ status: 'loading' });
@@ -66,6 +79,11 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
           {place.kind && <span className="place-card__kind">{place.kind}</span>}
           {st && <span className={`status ${st.open ? 'status--open' : 'status--closed'}`}>{st.label}</span>}
         </div>
+        {google?.rating != null && google.count > 0 && (
+          <a className="g-rating" href={googleUrl} target="_blank" rel="noreferrer">
+            <b>{starsText(google.rating)}</b> <Stars value={google.rating} /> <small>{t('{n} reviews on Google', { n: google.count.toLocaleString() })}</small>
+          </a>
+        )}
 
         {place.source === 'sabai-listed' && (
           <div className="notice notice--green">
@@ -91,10 +109,14 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
             <span className="action__icon action__icon--primary">🚗</span>
             {routeState.status === 'loading' ? t('Finding…') : t('Route')}
           </button>
-          <a className="action" href={google} target="_blank" rel="noreferrer">
+          <a className="action" href={googleUrl} target="_blank" rel="noreferrer">
             <span className="action__icon">📷</span>
             {t('Photos & menu')}
           </a>
+          <button className="action" onClick={() => reviewsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            <span className="action__icon">⭐</span>
+            {t('Reviews')}
+          </button>
           {place.phone && (
             <a className="action" href={`tel:${place.phone}`}>
               <span className="action__icon">📞</span>
@@ -171,7 +193,7 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
           </details>
         )}
 
-        <a className="google-link" href={google} target="_blank" rel="noreferrer">
+        <a className="google-link" href={googleUrl} target="_blank" rel="noreferrer">
           <span>
             <strong>{t('See photos, menu & reviews')}</strong>
             <small>{t('Opens {name} on Google Maps', { name: place.name })}</small>
@@ -179,7 +201,48 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
           <span aria-hidden>↗</span>
         </a>
 
-        <Reviews place={place} userId={userId} onNeedSignIn={onNeedSignIn} onOpenProfile={onOpenProfile} />
+        <div ref={reviewsRef} className="reviews-anchor">
+          <Reviews place={place} userId={userId} onNeedSignIn={onNeedSignIn} onOpenProfile={onOpenProfile} />
+        </div>
+
+        {google && google.reviews.length > 0 && (
+          <section className="g-reviews" aria-label={t('Reviews from Google')}>
+            <div className="rv__head">
+              <strong>{t('Reviews from Google')}</strong>
+              {google.rating != null && (
+                <span className="rv__avg">
+                  <b>{starsText(google.rating)}</b> <Stars value={google.rating} /> <small>({google.count.toLocaleString()})</small>
+                </span>
+              )}
+            </div>
+            <ul>
+              {google.reviews.map((r, i) => (
+                <li key={i} className="g-review">
+                  <div className="g-review__head">
+                    {r.authorPhoto ? <img src={r.authorPhoto} alt="" width={30} height={30} referrerPolicy="no-referrer" loading="lazy" /> : <span className="avatar avatar--initial" style={{ width: 30, height: 30, fontSize: 13 }}>{r.author.charAt(0)}</span>}
+                    <span>
+                      {r.authorUrl ? (
+                        <a href={r.authorUrl} target="_blank" rel="noreferrer">
+                          {r.author}
+                        </a>
+                      ) : (
+                        <strong>{r.author}</strong>
+                      )}
+                      <small>
+                        <Stars value={r.rating} size={12} /> {r.when}
+                      </small>
+                    </span>
+                  </div>
+                  <p>{r.text}</p>
+                </li>
+              ))}
+            </ul>
+            <a className="g-reviews__more" href={googleUrl} target="_blank" rel="noreferrer">
+              {t('See all reviews on Google')} ↗
+            </a>
+            <p className="source-note">{t('Reviews and photos from Google.')}</p>
+          </section>
+        )}
         <div className="section">
           <TelegramCard compact title={t('Been here? Tell us on Telegram')} />
         </div>

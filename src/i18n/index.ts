@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import { DICTS } from './dict';
 
-export type Lang = 'en' | 'es' | 'th' | 'pl' | 'fr' | 'ar' | 'nl' | 'de';
+export type Lang = 'en' | 'es' | 'th' | 'pl' | 'fr' | 'ar' | 'nl' | 'de' | 'ru' | 'zh' | 'el' | 'tr' | 'ja' | 'ko' | 'it' | 'pt';
 
 export const LANGS: { id: Lang; name: string; flag: string }[] = [
   { id: 'en', name: 'English', flag: '🇬🇧' },
@@ -13,6 +13,14 @@ export const LANGS: { id: Lang; name: string; flag: string }[] = [
   { id: 'ar', name: 'العربية', flag: '🇦🇪' },
   { id: 'nl', name: 'Nederlands', flag: '🇳🇱' },
   { id: 'de', name: 'Deutsch', flag: '🇩🇪' },
+  { id: 'it', name: 'Italiano', flag: '🇮🇹' },
+  { id: 'pt', name: 'Português', flag: '🇧🇷' },
+  { id: 'el', name: 'Ελληνικά', flag: '🇬🇷' },
+  { id: 'tr', name: 'Türkçe', flag: '🇹🇷' },
+  { id: 'ru', name: 'Русский', flag: '🇷🇺' },
+  { id: 'zh', name: '中文', flag: '🇨🇳' },
+  { id: 'ja', name: '日本語', flag: '🇯🇵' },
+  { id: 'ko', name: '한국어', flag: '🇰🇷' },
 ];
 
 const KEY = 'sabai:lang';
@@ -78,5 +86,5 @@ export function t(text: string, vars?: Record<string, string | number>): string 
  * Arabic keeps Latin digits like the rest of the UI, Thai keeps Gregorian years (event data uses them).
  */
 export function dateLocale(): string {
-  return current === 'en' ? 'en-GB' : current === 'ar' ? 'ar-u-nu-latn' : current === 'th' ? 'th-u-ca-gregory' : current;
+  return current === 'en' ? 'en-GB' : current === 'ar' ? 'ar-u-nu-latn' : current === 'th' ? 'th-u-ca-gregory' : current === 'zh' ? 'zh-CN' : current;
 }
