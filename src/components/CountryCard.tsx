@@ -4,16 +4,24 @@ import { COUNTRIES } from '../data/countries';
 import { useEffect, useState } from 'react';
 import { TELEGRAM_URL } from '../config/contact';
 import { fetchPlacePhotos } from '../lib/photos';
+import { regionPhotos } from '../lib/localPhotos';
+import { REGIONS } from '../data/regions';
+import { landOf } from '../data/lands';
 
 const LIVE_COUNT = COUNTRIES.filter((c) => c.live).length;
 
 /** Quick facts for a country on the globe. Thailand is live; the rest are coming soon. */
 export default function CountryCard({ country: c, onEnter, onClose }: { country: Country; onEnter: () => void; onClose: () => void }) {
-  const [photos, setPhotos] = useState<{ place: string; src: string }[]>([]);
+  const own = REGIONS.filter((r) => landOf(r) === c.id && r.status === 'live').flatMap((r) => {
+    const ph = regionPhotos(r.id)[0];
+    return ph ? [{ place: r.name, src: ph.src }] : [];
+  });
+  const [photos, setPhotos] = useState<{ place: string; src: string }[]>(own);
   useEffect(() => {
     let live = true;
-    setPhotos([]);
-    fetchPlacePhotos(c.topPlaces).then((p) => live && setPhotos(p));
+    setPhotos(own);
+    if (own.length >= 2) return;
+    fetchPlacePhotos(c.topPlaces).then((p) => live && p.length && setPhotos([...own, ...p.filter((x) => !own.some((o) => o.place === x.place))]));
     return () => {
       live = false;
     };
@@ -23,15 +31,18 @@ export default function CountryCard({ country: c, onEnter, onClose }: { country:
       <button className="card__close" onClick={onClose} aria-label="Close">
         ×
       </button>
-      <div className={`country-card__hero ${c.live ? 'country-card__hero--live' : ''}`}>
+      <div
+        className={`country-card__hero ${c.live ? 'country-card__hero--live' : ''} ${photos[0] ? 'country-card__hero--photo' : ''}`}
+        style={photos[0] ? { backgroundImage: `linear-gradient(180deg, rgba(20,12,40,.15) 0%, rgba(20,12,40,.75) 100%), url("${photos[0].src}")` } : undefined}
+      >
         <Flag emoji={c.flag} size={34} className="country-card__flag" />
         <span className={`country-card__status ${c.live ? 'is-live' : ''}`}>{c.live ? '● Live on Sabai' : 'Coming soon'}</span>
         <h2>{c.name}</h2>
         <p>{c.knownFor}</p>
       </div>
-      {photos.length > 0 && (
+      {photos.length > 1 && (
         <div className="country-photos" role="list" aria-label={`Photos of ${c.name}`}>
-          {photos.map((p) => (
+          {photos.slice(1).map((p) => (
             <figure key={p.place} role="listitem">
               <img src={p.src} alt={p.place} loading="lazy" />
               <figcaption>{p.place}</figcaption>

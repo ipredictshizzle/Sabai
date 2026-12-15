@@ -4,6 +4,7 @@ import { townsOf, type City } from '../data/cities';
 import { REGIONS, type Region } from '../data/regions';
 import { landOf } from '../data/lands';
 import { satellitePhoto } from '../lib/photos';
+import { regionPhotos, townPhoto } from '../lib/localPhotos';
 import { inWindow, type Plan } from '../lib/plans';
 import { AvatarStack } from './PlansSheet';
 
@@ -81,7 +82,7 @@ export function CityDeck({ city, plans, onOpenTown, onOpenPlans, onMakePlan }: {
       <div className="deck__cards" role="list" aria-label={`Towns in ${city.name}`}>
         {TOWNS.map((t) => {
           const n = plans.filter((p) => p.zone_id === t.id && inWindow(p, 'upcoming')).length;
-          const img = covers[t.id] ?? satellitePhoto(t.center[0], t.center[1], 13, '').src;
+          const img = townPhoto(t.id)?.src ?? covers[t.id] ?? satellitePhoto(t.center[0], t.center[1], 13, '').src;
           return (
             <button key={t.id} role="listitem" className="town-card" onClick={() => onOpenTown(t)}>
               <span className="town-card__img" style={{ backgroundImage: `url("${img}")` }} />
@@ -109,9 +110,11 @@ export function CountryDeck({ countryId, onOpenRegion }: { countryId: string; on
         <span className="guide__hand">👆</span> Pick a place to explore
       </div>
       <div className="deck__cards" role="list" aria-label="Places to explore">
-        {REGIONS.filter((r) => landOf(r) === countryId).map((r) => (
+        {REGIONS.filter((r) => landOf(r) === countryId).map((r) => {
+          const cover = regionPhotos(r.id)[0]?.src ?? r.fallbackPhotos[0];
+          return (
           <button key={r.id} role="listitem" className={`town-card region-tile ${r.status === 'live' ? 'region-tile--live' : ''}`} onClick={() => onOpenRegion(r)}>
-            <span className="town-card__img" style={r.fallbackPhotos[0] ? { backgroundImage: `url("${r.fallbackPhotos[0]}")` } : { background: 'linear-gradient(135deg,#7b5cff,#ff6b9a)' }} />
+            <span className="town-card__img" style={cover ? { backgroundImage: `url("${cover}")` } : { background: 'linear-gradient(135deg,#7b5cff,#ff6b9a)' }} />
             <span className="town-card__shade" />
             <span className={`town-card__badge ${r.status === 'live' ? 'town-card__badge--live' : 'town-card__badge--soon'}`}>{r.status === 'live' ? '● Live now' : 'Coming soon'}</span>
             <span className="town-card__text">
@@ -119,7 +122,8 @@ export function CountryDeck({ countryId, onOpenRegion }: { countryId: string; on
               <small>{r.status === 'live' ? 'Tap to explore →' : r.tagline.split(/[,.]/)[0]}</small>
             </span>
           </button>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

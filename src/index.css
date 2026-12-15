@@ -2634,6 +2634,26 @@ span.hero__crumb {
 .country-card__hero--live {
   background: radial-gradient(circle at 85% 15%, rgba(255, 210, 90, 0.55), transparent 45%), linear-gradient(130deg, #ff8a3d 0%, #ff4f78 50%, #8f4dff 100%);
 }
+.country-card__hero--photo {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-size: cover;
+  background-position: center;
+}
+.country-card__hero--photo .country-card__status,
+.country-card__hero--photo .country-card__flag {
+  align-self: flex-start;
+}
+.country-card__hero--photo h2 {
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+.country-card__hero--photo p {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
 .country-card__flag {
   display: block;
   font-size: 46px;

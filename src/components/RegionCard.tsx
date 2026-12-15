@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Region } from '../data/regions';
 import { fetchWikipediaPhotos } from '../lib/photos';
+import { regionPhotos } from '../lib/localPhotos';
 
 interface Props {
   region: Region;
@@ -10,13 +11,17 @@ interface Props {
 
 /** Rotating photos for a region: live Wikipedia lookups with confirmed fallbacks. */
 function useRegionPhotos(region: Region) {
-  const [photos, setPhotos] = useState<string[]>(region.fallbackPhotos);
+  const own = regionPhotos(region.id).map((p) => p.src);
+  const base = own.length ? own : region.fallbackPhotos;
+  const [photos, setPhotos] = useState<string[]>(base);
   useEffect(() => {
     let cancelled = false;
-    setPhotos(region.fallbackPhotos);
+    const own = regionPhotos(region.id).map((p) => p.src);
+    setPhotos(own.length ? own : region.fallbackPhotos);
+    if (own.length >= 3) return;
     fetchWikipediaPhotos(region.photoTitles).then((live) => {
       if (cancelled) return;
-      const merged = [...live, ...region.fallbackPhotos.filter((f) => !live.includes(f))];
+      const merged = [...own, ...live, ...region.fallbackPhotos.filter((f) => !live.includes(f))];
       if (merged.length) setPhotos(merged);
     });
     return () => {
