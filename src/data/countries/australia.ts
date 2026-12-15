@@ -217,7 +217,9 @@ export const AUSTRALIA_REGIONS: Region[] = [
     pinAnchor: 'right',
     camera: { center: [151.228, -33.872], zoom: 11.2, pitch: 50, bearing: -10 },
     photoTitles: ['Sydney Opera House', 'Sydney Harbour Bridge', 'Bondi Beach', 'Manly, New South Wales', 'The Rocks, Sydney'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg',
+    ],
   },
   {
     id: 'melbourne',
@@ -230,7 +232,9 @@ export const AUSTRALIA_REGIONS: Region[] = [
     pinAnchor: 'left',
     camera: { center: [144.975, -37.834], zoom: 12.0, pitch: 50, bearing: -10 },
     photoTitles: ['Flinders Street railway station', 'Hosier Lane', 'Melbourne Cricket Ground', 'St Kilda Pier', 'Royal Exhibition Building'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Melbourne_Skyline_and_Princes_Bridge_-_Dec_2008.jpg/1280px-Melbourne_Skyline_and_Princes_Bridge_-_Dec_2008.jpg',
+    ],
   },
   {
     id: 'cairns',
@@ -243,7 +247,9 @@ export const AUSTRALIA_REGIONS: Region[] = [
     pinAnchor: 'left',
     camera: { center: [145.66, -16.77], zoom: 8.8, pitch: 45, bearing: -10 },
     photoTitles: ['Great Barrier Reef', 'Green Island (Queensland)', 'Skyrail Rainforest Cableway', 'Kuranda Scenic Railway', 'Mossman Gorge'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Cairns_Esplanade_-_Nearby_Lagoonl.jpg/1280px-Cairns_Esplanade_-_Nearby_Lagoonl.jpg',
+    ],
   },
   {
     id: 'goldcoast',
@@ -256,7 +262,9 @@ export const AUSTRALIA_REGIONS: Region[] = [
     pinAnchor: 'right',
     camera: { center: [153.3, -27.92], zoom: 8.5, pitch: 45, bearing: -10 },
     photoTitles: ['Surfers Paradise, Queensland', 'Burleigh Heads, Queensland', 'Story Bridge', 'South Bank Parklands', 'Springbrook National Park'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Surfers_Paradise_Dec_2013.JPG/1280px-Surfers_Paradise_Dec_2013.JPG',
+    ],
   },
 ];
 
