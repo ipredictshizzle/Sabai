@@ -107,7 +107,7 @@ export const PHUKET_SPOTS: Zone[] = [
   // Phuket Town
   { id: 'old-town', level: 'spot', townId: 'phuket-town', name: 'Old Town', blurb: 'Sino-Portuguese streets, street art, cafés and the Sunday walking street.', center: [98.3875, 7.8848], radiusKm: 0.6, wiki: ['Phuket Old Town', 'Thalang Road'], categories: ['food', 'nightlife', 'temples', 'activities'] },
   { id: 'khao-rang', level: 'spot', townId: 'phuket-town', name: 'Khao Rang Viewpoint', blurb: 'Hilltop view over Phuket Town, with restaurants on the way up.', center: [98.3801, 7.8924], radiusKm: 0.3, wiki: ['Khao Rang'], categories: ['viewpoints', 'food'] },
-  { id: 'weekend-market', level: 'spot', townId: 'phuket-town', name: 'Weekend Market', blurb: 'Chao Fah night market: street food and stalls on Saturday and Sunday.', center: [98.3658, 7.8808], radiusKm: 0.3, categories: ['food', 'activities'] },
+  { id: 'weekend-market', level: 'spot', townId: 'phuket-town', name: 'Naka Weekend Market', blurb: 'Naka (Chao Fah) weekend market: street food, clothes and stalls on Saturday and Sunday evenings.', center: [98.3658, 7.8808], radiusKm: 0.3, categories: ['food', 'activities'] },
   { id: 'central-floresta', level: 'spot', townId: 'phuket-town', name: 'Central Phuket', blurb: 'The biggest mall on the island.', center: [98.3663, 7.8894], radiusKm: 0.35, categories: ['food', 'activities', 'fitness'] },
   // Karon / Kata
   { id: 'karon-beach', level: 'spot', townId: 'karon', name: 'Karon Beach', blurb: 'Wide sandy beach with bars and restaurants behind it.', center: [98.2946, 7.845], radiusKm: 0.9, wiki: ['Karon Beach'], categories: ['beaches', 'food', 'nightlife'] },

@@ -76,7 +76,7 @@ export const IDEAS: Idea[] = [
   { id: 'big-bike', emoji: '🏍️', name: 'Rent a big bike', what: 'bike', zone: 'chalong', category: 'rentals', price: [800, 2000], per: 'a day', note: 'Full motorbike licence needed. Check the insurance.' },
   { id: 'car', emoji: '🚗', name: 'Rent a car', what: 'bike', zone: 'phuket-town', category: 'rentals', price: [800, 1500], per: 'a day', note: 'Driving licence plus International Driving Permit.' },
   // Food
-  { id: 'night-market', emoji: '🍢', name: 'Weekend night market', what: 'food', zone: 'weekend-market', category: 'food', price: [50, 300], note: 'Saturday and Sunday evenings. Street food from ฿40.' },
+  { id: 'night-market', emoji: '🍢', name: 'Naka Weekend Market', what: 'food', zone: 'weekend-market', category: 'food', price: [50, 300], note: 'Saturday and Sunday evenings. Street food from about ฿40.' },
   { id: 'seafood', emoji: '🦐', name: 'Rawai seafood market', what: 'food', zone: 'rawai', category: 'food', price: [300, 1000], note: 'Pick your seafood, a restaurant next door cooks it.' },
   { id: 'old-town-cafes', emoji: '☕', name: 'Old Town cafés', what: 'food', zone: 'old-town', category: 'food', price: [80, 300], note: 'Sunday walking street on Thalang Road too.' },
   { id: 'local-food', emoji: '🍜', name: 'Local Thai food', what: 'food', zone: 'phuket-town', category: 'food', price: [50, 150], note: 'Noodle soups and rice dishes from about ฿60.' },
@@ -93,6 +93,11 @@ export const IDEAS: Idea[] = [
   { id: 'phang-nga', emoji: '🛶', name: 'Phang Nga Bay & James Bond Island', what: 'trips', zone: 'chalong', category: 'activities', price: [1500, 3500], note: 'Limestone cliffs and sea-cave kayaking.' },
   { id: 'dive', emoji: '🐠', name: 'Scuba diving day', what: 'trips', zone: 'chalong', category: 'activities', price: [3500, 5000], note: 'Two or three dives, gear included.' },
   { id: 'elephants', emoji: '🐘', name: 'Ethical elephant sanctuary', what: 'trips', zone: 'thalang', category: 'activities', price: [2000, 3500], note: 'Choose a no-riding sanctuary.' },
+  // Markets, museums & hikes
+  { id: 'pk-lard-yai', emoji: '🏮', name: 'Sunday walking street (Lard Yai)', what: 'markets', zone: 'old-town', category: 'food', price: [0, 300], note: 'Thalang Road, Sunday from about 4 pm: street food, crafts and music.' },
+  { id: 'pk-thai-hua', emoji: '🏛️', name: 'Thai Hua Museum', what: 'museums', zone: 'old-town', category: 'activities', price: [200, 200], note: 'Old Chinese school telling Phuket’s tin-mining and Peranakan story.' },
+  { id: 'pk-bang-pae', emoji: '🥾', name: 'Khao Phra Thaeo jungle walk', what: 'hiking', zone: 'thalang', category: 'activities', price: [200, 200], note: 'National park fee. Walk to Bang Pae or Ton Sai waterfall; the Gibbon Project is by Bang Pae.' },
+  { id: 'pk-black-rock', emoji: '⛰️', name: 'Black Rock Viewpoint hike', what: 'hiking', zone: 'nai-harn', category: 'viewpoints', price: [0, 0], note: 'Steep 30–40 minute climb above Nai Harn. Go early or for sunset; bring water.' },
   // Massage & chill
   { id: 'massage', emoji: '💆', name: 'Thai massage (1 hour)', what: 'chill', zone: 'patong', category: 'activities', price: [300, 500], note: 'Foot massage is usually a bit cheaper.' },
   { id: 'mall', emoji: '🛍️', name: 'Mall, cinema and food court', what: 'chill', zone: 'central-floresta', category: 'activities', price: [100, 500], note: 'Good on a rainy day.' },

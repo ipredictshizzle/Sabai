@@ -13,6 +13,7 @@ export const SAMUI_TOWNS: Zone[] = [
   { id: 'nathon', level: 'town', name: 'Nathon', emoji: '⛴️', vibes: ['Ferry port', 'Local town', 'Markets'], blurb: 'The island’s main town and ferry port: markets, cheap food and sunsets.', center: [99.937, 9.534], radiusKm: 1.2, wiki: ['Nathon'], categories: CITY_NO_BEACH },
   { id: 'lipa-noi', level: 'town', name: 'Lipa Noi', emoji: '🌅', vibes: ['Sunsets', 'Shallow water', 'Peaceful'], blurb: 'West-coast beach with calm, shallow water and the best sunsets on Samui.', center: [99.934, 9.498], radiusKm: 1.3, wiki: ['Ko Samui'], categories: ['beaches', 'food', 'viewpoints', 'rentals'], pinAnchor: 'right' },
   { id: 'na-muang', level: 'town', name: 'Na Muang', emoji: '💦', vibes: ['Waterfalls', 'Jungle', 'Viewpoints'], blurb: 'Green inland hills: Na Muang waterfalls and the Secret Buddha Garden.', center: [99.988, 9.48], radiusKm: 2.0, wiki: ['Na Muang Waterfall'], categories: ['viewpoints', 'activities', 'food', 'temples'] },
+  { id: 'smi-south-coast', level: 'town', name: 'South Coast', emoji: '🛕', vibes: ['Quiet', 'Pagoda', 'Island boats'], blurb: 'The quiet south: the Laem Sor pagoda on the beach and longtails from Thong Krut to Koh Tan.', center: [99.96, 9.42], radiusKm: 2.0, categories: ['beaches', 'food', 'temples', 'activities', 'viewpoints', 'rentals'], pinAnchor: 'bottom' },
 ];
 
 export const SAMUI_SPOTS: Zone[] = [
@@ -32,6 +33,14 @@ export const SAMUI_SPOTS: Zone[] = [
   { id: 'lipa-noi-beach', level: 'spot', townId: 'lipa-noi', name: 'Lipa Noi Beach', blurb: 'Shallow, calm water and big sunsets.', center: [99.9344, 9.5007], radiusKm: 0.6, categories: ['beaches', 'food', 'viewpoints'] },
   { id: 'na-muang-waterfall', level: 'spot', townId: 'na-muang', name: 'Na Muang Waterfall', blurb: 'Two waterfalls with swimming pools; number 2 is a jungle walk up.', center: [99.983, 9.4705], radiusKm: 0.5, wiki: ['Na Muang Waterfall'], categories: ['viewpoints', 'activities'] },
   { id: 'secret-buddha-garden', level: 'spot', townId: 'na-muang', name: 'Secret Buddha Garden', blurb: 'Hilltop garden of statues in the jungle. Steep road: 4x4 or a tour.', center: [99.9955, 9.5005], radiusKm: 0.3, categories: ['viewpoints', 'temples'] },
+  // Added Dec 2026
+  { id: 'smi-chaweng-noi', level: 'spot', townId: 'chaweng', name: 'Chaweng Noi', blurb: 'Quieter bay just south of Chaweng, with calm water and resort beach bars.', center: [100.0565, 9.5082], radiusKm: 0.4, categories: ['beaches', 'food'] },
+  { id: 'smi-coral-cove', level: 'spot', townId: 'lamai', name: 'Coral Cove', blurb: 'Tiny rocky cove with good snorkelling, down steps from the coast road.', center: [100.0613, 9.4906], radiusKm: 0.2, categories: ['beaches', 'activities'] },
+  { id: 'smi-lamai-viewpoint', level: 'spot', townId: 'lamai', name: 'Lamai Viewpoint', blurb: 'Hilltop viewpoint with an infinity pool and zipline. Steep road: go by taxi or jeep.', center: [100.0355, 9.4587], radiusKm: 0.25, categories: ['viewpoints', 'activities', 'food'] },
+  { id: 'smi-wat-sila-ngu', level: 'spot', townId: 'lamai', name: 'Wat Sila Ngu', blurb: 'Striking red temple by the sea at Hua Thanon, south of Lamai.', center: [100.0311, 9.4511], radiusKm: 0.2, categories: ['temples'] },
+  { id: 'smi-wat-khunaram', level: 'spot', townId: 'na-muang', name: 'Wat Khunaram', blurb: 'Home of the mummified monk Luang Pho Daeng, still sitting in meditation (in sunglasses).', center: [100.0005, 9.45], radiusKm: 0.2, categories: ['temples'] },
+  { id: 'smi-hin-lad', level: 'spot', townId: 'nathon', name: 'Hin Lad Waterfall', blurb: 'Jungle walk past a temple to a series of small falls. Quiet and shady.', center: [99.9557, 9.5206], radiusKm: 0.4, categories: ['viewpoints', 'activities'] },
+  { id: 'smi-laem-sor', level: 'spot', townId: 'smi-south-coast', name: 'Laem Sor Pagoda', blurb: 'Golden-tiled chedi right on the shore, with a quiet beach next to it.', center: [99.9681, 9.4117], radiusKm: 0.25, categories: ['temples', 'beaches', 'viewpoints'] },
 ];
 
 export const SAMUI_ZONES: Zone[] = [...SAMUI_TOWNS, ...SAMUI_SPOTS];
