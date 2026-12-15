@@ -18,6 +18,7 @@ import {
   type SurpriseFilters,
   type Trip,
 } from '../lib/surprise';
+import IdeaThumb from './IdeaThumb';
 import { t, useLang } from '../i18n';
 
 interface Props {
@@ -282,9 +283,7 @@ function TripView({
                 <li key={item.idea.id}>
                   <button onClick={() => onOpenIdea(trip.city.id, item.idea)}>
                     <span className="surprise__slot">{slotLabel(item.slot)}</span>
-                    <span className="surprise__emoji" aria-hidden>
-                      {item.idea.emoji}
-                    </span>
+                    <IdeaThumb idea={item.idea} className="surprise" />
                     <span className="surprise__what">
                       <strong>{item.idea.name}</strong>
                       <small>{item.idea.note}</small>

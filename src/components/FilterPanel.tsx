@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { BUDGETS, WHATS, fitsBudget, priceLabel, type BudgetId, type Idea, type WhatId } from '../data/ideas';
 import { eventDates, upcomingEvents, type SabaiEvent } from '../data/events';
 import { eventCityId, zoneById, type City } from '../data/cities';
-import { ideaThumb } from '../lib/localPhotos';
+import IdeaThumb from './IdeaThumb';
 import { t, useLang } from '../i18n';
 
 export interface Filters {
@@ -151,15 +151,3 @@ export default function FilterPanel({ city, filters, onChange, onPickIdea, onPic
   );
 }
 
-/** A small photo of the idea (the landmark itself, or the town it's in), with its emoji on top. */
-function IdeaThumb({ idea }: { idea: { id: string; zone: string; emoji: string } }) {
-  const src = ideaThumb(idea, (z) => zoneById(z)?.townId);
-  const [broken, setBroken] = useState(false);
-  if (!src || broken) return <span className="fidea__emoji">{idea.emoji}</span>;
-  return (
-    <span className="fidea__thumb">
-      <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
-      <span>{idea.emoji}</span>
-    </span>
-  );
-}
