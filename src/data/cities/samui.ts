@@ -1,5 +1,5 @@
 // Koh Samui: towns (level 1) and spots (level 2). Coordinates checked against Mapbox search.
-// No licensed cannabis listings yet: only added once Sabai has verified licensed shops here.
+// Licensed cannabis only for shops Sabai has verified (Big Buddha/Bangrak).
 
 import { CITY_NO_BEACH, NO_CANNABIS, type Zone } from '../phuketZones';
 
@@ -7,7 +7,7 @@ export const SAMUI_TOWNS: Zone[] = [
   { id: 'chaweng', level: 'town', name: 'Chaweng', emoji: '🎉', vibes: ['Party', 'Long beach', 'Shopping'], blurb: 'Samui’s busiest beach: bars, clubs, beach parties, restaurants and the big mall.', center: [100.058, 9.531], radiusKm: 1.9, wiki: ['Chaweng Beach', 'Ko Samui'], categories: NO_CANNABIS, pinAnchor: 'left' },
   { id: 'lamai', level: 'town', name: 'Lamai', emoji: '🏖️', vibes: ['Beach', 'Relaxed', 'Muay Thai'], blurb: 'Second-biggest beach: calmer than Chaweng, with gyms, bars and the famous rocks.', center: [100.046, 9.466], radiusKm: 1.6, wiki: ['Lamai Beach'], categories: NO_CANNABIS, pinAnchor: 'left' },
   { id: 'bophut', level: 'town', name: 'Bophut', emoji: '🏮', vibes: ['Fisherman’s Village', 'Foodie', 'Sunsets'], blurb: 'Fisherman’s Village: old wooden shophouses, the Friday walking street and beach restaurants.', center: [100.03, 9.558], radiusKm: 1.4, wiki: ['Bophut'], categories: NO_CANNABIS },
-  { id: 'big-buddha-samui', level: 'town', name: 'Big Buddha', emoji: '🙏', vibes: ['Temples', 'Airport side', 'Boats'], blurb: 'The north-east corner: the Big Buddha, Wat Plai Laem and boats to Koh Phangan.', center: [100.064, 9.572], radiusKm: 1.1, wiki: ['Wat Phra Yai'], categories: NO_CANNABIS, pinAnchor: 'right' },
+  { id: 'big-buddha-samui', level: 'town', name: 'Big Buddha', emoji: '🙏', vibes: ['Temples', 'Airport side', 'Boats'], blurb: 'The north-east corner: the Big Buddha, Wat Plai Laem and boats to Koh Phangan.', center: [100.064, 9.572], radiusKm: 1.1, wiki: ['Wat Phra Yai'], categories: [...NO_CANNABIS, 'medical-cannabis'], pinAnchor: 'right' },
   { id: 'choeng-mon', level: 'town', name: 'Choeng Mon', emoji: '🐚', vibes: ['Calm bay', 'Families', 'Snorkelling'], blurb: 'Quiet, pretty bay in the north-east with calm water.', center: [100.08, 9.572], radiusKm: 0.8, wiki: ['Choeng Mon'], categories: ['beaches', 'food', 'activities', 'rentals'], pinAnchor: 'left' },
   { id: 'maenam', level: 'town', name: 'Maenam', emoji: '🌴', vibes: ['Quiet', 'Long beach', 'Local'], blurb: 'Long, quiet north-coast beach with a local Thursday walking street.', center: [99.997, 9.571], radiusKm: 1.8, wiki: ['Mae Nam'], categories: NO_CANNABIS },
   { id: 'nathon', level: 'town', name: 'Nathon', emoji: '⛴️', vibes: ['Ferry port', 'Local town', 'Markets'], blurb: 'The island’s main town and ferry port: markets, cheap food and sunsets.', center: [99.937, 9.534], radiusKm: 1.2, wiki: ['Nathon'], categories: CITY_NO_BEACH },

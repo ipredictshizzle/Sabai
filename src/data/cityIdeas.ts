@@ -4,6 +4,7 @@
 import type { Idea } from './ideas';
 
 export const SAMUI_IDEAS: Idea[] = [
+  { id: 'samui-cannabis', emoji: '🌿', name: 'Licensed cannabis shops', what: 'cannabis', zone: 'big-buddha-samui', category: 'medical-cannabis', price: null, note: 'Licensed shops only. Thai rules need a medical certificate or prescription to buy (ask the shop). No smoking in public; never take it out of Thailand.' },
   { id: 's-chaweng-night', emoji: '🎉', name: 'Night out in Chaweng', what: 'party', zone: 'green-mango', category: 'nightlife', price: [0, 600], note: 'Free to walk around; drinks from about ฿100.' },
   { id: 's-beach-club', emoji: '🏝️', name: 'Beach club day in Chaweng', what: 'party', zone: 'chaweng-beach', category: 'nightlife', price: [800, 3000], note: 'Sunbeds often have a minimum spend.' },
   { id: 's-fire-show', emoji: '🔥', name: 'Fire shows on Chaweng Beach', what: 'party', zone: 'chaweng-beach', category: 'nightlife', price: [0, 300], note: 'Free from the beach bars; buy a drink.' },
@@ -28,6 +29,7 @@ export const SAMUI_IDEAS: Idea[] = [
 ];
 
 export const BANGKOK_IDEAS: Idea[] = [
+  { id: 'bkk-cannabis', emoji: '🌿', name: 'Licensed cannabis shops', what: 'cannabis', zone: 'sukhumvit', category: 'medical-cannabis', price: null, note: 'Licensed shops only. Thai rules need a medical certificate or prescription to buy (ask the shop). No smoking in public; never take it out of Thailand.' },
   { id: 'b-khao-san', emoji: '🎒', name: 'Night out on Khao San Road', what: 'party', zone: 'khao-san-road', category: 'nightlife', price: [0, 500], note: 'Free to walk; buckets and beers from about ฿100.' },
   { id: 'b-rooftop', emoji: '🌃', name: 'Rooftop bar drinks', what: 'party', zone: 'lebua', category: 'nightlife', price: [500, 1500], note: 'Cocktails ฿400+. Smart dress: no flip-flops or shorts.' },
   { id: 'b-thonglor', emoji: '🍸', name: 'Bars and clubs in Thonglor', what: 'party', zone: 'thonglor', category: 'nightlife', price: [300, 1500], note: 'Cocktail bars and clubs; busiest Friday and Saturday.' },

@@ -65,6 +65,7 @@ export const CITIES: City[] = [
       { label: '🥊 Muay Thai', town: 'lamai', category: 'fitness' },
       { label: '💦 Waterfalls', town: 'na-muang', category: 'viewpoints' },
       { label: '🛵 Rent a bike', town: 'chaweng', category: 'rentals' },
+      { label: '🌿 Cannabis', town: 'big-buddha-samui', category: 'medical-cannabis' },
     ],
   },
   {
@@ -81,6 +82,7 @@ export const CITIES: City[] = [
       { label: '🥊 Muay Thai', town: 'rattanakosin', category: 'fitness' },
       { label: '🛍️ Malls', town: 'siam', category: 'activities' },
       { label: '🚤 River', town: 'riverside', category: 'activities' },
+      { label: '🌿 Cannabis', town: 'sukhumvit', category: 'medical-cannabis' },
     ],
   },
   {

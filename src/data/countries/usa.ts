@@ -9,6 +9,7 @@ import type { SabaiEvent } from '../events';
 import { LA_ZONES } from '../cities/la';
 
 const LA_IDEAS: Idea[] = [
+  { id: 'la-i-dispensaries', emoji: '🌿', name: 'Licensed dispensaries', what: 'cannabis', zone: 'la-west-hollywood', category: 'medical-cannabis', price: [20, 60], note: '21+ with ID. Use it privately: not in public, not in a car, never through an airport or across state lines.' },
   { id: 'la-i-griffith', emoji: '🔭', name: 'Sunset at Griffith Observatory', what: 'sunsets', zone: 'la-griffith-observatory', category: 'viewpoints', price: [0, 0], note: 'Free entry. Parking is about $10 an hour and fills up; the DASH bus from Vermont/Sunset is cheaper.' },
   { id: 'la-i-hollywood-sign', emoji: '🪧', name: 'Hollywood Sign view', what: 'hiking', zone: 'la-lake-hollywood', category: 'viewpoints', price: [0, 0], note: 'Free. Lake Hollywood Park is the easy photo spot; you can’t walk up to the letters.' },
   { id: 'la-i-walk-of-fame', emoji: '⭐', name: 'Walk of Fame & Chinese Theatre', what: 'museums', zone: 'la-walk-of-fame', category: 'temples', price: [0, 0], note: 'Free. Costumed characters expect a tip for photos. Busy and a bit gritty after dark.' },
@@ -59,6 +60,7 @@ export const USA_CITIES: City[] = [
       { label: '🏛️ Museums', town: 'la-miracle-mile', category: 'temples' },
       { label: '🏋️ Muscle Beach', town: 'la-venice', category: 'fitness' },
       { label: '🚲 Bike the beach', town: 'la-venice', category: 'rentals' },
+      { label: '🌿 Dispensaries', town: 'la-west-hollywood', category: 'medical-cannabis' },
     ],
   },
 ];

@@ -1,3 +1,4 @@
+import { activeLand } from '../lib/land';
 import { useState } from 'react';
 import { CATEGORY_COLORS, CATEGORY_LABELS } from '../data/phuketZones';
 import type { Place } from '../lib/places';
@@ -68,7 +69,7 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
         {place.source === 'sabai-listed' && (
           <div className="notice notice--green">
             <strong>🌿 Sabai pick</strong>
-            <span>A licensed shop the Sabai team knows personally. Thai rules require a medical certificate or prescription to buy; ask the shop.</span>
+            <span>A licensed shop listed by the Sabai team. {activeLand().cannabisNote ?? 'Thai rules require a medical certificate or prescription to buy; ask the shop.'}</span>
           </div>
         )}
         {place.licence && (

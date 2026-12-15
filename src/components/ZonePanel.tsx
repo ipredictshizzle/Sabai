@@ -1,3 +1,4 @@
+import { activeLand } from '../lib/land';
 import { useEffect, useState } from 'react';
 import { CATEGORY_COLORS, CATEGORY_ICONS, CATEGORY_LABELS, type Category, type Zone } from '../data/phuketZones';
 import { cityOfZone, spotsInTown, zoneById } from '../data/cities';
@@ -136,8 +137,9 @@ export default function ZonePanel({ zone, category, list, onCategory, onSelectPl
 
         {category === 'medical-cannabis' && (
           <p className="notice notice--green">
-            🌿 Only licensed shops are listed. Thai rules require a medical certificate or prescription to buy (the shop can arrange
-            one). No smoking in public, and never take cannabis out of Thailand.
+            🌿 Only licensed shops are listed.{' '}
+            {activeLand().cannabisNote ??
+              'Thai rules require a medical certificate or prescription to buy (the shop can arrange one). No smoking in public, and never take cannabis out of Thailand.'}
           </p>
         )}
 
@@ -168,7 +170,7 @@ function PlaceList({ list, zone, category, onSelectPlace }: { list: ListState; z
     );
   if (list.status === 'error') return <p className="empty">{list.message}</p>;
   if (list.status === 'clinics-not-set-up' || (list.status === 'ready' && !list.places.length && category === 'medical-cannabis'))
-    return <p className="empty">No licensed cannabis shops listed in this area yet.</p>;
+    return <p className="empty">No licensed shops listed in this area yet.</p>;
   if (!list.places.length) return <p className="empty">Nothing listed here yet.</p>;
   return <ReadyList places={list.places} zone={zone} onSelectPlace={onSelectPlace} />;
 }

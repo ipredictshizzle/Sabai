@@ -10,6 +10,7 @@ import { AMSTERDAM_ZONES } from '../cities/amsterdam';
 import { ROTTERDAM_ZONES } from '../cities/rotterdam';
 
 const AMSTERDAM_IDEAS: Idea[] = [
+  { id: 'ams-i-coffeeshops', emoji: '🌿', name: 'Coffeeshops', what: 'cannabis', zone: 'ams-centrum', category: 'medical-cannabis', price: [10, 30], note: '18+ with ID, up to 5 g a day. Don’t smoke on the street in the Red Light District, and never take any across a border.' },
   { id: 'ams-i-canal-cruise', emoji: '🛶', name: 'Canal cruise', what: 'trips', zone: 'ams-canal-ring', category: 'activities', price: [18, 30], note: 'About €18–25 for an hour on a big boat; small open boats cost a bit more and feel nicer. Evening trips are lovely.' },
   { id: 'ams-i-rijksmuseum', emoji: '🖼️', name: 'Rijksmuseum and the Night Watch', what: 'museums', zone: 'ams-rijksmuseum', category: 'temples', price: [23, 27], note: 'About €25; free for under-19s. Book a time slot online and go early or after 15:00.' },
   { id: 'ams-i-van-gogh', emoji: '🌻', name: 'Van Gogh Museum', what: 'museums', zone: 'ams-van-gogh', category: 'temples', price: [22, 25], note: 'About €22–25. Tickets are online only and sell out days ahead in busy months.' },
@@ -79,6 +80,7 @@ export const NETHERLANDS_CITIES: City[] = [
       { label: '🌳 Parks', town: 'ams-museumplein', category: 'viewpoints' },
       { label: '⛴️ Arty Noord', town: 'ams-noord', category: 'activities' },
       { label: '🚲 Rent a bike', town: 'ams-centrum', category: 'rentals' },
+      { label: '🌿 Coffeeshops', town: 'ams-centrum', category: 'medical-cannabis' },
     ],
   },
   {

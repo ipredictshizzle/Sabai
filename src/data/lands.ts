@@ -32,6 +32,8 @@ export interface Land {
   mapboxCategories?: Partial<Record<Category, string[]>>;
   /** Filter-menu labels that differ from the defaults. */
   whatLabels?: Partial<Record<WhatId, string>>;
+  /** Legal note shown with cannabis listings. Only set where it is legal. */
+  cannabisNote?: string;
 }
 
 const num = (n: number) => n.toLocaleString('en-GB');
@@ -155,7 +157,9 @@ export const LANDS: Land[] = [
     camera: { center: [5.3, 52.2], zoom: 6.7, pitch: 35, bearing: 0 },
     currency: { format: (n) => `€${num(n)}`, budgets: EURO_BUDGETS },
     ...EUROPE,
-    whatLabels: { ...EUROPE_WHATS, bike: '🚲 Hire a bike', trips: '🚤 Canal boats & tours' },
+    categoryLabels: { ...EUROPE.categoryLabels, 'medical-cannabis': '🌿 Coffeeshops' },
+    whatLabels: { ...EUROPE_WHATS, bike: '🚲 Hire a bike', trips: '🚤 Canal boats & tours', cannabis: '🌿 Coffeeshops' },
+    cannabisNote: 'Coffeeshops are tolerated in the Netherlands: 18+ with ID, up to 5 g a day. Don’t smoke on the street in the Red Light District, and never take cannabis across a border.',
   },
   {
     id: 'spain',
@@ -218,9 +222,10 @@ export const LANDS: Land[] = [
       ],
     },
     ...EUROPE,
-    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍸 Bars & clubs', temples: '🏛️ Landmarks', rentals: '🚗 Car & bike hire' },
+    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍸 Bars & clubs', temples: '🏛️ Landmarks', rentals: '🚗 Car & bike hire', 'medical-cannabis': '🌿 Dispensaries' },
     categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍸', temples: '🏛️', rentals: '🚗' },
-    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Landmarks', party: '🎉 Bars & nights out', bike: '🚗 Hire a car or bike' },
+    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Landmarks', party: '🎉 Bars & nights out', bike: '🚗 Hire a car or bike', cannabis: '🌿 Dispensaries' },
+    cannabisNote: 'Legal in California for adults 21+ with ID, from licensed dispensaries only. Use it in private: not in public or in a car, and never take it through an airport or across state lines.',
   },
 ];
 
