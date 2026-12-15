@@ -250,7 +250,11 @@ export const ITALY_REGIONS: Region[] = [
     pinAnchor: 'bottom',
     camera: { center: [12.484, 41.896], zoom: 12.2, pitch: 55, bearing: -10 },
     photoTitles: ['Colosseum', 'Trevi Fountain', 'St. Peter\'s Basilica', 'Pantheon, Rome', 'Rome'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1280px-Colosseo_2020.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Trevi_Fountain%2C_Rome%2C_Italy_2_-_May_2007.jpg/1280px-Trevi_Fountain%2C_Rome%2C_Italy_2_-_May_2007.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/St_Peter%27s_Square%2C_Vatican_City_-_April_2007.jpg/1280px-St_Peter%27s_Square%2C_Vatican_City_-_April_2007.jpg',
+    ],
   },
   {
     id: 'florence',
@@ -263,7 +267,11 @@ export const ITALY_REGIONS: Region[] = [
     pinAnchor: 'left',
     camera: { center: [11.258, 43.771], zoom: 13.0, pitch: 55, bearing: -10 },
     photoTitles: ['Florence Cathedral', 'Ponte Vecchio', 'Piazzale Michelangelo', 'Uffizi', 'Florence'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Florence_Duomo_from_Michelangelo_hill.jpg/1280px-Florence_Duomo_from_Michelangelo_hill.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Ponte_Vecchio%2C_Florence%2C_Italy.jpg/1280px-Ponte_Vecchio%2C_Florence%2C_Italy.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Uffizi_Gallery%2C_Florence.jpg/1280px-Uffizi_Gallery%2C_Florence.jpg',
+    ],
   },
   {
     id: 'venice',
@@ -276,7 +284,11 @@ export const ITALY_REGIONS: Region[] = [
     pinAnchor: 'top',
     camera: { center: [12.338, 45.437], zoom: 12.6, pitch: 55, bearing: -10 },
     photoTitles: ['Grand Canal (Venice)', 'Piazza San Marco', 'Rialto Bridge', 'Burano', 'Venice'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg/1280px-Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rialto_bridge_in_Venice.jpg/1280px-Rialto_bridge_in_Venice.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Piazza_San_Marco_%28Venice%29.jpg/1280px-Piazza_San_Marco_%28Venice%29.jpg',
+    ],
   },
   {
     id: 'milan',
@@ -289,7 +301,11 @@ export const ITALY_REGIONS: Region[] = [
     pinAnchor: 'left',
     camera: { center: [9.182, 45.467], zoom: 12.2, pitch: 55, bearing: -10 },
     photoTitles: ['Milan Cathedral', 'Galleria Vittorio Emanuele II', 'Navigli', 'Castello Sforzesco', 'Milan'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/1280px-Milan_Cathedral_from_Piazza_del_Duomo.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Galleria_Vittorio_Emanuele_II_%28Milan%29.jpg/1280px-Galleria_Vittorio_Emanuele_II_%28Milan%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Castello_Sforzesco.jpg/1280px-Castello_Sforzesco.jpg',
+    ],
   },
   {
     id: 'naples',
@@ -302,7 +318,11 @@ export const ITALY_REGIONS: Region[] = [
     pinAnchor: 'right',
     camera: { center: [14.42, 40.7], zoom: 9.6, pitch: 45, bearing: -5 },
     photoTitles: ['Naples', 'Positano', 'Amalfi Coast', 'Pompeii', 'Capri'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Positano_-_panoramio.jpg/1280px-Positano_-_panoramio.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Castel_dell%27Ovo_Napoli.jpg/1280px-Castel_dell%27Ovo_Napoli.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Amalfi.jpg/1280px-Amalfi.jpg',
+    ],
   },
 ];
 
