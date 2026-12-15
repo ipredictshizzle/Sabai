@@ -253,6 +253,10 @@ export const ENGLAND_REGIONS: Region[] = [
     photoTitles: ['Pier Head', 'Liverpool', 'Anfield', 'Royal Liver Building', 'Cavern Club'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Liverpool_Pier_Head.jpg/960px-Liverpool_Pier_Head.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Pier_Head%2C_Liverpool_-_geograph.org.uk_-_3059094.jpg/1280px-Pier_Head%2C_Liverpool_-_geograph.org.uk_-_3059094.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Royal_Albert_Dock_from_Mermaid_Court.jpg/1280px-Royal_Albert_Dock_from_Mermaid_Court.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/St_George%27s_Hall%2C_Liverpool_%282023%29_%282%29.jpg/1280px-St_George%27s_Hall%2C_Liverpool_%282023%29_%282%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Liverpool_Metropolitan_Cathedral_at_dusk_%28reduced_grain%29%2C_corrected_perspective.jpg/1280px-Liverpool_Metropolitan_Cathedral_at_dusk_%28reduced_grain%29%2C_corrected_perspective.jpg',
     ],
   },
   {

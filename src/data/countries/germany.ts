@@ -162,6 +162,10 @@ export const GERMANY_REGIONS: Region[] = [
     photoTitles: ['Brandenburg Gate', 'Fernsehturm Berlin', 'Berlin Cathedral', 'East Side Gallery', 'Reichstag building'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/960px-Brandenburger_Tor_abends.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg/1280px-Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Brandenburger_Tor_morgens.jpg/1280px-Brandenburger_Tor_morgens.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Facade_of_the_Berlin_Cathedral.jpg/1280px-Facade_of_the_Berlin_Cathedral.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/West_facade_of_the_Reichstag_building%2C_Berlin.jpg/1280px-West_facade_of_the_Reichstag_building%2C_Berlin.jpg',
     ],
   },
   {

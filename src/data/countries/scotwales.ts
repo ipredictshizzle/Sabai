@@ -173,6 +173,10 @@ export const SCOTWALES_REGIONS: Region[] = [
     photoTitles: ['Cardiff Castle', 'Cardiff Bay', 'Millennium Stadium'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Principality_Stadium_May_3%2C_2016.jpg/960px-Principality_Stadium_May_3%2C_2016.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Cardiff%27s_skyline_2020.jpg/1280px-Cardiff%27s_skyline_2020.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Senedd_%2851845859151%29.jpg/1280px-Senedd_%2851845859151%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Cardiff_Bay_WMC.jpg/1280px-Cardiff_Bay_WMC.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Cardiff_Castle_-_panoramio_%281%29.jpg/1280px-Cardiff_Castle_-_panoramio_%281%29.jpg',
     ],
   },
   {
@@ -188,6 +192,10 @@ export const SCOTWALES_REGIONS: Region[] = [
     photoTitles: ['Snowdon', 'Caernarfon Castle', 'Llyn Padarn'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Snowdon_massif.jpg/960px-Snowdon_massif.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Snowdon_Ranger_path_on_a_cold_February_day._%2816431627106%29.jpg/1280px-Snowdon_Ranger_path_on_a_cold_February_day._%2816431627106%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Snowdonia_in_Winter%2C_Fujifilm_%2846895439682%29.jpg/1280px-Snowdonia_in_Winter%2C_Fujifilm_%2846895439682%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/North_snowdonia_panorama.jpg/1280px-North_snowdonia_panorama.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Sunrise_over_Snowdonia._%2815946893737%29.jpg/1280px-Sunrise_over_Snowdonia._%2815946893737%29.jpg',
     ],
   },
 ];

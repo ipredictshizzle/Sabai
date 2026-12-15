@@ -54,6 +54,10 @@ export const REGIONS: Region[] = [
     photoTitles: ['Wat Arun', 'Grand Palace', 'Bangkok'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/0005574_-_Wat_Phra_Kaew_006.jpg/960px-0005574_-_Wat_Phra_Kaew_006.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/4Y1A1159_Bangkok_%2833536795515%29.jpg/1280px-4Y1A1159_Bangkok_%2833536795515%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Phra_Thinang_Chakri_Maha_Prasat_%28II%29_BKK.jpg/1280px-Phra_Thinang_Chakri_Maha_Prasat_%28II%29_BKK.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Giant_swing_-_Sao_Chingcha_crop_2013-05-20.jpg/1280px-Giant_swing_-_Sao_Chingcha_crop_2013-05-20.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/0000140_-_Wat_Arun_Ratchawararam_005.jpg/1280px-0000140_-_Wat_Arun_Ratchawararam_005.jpg',
     ],
   },
   {
@@ -68,6 +72,9 @@ export const REGIONS: Region[] = [
     photoTitles: ['Sanctuary of Truth', 'Pattaya'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Pattaya_beach_from_view_point.jpg/960px-Pattaya_beach_from_view_point.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Pattaya_beach_from_view_point.jpg/1280px-Pattaya_beach_from_view_point.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/The_Sancturay_of_Truth%2C_Pattaya%2C_Thailand.JPG/1280px-The_Sancturay_of_Truth%2C_Pattaya%2C_Thailand.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Pattaya%2C_Walking_Street_at_night%2C_Thailand.jpg/1280px-Pattaya%2C_Walking_Street_at_night%2C_Thailand.jpg',
     ],
   },
   {
@@ -81,6 +88,10 @@ export const REGIONS: Region[] = [
     photoTitles: ['Ko Samui', 'Ang Thong National Marine Park'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Koh_Samui_Lipa_Noi2.jpg/960px-Koh_Samui_Lipa_Noi2.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Koh_Samui_Lipa_Noi2.jpg/1280px-Koh_Samui_Lipa_Noi2.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Bo_Phut_Beach.jpg/1280px-Bo_Phut_Beach.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Sunrise_thailand_ko_samui.jpg/1280px-Sunrise_thailand_ko_samui.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Namuang_Waterfall.jpg/1280px-Namuang_Waterfall.jpg',
     ],
   },
   {
