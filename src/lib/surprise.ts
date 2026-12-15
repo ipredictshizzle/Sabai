@@ -43,6 +43,8 @@ const TREAT = new Set(['dubai', 'ibiza', 'nice', 'la', 'london', 'paris', 'amste
 
 /** Ideas that are never part of a random trip. */
 const SKIP: WhatId[] = ['cannabis', 'events'];
+/** Ideas whose note says the place is shut right now never go in a surprise trip. */
+const CLOSED = /^Closed (for|now)|Closed now until/;
 
 function vibeOf(i: Idea): Vibe[] {
   return VIBES.filter((v) => v.whats.includes(i.what)).map((v) => v.id);
@@ -131,7 +133,7 @@ function townOf(i: Idea): Zone | undefined {
 
 export function buildTrip(city: City, f: SurpriseFilters): Trip {
   const wanted = new Set(f.vibes.flatMap((v) => VIBES.find((x) => x.id === v)!.whats));
-  const pool = shuffle(city.ideas.filter((i) => !SKIP.includes(i.what)))
+  const pool = shuffle(city.ideas.filter((i) => !SKIP.includes(i.what) && !CLOSED.test(i.note)))
     // Things you're into first, then the rest.
     .sort((a, b) => Number(wanted.has(b.what)) - Number(wanted.has(a.what)));
   const used = new Set<string>();
