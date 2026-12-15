@@ -2,7 +2,7 @@
 // Coordinates checked against Mapbox search.
 // Cannabis is illegal in Türkiye with heavy penalties, so nothing of the kind is listed here.
 
-import { CITY_NO_BEACH, NO_CANNABIS, type Zone } from '../phuketZones';
+import { CITY_NO_BEACH, type Zone } from '../phuketZones';
 
 export const ISTANBUL_TOWNS: Zone[] = [
   { id: 'ist-sultanahmet', level: 'town', name: 'Sultanahmet', emoji: '🕌', vibes: ['Hagia Sophia', 'Palaces', 'Old City'], blurb: 'The old imperial heart: Hagia Sophia, the Blue Mosque, Topkapı Palace and the Basilica Cistern, all within a few minutes’ walk.', center: [28.978, 41.0075], radiusKm: 0.8, wiki: ['Sultanahmet', 'Hagia Sophia'], categories: CITY_NO_BEACH, pinAnchor: 'bottom' },
@@ -13,7 +13,6 @@ export const ISTANBUL_TOWNS: Zone[] = [
   { id: 'ist-kadikoy', level: 'town', name: 'Kadıköy & Moda', emoji: '🐟', vibes: ['Asian side', 'Food market', 'Bars'], blurb: 'The lively Asian side, a ferry ride away: the Kadıköy food market, cheap bars, Moda’s seafront and Fenerbahçe’s stadium.', center: [29.028, 40.987], radiusKm: 1.3, wiki: ['Kadıköy', 'Moda, Kadıköy'], categories: CITY_NO_BEACH, pinAnchor: 'bottom' },
   { id: 'ist-uskudar', level: 'town', name: 'Üsküdar & Çamlıca', emoji: '🌅', vibes: ['Maiden’s Tower', 'Sunsets', 'Old mosques'], blurb: 'Conservative old Üsküdar on the Asian shore: sunset views of the Old City across the water, the Maiden’s Tower and Çamlıca Hill.', center: [29.025, 41.026], radiusKm: 1.5, wiki: ['Üsküdar', 'Maiden\'s Tower'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
   { id: 'ist-balat', level: 'town', name: 'Fener, Balat & Eyüp', emoji: '🏘️', vibes: ['Colourful houses', 'Mosaics', 'Golden Horn'], blurb: 'Steep lanes of painted houses and cafés on the Golden Horn, the Chora mosaics and the Pierre Loti hilltop café.', center: [28.945, 41.037], radiusKm: 1.4, wiki: ['Balat, Fatih', 'Fener'], categories: CITY_NO_BEACH, pinAnchor: 'left' },
-  { id: 'ist-princes', level: 'town', name: 'Princes’ Islands', emoji: '🚲', vibes: ['Car-free', 'Bikes', 'Wooden mansions'], blurb: 'Car-free islands about 90 minutes away by ferry: old wooden mansions, pine woods, bikes and small swimming coves.', center: [29.12, 40.872], radiusKm: 2.0, wiki: ['Büyükada', 'Princes\' Islands'], categories: NO_CANNABIS, pinAnchor: 'bottom' },
 ];
 
 export const ISTANBUL_SPOTS: Zone[] = [
@@ -54,9 +53,9 @@ export const ISTANBUL_SPOTS: Zone[] = [
   // Fener, Balat & Eyüp
   { id: 'ist-balat-houses', level: 'spot', townId: 'ist-balat', name: 'Balat’s colourful streets', blurb: 'Painted wooden houses, steep cobbled lanes, antique shops and cafés in the old Greek and Jewish quarters.', center: [28.9486, 41.0322], radiusKm: 0.35, wiki: ['Balat, Fatih'], categories: ['food', 'activities', 'temples'] },
   { id: 'ist-chora', level: 'spot', townId: 'ist-balat', name: 'Chora (Kariye Mosque)', blurb: 'Some of the finest Byzantine mosaics and frescoes anywhere, in a small church turned mosque by the old city walls.', center: [28.9394, 41.0313], radiusKm: 0.08, wiki: ['Chora Church'], categories: ['temples'] },
-  { id: 'ist-pierre-loti', level: 'spot', townId: 'ist-balat', name: 'Pierre Loti Hill', blurb: 'A hilltop tea garden above Eyüp with a long view down the Golden Horn; a cable car runs up from the shore.', center: [28.9334, 41.0536], radiusKm: 0.2, wiki: ['Pierre Loti Café'], categories: ['viewpoints', 'food'] },
-  // Princes' Islands
-  { id: 'ist-buyukada', level: 'spot', townId: 'ist-princes', name: 'Büyükada', blurb: 'The biggest island: wooden mansions, horse-free roads now ridden by bikes and electric carts, and a hilltop monastery.', center: [29.1283, 40.8749], radiusKm: 1.2, wiki: ['Büyükada'], categories: ['viewpoints', 'food', 'beaches', 'rentals', 'temples'] },
+  { id: 'ist-pierre-loti', level: 'spot', townId: 'ist-balat', name: 'Pierre Loti Hill', blurb: 'A hilltop tea garden above Eyüp with a long view down the Golden Horn; a cable car runs up from the shore.', center: [28.9334, 41.0536], radiusKm: 0.2, wiki: ['Eyüp'], categories: ['viewpoints', 'food'] },
+  // Princes' Islands (by ferry from Kadıköy, Kabataş or Eminönü)
+  { id: 'ist-buyukada', level: 'spot', townId: 'ist-kadikoy', name: 'Büyükada (Princes’ Islands)', blurb: 'The biggest of the car-free Princes’ Islands, about 90 minutes by ferry: wooden mansions, pine woods, bikes and a hilltop monastery.', center: [29.1283, 40.8749], radiusKm: 1.2, wiki: ['Büyükada'], categories: ['viewpoints', 'food', 'beaches', 'rentals', 'temples'] },
 ];
 
 export const ISTANBUL_ZONES: Zone[] = [...ISTANBUL_TOWNS, ...ISTANBUL_SPOTS];

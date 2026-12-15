@@ -15,10 +15,14 @@ import { USA_CITIES, USA_EVENTS, USA_REGIONS } from './usa';
 import { FRANCE_CITIES, FRANCE_EVENTS, FRANCE_REGIONS } from './france';
 import { GREECE_CITIES, GREECE_EVENTS, GREECE_REGIONS } from './greece';
 import { GERMANY_CITIES, GERMANY_EVENTS, GERMANY_REGIONS } from './germany';
+import { PORTUGAL_CITIES, PORTUGAL_EVENTS, PORTUGAL_REGIONS } from './portugal';
 import { ITALY_CITIES, ITALY_EVENTS, ITALY_REGIONS } from './italy';
 import { JAPAN_CITIES, JAPAN_EVENTS, JAPAN_REGIONS } from './japan';
 import { CHINA_CITIES, CHINA_EVENTS, CHINA_REGIONS } from './china';
 import { RUSSIA_CITIES, RUSSIA_EVENTS, RUSSIA_REGIONS } from './russia';
+import { TURKEY_CITIES, TURKEY_EVENTS, TURKEY_REGIONS } from './turkey';
+import { INDONESIA_CITIES, INDONESIA_EVENTS, INDONESIA_REGIONS } from './indonesia';
+import { SOUTH_KOREA_CITIES, SOUTH_KOREA_EVENTS, SOUTH_KOREA_REGIONS } from './southkorea';
 
 const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
   { cities: ENGLAND_CITIES, regions: ENGLAND_REGIONS, events: ENGLAND_EVENTS },
@@ -31,10 +35,14 @@ const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
   { cities: FRANCE_CITIES, regions: FRANCE_REGIONS, events: FRANCE_EVENTS },
   { cities: GREECE_CITIES, regions: GREECE_REGIONS, events: GREECE_EVENTS },
   { cities: GERMANY_CITIES, regions: GERMANY_REGIONS, events: GERMANY_EVENTS },
+  { cities: PORTUGAL_CITIES, regions: PORTUGAL_REGIONS, events: PORTUGAL_EVENTS },
   { cities: ITALY_CITIES, regions: ITALY_REGIONS, events: ITALY_EVENTS },
   { cities: JAPAN_CITIES, regions: JAPAN_REGIONS, events: JAPAN_EVENTS },
   { cities: CHINA_CITIES, regions: CHINA_REGIONS, events: CHINA_EVENTS },
   { cities: RUSSIA_CITIES, regions: RUSSIA_REGIONS, events: RUSSIA_EVENTS },
+  { cities: TURKEY_CITIES, regions: TURKEY_REGIONS, events: TURKEY_EVENTS },
+  { cities: INDONESIA_CITIES, regions: INDONESIA_REGIONS, events: INDONESIA_EVENTS },
+  { cities: SOUTH_KOREA_CITIES, regions: SOUTH_KOREA_REGIONS, events: SOUTH_KOREA_EVENTS },
 ];
 
 export const ABROAD_CITIES: City[] = MODULES.flatMap((m) => m.cities);
