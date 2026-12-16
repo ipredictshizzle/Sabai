@@ -166,10 +166,10 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       cityZoom.current = region.camera.zoom;
       const cam = region.camera;
       const map = mapRef.current;
-      // Outside Thailand: frame all of the city's towns between the top bar and the bottom cards.
+      // Frame all of the city's towns between the top bar and the bottom cards (Phuket keeps its hand-set view).
       const near = (c: [number, number]) =>
         !region.frameKm || Math.hypot((c[0] - cam.center[0]) * 111.3 * Math.cos((cam.center[1] * Math.PI) / 180), (c[1] - cam.center[1]) * 110.6) <= region.frameKm;
-      const towns = landOf(region) === 'thailand' ? [] : ALL_ZONES.filter((z) => z.level === 'town' && cityOfZone(z.id)?.id === region.id && near(z.center));
+      const towns = region.id === 'phuket' ? [] : ALL_ZONES.filter((z) => z.level === 'town' && cityOfZone(z.id)?.id === region.id && near(z.center));
       if (map && towns.length > 1) {
         const b = new mapboxgl.LngLatBounds();
         for (const tw of towns) {
@@ -178,14 +178,14 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         }
         const small = isSmallScreen();
         const fit = map.cameraForBounds(b, {
-          // Town names sit to the right of their pins, so leave more room on the right.
-          padding: small ? { top: 140, bottom: 240, left: 16, right: 120 } : { top: 140, bottom: 230, left: 80, right: 220 },
+          // Town names can sit either side of their pins, so leave room on both sides.
+          padding: small ? { top: 150, bottom: 250, left: 80, right: 110 } : { top: 140, bottom: 230, left: 80, right: 220 },
           // Fit flat, then tilt: the tilt squeezes the far side, so zoom in a little to keep names readable.
           pitch: 0,
           bearing: cam.bearing,
         });
         if (fit?.center && fit.zoom != null) {
-          const zoom = Math.min(fit.zoom + (small ? 0.3 : 0.45), SPOT_ZOOM - 0.1);
+          const zoom = Math.min(fit.zoom + (small ? 0.1 : 0.45), SPOT_ZOOM - 0.1);
           cityZoom.current = zoom;
           map.flyTo({ center: fit.center, zoom, pitch: cam.pitch, bearing: cam.bearing, padding: NO_PADDING, duration: 3800, curve: 1.6, essential: true });
           return;
