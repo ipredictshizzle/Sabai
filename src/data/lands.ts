@@ -690,6 +690,39 @@ export const LANDS: Land[] = [
     whatLabels: { temples: '🛕 Temples & landmarks', party: '🍻 Bars & nights out', bike: '🛵 Rent a scooter or bike', trips: '🚤 Boats, tours & day trips', sunsets: '🌅 Sunsets & views' },
   },
   {
+    id: 'laos',
+    name: 'Laos',
+    iso: 'LA',
+    flag: '🇱🇦',
+    // Live cities run along the railway from Vientiane up to Luang Prabang.
+    bounds: [[100.0, 13.9], [107.7, 22.5]],
+    phoneCamera: { center: [102.5, 18.9], zoom: 5.6 },
+    tz: 'Asia/Vientiane',
+    camera: { center: [102.9, 18.9], zoom: 6.3, pitch: 35, bearing: 0 },
+    // Prices in Lao kip, which come in big numbers (about ₭20,000–22,000 to US$1 in 2025–26).
+    // Many tourist businesses also take Thai baht and US dollars; the ideas say so where it matters.
+    currency: {
+      format: (n) => `₭${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under ₭100,000', range: [1, 100000] },
+        { id: 'mid', label: '₭100,000 – 400,000', range: [100000, 400000] },
+        { id: 'high', label: '₭400,000 – 1,500,000', range: [400000, 1500000] },
+        { id: 'top', label: '₭1,500,000+', range: [1500000, Infinity] },
+      ],
+    },
+    categoryLabels: { nightlife: '🍻 Bars & nightlife', temples: '🛕 Temples & museums', rentals: '🛵 Scooter & bike hire', activities: '🎟️ Things to do', viewpoints: '🌄 Views & waterfalls' },
+    categoryIcons: { nightlife: '🍻', activities: '🎟️', viewpoints: '🌄' },
+    mapboxCategories: {
+      nightlife: ['bar', 'pub', 'nightclub'],
+      temples: ['buddhist_temple', 'temple', 'place_of_worship', 'historic_site', 'museum'],
+      viewpoints: ['viewpoint', 'park', 'waterfall'],
+      activities: ['tourist_attraction', 'museum', 'market', 'tours'],
+    },
+    whatLabels: { temples: '🛕 Temples & landmarks', party: '🍻 Bars & nights out', bike: '🛵 Rent a scooter or bike', trips: '🛶 Rivers, caves & day trips', sunsets: '🌅 Sunsets & views', beach: '💧 Lagoons & swimming', hiking: '🥾 Viewpoint hikes & climbing' },
+  },
+  {
     id: 'philippines',
     name: 'Philippines',
     iso: 'PH',
@@ -897,6 +930,105 @@ export const LANDS: Land[] = [
     categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍷', temples: '🏛️', viewpoints: '🏔️' },
     mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub', 'winery'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'], activities: ['tourist_attraction', 'museum', 'market', 'tours'] },
     whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Landmarks & street art', food: '🦐 Seafood, empanadas & food', party: '🍷 Wine, pisco & nights out', bike: '🚲 Hire a bike, car or gear', trips: '🍇 Wineries, tours & day trips', sunsets: '🌄 Views, sunsets & stars', hiking: '🥾 Treks & hikes', beach: '🏖️ Beaches & surf' },
+  },
+  {
+    id: 'ecuador',
+    name: 'Ecuador',
+    iso: 'EC',
+    flag: '🇪🇨',
+    // Live cities: Quito, Baños and Cuenca in the Andes, and the Galápagos about 1,000 km out in the Pacific,
+    // so the box and cameras reach west far enough to take in the islands.
+    bounds: [[-92.0, -5.0], [-75.0, 1.6]],
+    phoneCamera: { center: [-84.3, -1.4], zoom: 3.8 },
+    // Mainland time (UTC−5, no summer time). The Galápagos city sets Pacific/Galapagos (UTC−6).
+    tz: 'America/Guayaquil',
+    camera: { center: [-84.3, -1.3], zoom: 4.7, pitch: 35, bearing: 0 },
+    // Ecuador's own currency is the US dollar (since 2000), so prices are real dollars. "US$", as for Cambodia,
+    // so nobody mistakes them for another dollar.
+    currency: {
+      format: (n) => `US$${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under US$10', range: [1, 10] },
+        { id: 'mid', label: 'US$10 – 30', range: [10, 30] },
+        { id: 'high', label: 'US$30 – 100', range: [30, 100] },
+        { id: 'top', label: 'US$100+', range: [100, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, food: '🍲 Food', nightlife: '🍹 Bars & nightlife', temples: '⛪ Churches, museums & landmarks', viewpoints: '🌋 Volcanoes, views & nature', rentals: '🚲 Bike & car hire', activities: '🎟️ Things to do & tours' },
+    categoryIcons: { ...EUROPE.categoryIcons, food: '🍲', nightlife: '🍹', temples: '⛪', viewpoints: '🌋' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'], activities: ['tourist_attraction', 'museum', 'market', 'tours'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '⛪ Churches & landmarks', food: '🍲 Food, markets & chocolate', party: '🍹 Canelazo, bars & nights out', bike: '🚲 Hire a bike or buggy', trips: '🐢 Tours, boats & day trips', sunsets: '🌋 Views & volcanoes', hiking: '🥾 Hikes & treks', beach: '🤿 Beaches & snorkelling', chill: '♨️ Hot springs & chill' },
+  },
+  {
+    id: 'nepal',
+    name: 'Nepal',
+    iso: 'NP',
+    flag: '🇳🇵',
+    // Live cities (Kathmandu, Pokhara, Chitwan) sit in the middle of the country, so the camera stays there.
+    bounds: [[80.0, 26.3], [88.3, 30.5]],
+    phoneCamera: { center: [84.5, 28.0], zoom: 5.8 },
+    // UTC+5:45 all year (no summer time); the app works from real tz offsets, so the 45 minutes are handled.
+    tz: 'Asia/Kathmandu',
+    camera: { center: [84.5, 27.95], zoom: 6.6, pitch: 35, bearing: 0 },
+    currency: {
+      format: (n) => `Rs ${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under Rs 500', range: [1, 500] },
+        { id: 'mid', label: 'Rs 500 – 2,000', range: [500, 2000] },
+        { id: 'high', label: 'Rs 2,000 – 6,000', range: [2000, 6000] },
+        { id: 'top', label: 'Rs 6,000+', range: [6000, Infinity] },
+      ],
+    },
+    categoryLabels: { food: '🥟 Food', nightlife: '🍺 Bars & live music', temples: '🛕 Temples & stupas', viewpoints: '🏔️ Views & nature', fitness: '🧘 Yoga & fitness', rentals: '🛵 Taxis & bike hire', activities: '🎟️ Things to do' },
+    categoryIcons: { food: '🥟', nightlife: '🍺', viewpoints: '🏔️', fitness: '🧘', activities: '🎟️' },
+    mapboxCategories: {
+      nightlife: ['bar', 'pub', 'nightclub'],
+      temples: ['temple', 'buddhist_temple', 'place_of_worship', 'historic_site', 'monument', 'museum'],
+      viewpoints: ['viewpoint', 'park', 'garden'],
+      fitness: ['fitness_center', 'yoga_studio'],
+      rentals: ['bike_rental', 'car_rental'],
+      activities: ['tourist_attraction', 'museum', 'market', 'tours'],
+    },
+    whatLabels: { temples: '🛕 Temples, stupas & squares', food: '🥟 Momos, dal bhat & food', party: '🍺 Bars & live music', bike: '🛵 Ride apps & bike hire', trips: '🚙 Safaris, flights & tours', sunsets: '🏔️ Mountain views & sunsets', chill: '🧘 Yoga, meditation & massage', hiking: '🥾 Treks & hikes' },
+  },
+  {
+    id: 'srilanka',
+    name: 'Sri Lanka',
+    iso: 'LK',
+    flag: '🇱🇰',
+    bounds: [[79.3, 5.6], [82.2, 10.0]],
+    phoneCamera: { center: [80.7, 7.6], zoom: 6.2 },
+    // UTC+5:30 all year (no summer time).
+    tz: 'Asia/Colombo',
+    camera: { center: [80.7, 7.55], zoom: 7.0, pitch: 35, bearing: 0 },
+    // "Rs" is how rupees are written on Sri Lankan price tags (also "Rs." or "LKR").
+    currency: {
+      format: (n) => `Rs ${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under Rs 1,500', range: [1, 1500] },
+        { id: 'mid', label: 'Rs 1,500 – 5,000', range: [1500, 5000] },
+        { id: 'high', label: 'Rs 5,000 – 15,000', range: [5000, 15000] },
+        { id: 'top', label: 'Rs 15,000+', range: [15000, Infinity] },
+      ],
+    },
+    categoryLabels: { food: '🍛 Food', nightlife: '🍹 Bars & nightlife', temples: '🛕 Temples, ruins & landmarks', viewpoints: '🌄 Views & nature', fitness: '🧘 Yoga, Ayurveda & fitness', rentals: '🛺 Tuk-tuks & scooter hire', activities: '🎟️ Things to do & tours' },
+    categoryIcons: { food: '🍛', nightlife: '🍹', viewpoints: '🌄', fitness: '🧘', rentals: '🛺', activities: '🎟️' },
+    mapboxCategories: {
+      nightlife: ['bar', 'pub', 'nightclub'],
+      temples: ['temple', 'buddhist_temple', 'place_of_worship', 'historic_site', 'monument', 'museum'],
+      viewpoints: ['viewpoint', 'park', 'garden', 'waterfall'],
+      fitness: ['fitness_center', 'yoga_studio', 'spa'],
+      rentals: ['car_rental', 'bike_rental'],
+      activities: ['tourist_attraction', 'museum', 'market', 'tours', 'scuba_diving_shop'],
+    },
+    whatLabels: { temples: '🛕 Temples & ancient cities', food: '🍛 Rice & curry, hoppers & seafood', party: '🍹 Bars & beach nights', bike: '🛺 Tuk-tuks, drivers & scooters', trips: '🐋 Safaris, whales, trains & tours', sunsets: '🌅 Sunsets & views', chill: '🧘 Yoga, Ayurveda & chill', beach: '🏄 Beaches, surf & snorkelling', hiking: '🥾 Hikes & climbs', football: '🏏 Cricket' },
   },
 ];
 
