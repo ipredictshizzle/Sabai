@@ -23,6 +23,7 @@ import SocialHub, { PostCard, type HubTab } from './components/SocialHub';
 import { useSocial } from './lib/useSocial';
 import type { Post } from './lib/posts';
 import TelegramIcon from './components/TelegramIcon';
+import BottomNav, { ContactSheet } from './components/BottomNav';
 import { TELEGRAM_URL } from './config/contact';
 import { useProfile, useSession } from './lib/auth';
 import type { Region } from './data/regions';
@@ -88,6 +89,7 @@ export default function App() {
   const [share, setShare] = useState<{ body: string; label: string } | null>(null);
   const [hubTab, setHubTab] = useState<HubTab>('feed');
   const [chatId, setChatId] = useState<string | null>(null);
+  const [contactOpen, setContactOpen] = useState(false);
   const [openPost, setOpenPost] = useState<Post | null>(null);
   const openChat = useCallback((id: string) => {
     setProfileId(null);
@@ -229,6 +231,20 @@ export default function App() {
     mapApi.current?.showPlaces([]);
     mapApi.current?.showWorld();
   }, [focusZone]);
+
+  // Bottom bar 🌍: close whatever is open and fly back out to the globe.
+  const goGlobe = useCallback(() => {
+    setHubOpen(false);
+    setContactOpen(false);
+    setShowAccount(false);
+    setProfileId(null);
+    setSurprise(null);
+    setPlansOpen(false);
+    setEventsOpen(false);
+    setPlace(null);
+    setCountry(null);
+    backToWorld();
+  }, [backToWorld]);
 
   const selectPlace = useCallback((p: Place) => {
     setPlace(p);
@@ -525,7 +541,8 @@ export default function App() {
   );
 
   return (
-    <div className="app">
+    <>
+    <div className="app app--nav">
       <SabaiMap
         ref={mapApi}
         view={view}
@@ -572,10 +589,7 @@ export default function App() {
           )}
         </nav>
         <div className="topbar__actions">
-          <button className="icon-btn icon-btn--social" onClick={() => setHubOpen(true)} aria-label={social.badge ? t('Chats, friends and photos ({n} new)', { n: social.badge }) : t('Chats, friends and photos')}>
-            💬{social.badge > 0 && <b className="icon-btn__badge">{social.badge > 9 ? '9+' : social.badge}</b>}
-          </button>
-          <a className="icon-btn icon-btn--tg" href={TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label={t('Sabai on Telegram')}>
+          <a className="icon-btn icon-btn--tg" href={view !== 'world' && land.telegram ? land.telegram.url : TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label={t('Sabai on Telegram')}>
             <TelegramIcon size={19} />
           </a>
           <button className="icon-btn icon-btn--help" onClick={() => setShowWelcome(true)} aria-label={t('How Sabai works')}>
@@ -825,6 +839,28 @@ export default function App() {
           onOpenProfile={setProfileId}
         />
       )}
+      {contactOpen && <ContactSheet current={view === 'world' ? undefined : landId} onClose={() => setContactOpen(false)} />}
     </div>
+    {!showWelcome && (
+      <BottomNav
+        active={contactOpen ? 'contact' : hubOpen ? 'chats' : view === 'world' && !showAccount && !profileId ? 'globe' : null}
+        chatBadge={social.badge}
+        onGlobe={goGlobe}
+        onChats={() => {
+          setContactOpen(false);
+          setShowAccount(false);
+          setProfileId(null);
+          setHubTab('chats');
+          setChatId(null);
+          setHubOpen(true);
+        }}
+        onContact={() => {
+          setHubOpen(false);
+          setShowAccount(false);
+          setContactOpen((o) => !o);
+        }}
+      />
+    )}
+    </>
   );
 }

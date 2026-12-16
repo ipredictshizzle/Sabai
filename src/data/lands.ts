@@ -83,6 +83,7 @@ const EURO_BUDGETS: Land['currency']['budgets'] = [
 export const LANDS: Land[] = [
   {
     id: 'thailand',
+    telegram: { url: 'https://t.me/SabaiSabaiTH', handle: '@SabaiSabaiTH' },
     name: 'Thailand',
     iso: 'TH',
     flag: '🇹🇭',
@@ -104,6 +105,7 @@ export const LANDS: Land[] = [
   },
   {
     id: 'uk',
+    telegram: { url: 'https://t.me/sabaiUK', handle: '@sabaiUK' },
     name: 'United Kingdom',
     iso: 'GB',
     flag: '🇬🇧',
@@ -127,6 +129,7 @@ export const LANDS: Land[] = [
   },
   {
     id: 'poland',
+    telegram: { url: 'https://t.me/SabaiPL', handle: '@SabaiPL' },
     name: 'Poland',
     iso: 'PL',
     flag: '🇵🇱',

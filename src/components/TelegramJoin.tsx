@@ -21,16 +21,26 @@ export default function TelegramJoin({ label = 'Join Sabai Paradise on Telegram'
   );
 }
 
-export function TelegramQrCard({ onClose }: { onClose: () => void }) {
+/** A Telegram group other than the main channel (e.g. Sabai UK), shown in the same QR card. */
+export interface TgGroup {
+  url: string;
+  handle: string;
+  title: string;
+  text: string;
+}
+
+export function TelegramQrCard({ onClose, group }: { onClose: () => void; group?: TgGroup }) {
   useLang();
   const [qr, setQr] = useState<string | null>(null);
+  const url = group?.url ?? TELEGRAM_URL;
+  const handle = group?.handle ?? TELEGRAM_HANDLE;
   useEffect(() => {
-    QRCode.toDataURL(TELEGRAM_URL, { width: 520, margin: 1, color: { dark: '#14172b', light: '#ffffff' } })
+    QRCode.toDataURL(url, { width: 520, margin: 1, color: { dark: '#14172b', light: '#ffffff' } })
       .then(setQr)
       .catch(() => setQr(null));
-  }, []);
+  }, [url]);
   return (
-    <div className="modal tg-modal" role="dialog" aria-label={t('Sabai Paradise on Telegram')} onClick={onClose}>
+    <div className="modal tg-modal" role="dialog" aria-label={group ? group.title : t('Sabai Paradise on Telegram')} onClick={onClose}>
       <div className="modal__card tg-qr" onClick={(e) => e.stopPropagation()}>
         <button className="card__close" onClick={onClose} aria-label={t('Close')}>
           ×
@@ -38,11 +48,11 @@ export function TelegramQrCard({ onClose }: { onClose: () => void }) {
         <span className="tg-qr__badge">
           <TelegramIcon size={30} />
         </span>
-        <h2>Sabai Paradise</h2>
-        <p>{t('Our Telegram channel for all of Thailand: what’s on, meet-ups, deals and news from Phuket to Bangkok, Pattaya and the islands. Scan with your phone camera or tap below.')}</p>
-        {qr && <img className="tg-qr__code" src={qr} alt={t('QR code for {url}', { url: TELEGRAM_URL })} width={220} height={220} />}
-        <a className="btn btn--tg" href={TELEGRAM_URL} target="_blank" rel="noreferrer">
-          <TelegramIcon size={18} /> {t('Join {handle}', { handle: TELEGRAM_HANDLE })}
+        <h2>{group ? group.title : 'Sabai Paradise'}</h2>
+        <p>{group ? group.text : t('Our Telegram channel for all of Thailand: what’s on, meet-ups, deals and news from Phuket to Bangkok, Pattaya and the islands. Scan with your phone camera or tap below.')}</p>
+        {qr && <img className="tg-qr__code" src={qr} alt={t('QR code for {url}', { url })} width={220} height={220} />}
+        <a className="btn btn--tg" href={url} target="_blank" rel="noreferrer">
+          <TelegramIcon size={18} /> {t('Join {handle}', { handle })}
         </a>
         <a className="tg-qr__founder" href={FOUNDER_TELEGRAM_URL} target="_blank" rel="noreferrer">
           {t('Questions? Message the founder')} <strong>@{FOUNDER_TELEGRAM}</strong>
