@@ -205,6 +205,7 @@ export const CHINA_REGIONS: Region[] = [
     pin: [116.391, 39.912],
     pinAnchor: 'bottom',
     camera: { center: [116.4, 39.93], zoom: 11.2, pitch: 55, bearing: -10 },
+    frameKm: 20,
     photoTitles: ['Forbidden City', 'Temple of Heaven', 'Great Wall of China', 'Summer Palace', 'Beihai Park'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Temple_of_Heaven_20160323_01.jpg/960px-Temple_of_Heaven_20160323_01.jpg',

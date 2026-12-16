@@ -178,14 +178,16 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         }
         const small = isSmallScreen();
         const fit = map.cameraForBounds(b, {
-          padding: small ? { top: 140, bottom: 240, left: 20, right: 20 } : { top: 140, bottom: 230, left: 80, right: 80 },
+          // Town names sit to the right of their pins, so leave more room on the right.
+          padding: small ? { top: 140, bottom: 240, left: 16, right: 120 } : { top: 140, bottom: 230, left: 80, right: 220 },
           // Fit flat, then tilt: the tilt squeezes the far side, so zoom in a little to keep names readable.
           pitch: 0,
           bearing: cam.bearing,
         });
         if (fit?.center && fit.zoom != null) {
-          cityZoom.current = Math.min(fit.zoom + 0.45, SPOT_ZOOM - 0.1);
-          map.flyTo({ center: fit.center, zoom: Math.min(fit.zoom + 0.45, SPOT_ZOOM - 0.1), pitch: cam.pitch, bearing: cam.bearing, padding: NO_PADDING, duration: 3800, curve: 1.6, essential: true });
+          const zoom = Math.min(fit.zoom + (small ? 0.3 : 0.45), SPOT_ZOOM - 0.1);
+          cityZoom.current = zoom;
+          map.flyTo({ center: fit.center, zoom, pitch: cam.pitch, bearing: cam.bearing, padding: NO_PADDING, duration: 3800, curve: 1.6, essential: true });
           return;
         }
       }

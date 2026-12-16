@@ -354,6 +354,7 @@ export const USA_REGIONS: Region[] = [
     pin: [-115.17, 36.12],
     pinAnchor: 'left',
     camera: { center: [-115.15, 36.12], zoom: 10.1, pitch: 50, bearing: 0 },
+    frameKm: 15,
     photoTitles: ['Las Vegas Strip', 'Fountains of Bellagio', 'Fremont Street Experience', 'Sphere (venue)', 'Red Rock Canyon National Conservation Area'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Las_Vegas_Strip_at_night_2023.jpg/1280px-Las_Vegas_Strip_at_night_2023.jpg',
@@ -386,6 +387,7 @@ export const USA_REGIONS: Region[] = [
     pin: [-81.38, 28.54],
     pinAnchor: 'bottom',
     camera: { center: [-81.47, 28.47], zoom: 10.0, pitch: 50, bearing: 0 },
+    frameKm: 25,
     photoTitles: ['Walt Disney World', 'Magic Kingdom', 'Universal Orlando', 'Lake Eola Park', 'Kennedy Space Center Visitor Complex'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Cinderella_Castle_January_2021.jpg/1280px-Cinderella_Castle_January_2021.jpg',

@@ -196,7 +196,8 @@ export const JAPAN_REGIONS: Region[] = [
     circle: { center: [135.63, 34.67], radiusKm: 20 },
     pin: [135.5, 34.68],
     pinAnchor: 'top',
-    camera: { center: [135.66, 34.672], zoom: 10.1, pitch: 50, bearing: -5 },
+    camera: { center: [135.5, 34.68], zoom: 10.6, pitch: 50, bearing: -5 },
+    frameKm: 12,
     photoTitles: ['Osaka Castle', 'Dōtonbori', 'Tsūtenkaku', 'Umeda Sky Building', 'Tōdai-ji'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Osaka_Castle_Outer_Moat_and_Osaka_Business_Park%2C_November_2016.jpg/1280px-Osaka_Castle_Outer_Moat_and_Osaka_Business_Park%2C_November_2016.jpg',
