@@ -176,7 +176,11 @@ export const MALDIVES_REGIONS: Region[] = [
     // Malé, the airport island, Hulhumalé and Villimalé all sit within about 5 km.
     frameKm: 5,
     photoTitles: ['Malé', 'Malé Friday Mosque', 'Hulhumalé', 'Velana International Airport', 'Islamic Centre (Maldives)'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Male-total.jpg/960px-Male-total.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Male_skyline.jpg/960px-Male_skyline.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Male%27_Hukuru_Miskiy_1.jpg/960px-Male%27_Hukuru_Miskiy_1.jpg',
+    ],
   },
   {
     id: 'maafushi',
@@ -192,7 +196,11 @@ export const MALDIVES_REGIONS: Region[] = [
     // 40–60 km north across Malé, stay off-screen until you zoom out or pick them.
     frameKm: 8,
     photoTitles: ['Maafushi (Kaafu Atoll)', 'Guraidhoo (Kaafu Atoll)', 'Thulusdhoo', 'Dhiffushi (Kaafu Atoll)', 'Gulhi'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Buiobuione_Maafushi_Port.jpg/960px-Buiobuione_Maafushi_Port.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Bikini_Beach_Himmafushi.jpg/960px-Bikini_Beach_Himmafushi.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Meeru_%26_Dhiffushi.jpg/960px-Meeru_%26_Dhiffushi.jpg',
+    ],
   },
   {
     id: 'ari',
@@ -208,7 +216,11 @@ export const MALDIVES_REGIONS: Region[] = [
     // Thoddoo, 70–100 km north, stay off-screen until you zoom out.
     frameKm: 18,
     photoTitles: ['Dhigurah (Alif Dhaalu Atoll)', 'Ithaa', 'Ukulhas', 'Rasdhoo', 'Thoddoo'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Walhai_Front_2.jpg/960px-Walhai_Front_2.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Dhangethi_from_above.jpg/960px-Dhangethi_from_above.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Kuramathi_Sandbank_001.jpg/960px-Kuramathi_Sandbank_001.jpg',
+    ],
   },
 ];
 
