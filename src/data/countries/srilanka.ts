@@ -209,7 +209,11 @@ export const SRI_LANKA_REGIONS: Region[] = [
     // Mount Lavinia, Kelaniya and Negombo are short trips: open on the centre.
     frameKm: 5,
     photoTitles: ['Colombo', 'Gangaramaya Temple', 'Galle Face Green', 'Jami Ul-Alfar Mosque', 'Seema Malaka'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Colombo_skyline_2024.jpg/960px-Colombo_skyline_2024.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Beira_Lake_and_Gangaramaya_Temple.jpg/960px-Beira_Lake_and_Gangaramaya_Temple.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Seema_Malaka_temple.JPG/960px-Seema_Malaka_temple.JPG',
+    ],
   },
   {
     id: 'kandy',
@@ -220,12 +224,16 @@ export const SRI_LANKA_REGIONS: Region[] = [
     circle: { center: [80.75, 7.05], radiusKm: 30 },
     pin: [80.637, 7.293],
     pinAnchor: 'right',
-    camera: { center: [80.615, 7.25], zoom: 11.6, pitch: 55, bearing: -10 },
-    // Open on Kandy, Peradeniya, the three temples and Ambuluwawa; Nuwara Eliya, Horton Plains, Ella,
-    // Adam's Peak and the Knuckles are further trips and stay off-screen until you zoom out.
-    frameKm: 15,
+    camera: { center: [80.62, 7.275], zoom: 12.0, pitch: 55, bearing: -10 },
+    // Open on Kandy, Peradeniya and the Hanthana hills; the three temples, Ambuluwawa, Nuwara Eliya, Horton
+    // Plains, Ella, Adam's Peak and the Knuckles are trips and stay off-screen until you zoom out.
+    frameKm: 5,
     photoTitles: ['Temple of the Tooth', 'Kandy Lake', 'Nine Arch Bridge', 'Nuwara Eliya', 'Royal Botanic Gardens, Peradeniya'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Kandy_Lake_and_the_Temple_of_the_Sacred_Tooth_Relic%2C_Kandy.jpg/960px-Kandy_Lake_and_the_Temple_of_the_Sacred_Tooth_Relic%2C_Kandy.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Sri_Lanka%2C_Panorama_of_Kandy_city_on_hills.jpg/960px-Sri_Lanka%2C_Panorama_of_Kandy_city_on_hills.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Nine_arch_bridge_1.jpg/960px-Nine_arch_bridge_1.jpg',
+    ],
   },
   {
     id: 'southcoast',
@@ -240,7 +248,11 @@ export const SRI_LANKA_REGIONS: Region[] = [
     // Hikkaduwa is a further trip up the coast: open on Galle to Mirissa.
     frameKm: 18,
     photoTitles: ['Galle Fort', 'Unawatuna', 'Mirissa', 'Weligama', 'Galle Lighthouse'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/SL_Galle_Fort_asv2020-01_img24.jpg/960px-SL_Galle_Fort_asv2020-01_img24.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Mirissa_beach_aerial_%2829448581263%29.jpg/960px-Mirissa_beach_aerial_%2829448581263%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Weligama_beach_%282%29.jpg/960px-Weligama_beach_%282%29.jpg',
+    ],
   },
   {
     id: 'sigiriya',
@@ -251,12 +263,16 @@ export const SRI_LANKA_REGIONS: Region[] = [
     circle: { center: [80.7, 8.1], radiusKm: 30 },
     pin: [80.76, 7.957],
     pinAnchor: 'right',
-    camera: { center: [80.8, 7.96], zoom: 10.6, pitch: 55, bearing: -10 },
-    // Open on Sigiriya, Dambulla, Habarana, Minneriya and Polonnaruwa; Anuradhapura and Mihintale (1.5–2 hours
-    // north-west) stay off-screen until you zoom out.
-    frameKm: 25,
+    camera: { center: [80.75, 7.95], zoom: 10.8, pitch: 55, bearing: -10 },
+    // Open on Sigiriya, Dambulla, Habarana and Minneriya; Polonnaruwa (about an hour east) and Anuradhapura
+    // and Mihintale (1.5–2 hours north-west) stay off-screen until you zoom out.
+    frameKm: 15,
     photoTitles: ['Sigiriya', 'Dambulla cave temple', 'Polonnaruwa', 'Gal Vihara', 'Ruwanwelisaya'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Sigiriya_rock_from_a_distance.jpg/960px-Sigiriya_rock_from_a_distance.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Exterior_of_Dambulla_cave_temple_1.jpg/960px-Exterior_of_Dambulla_cave_temple_1.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Gal_Vihara_-_General.jpg/960px-Gal_Vihara_-_General.jpg',
+    ],
   },
 ];
 

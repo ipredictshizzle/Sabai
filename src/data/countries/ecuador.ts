@@ -208,12 +208,16 @@ export const ECUADOR_REGIONS: Region[] = [
     circle: { center: [-78.5, -0.19], radiusKm: 14 },
     pin: [-78.5, -0.2],
     pinAnchor: 'left',
-    camera: { center: [-78.5, -0.205], zoom: 12.2, pitch: 55, bearing: -10 },
-    // Open on the city; Mitad del Mundo (about 25 km north), Mindo, Otavalo and Cotopaxi are day trips and stay
-    // off-screen until you zoom out.
-    frameKm: 10,
+    camera: { center: [-78.495, -0.205], zoom: 12.6, pitch: 55, bearing: -10 },
+    // Open on the Old Town, La Mariscal, La Carolina and Guápulo. The TelefériQo, Mitad del Mundo (about 25 km north),
+    // Mindo, Otavalo and Cotopaxi stay off-screen until you zoom out.
+    frameKm: 4.5,
     photoTitles: ['Historic Center of Quito', 'Basílica del Voto Nacional', 'El Panecillo', 'Ciudad Mitad del Mundo', 'Cotopaxi'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Quito_Panorama_of_the_historic_center_from_Casa_Bella_Vista_01.jpg/960px-Quito_Panorama_of_the_historic_center_from_Casa_Bella_Vista_01.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bas%C3%ADlica_del_Voto_Nacional%2C_Quito_01.jpg/960px-Bas%C3%ADlica_del_Voto_Nacional%2C_Quito_01.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Plaza_Grande_-_Quito.jpg/960px-Plaza_Grande_-_Quito.jpg',
+    ],
   },
   {
     id: 'galapagos',
@@ -227,7 +231,11 @@ export const ECUADOR_REGIONS: Region[] = [
     camera: { center: [-90.3, -0.7], zoom: 8.6, pitch: 45, bearing: -10 },
     // The three inhabited islands are 70–80 km apart; the whole group is framed on arrival.
     photoTitles: ['Galápagos Islands', 'Galápagos tortoise', 'Bartolomé Island', 'Puerto Ayora', 'Isabela Island (Galápagos)'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Bartolome_Island%2C_Galapagos_%2850122421803%29.jpg/960px-Bartolome_Island%2C_Galapagos_%2850122421803%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/See_lions_in_San_Cristobal_Island%2C_Galapagos.jpg/960px-See_lions_in_San_Cristobal_Island%2C_Galapagos.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Blue-footed_Booby_couple%2C_North_Seymour%2C_Gal%C3%A1pagos_%2849705969197%29.jpg/960px-Blue-footed_Booby_couple%2C_North_Seymour%2C_Gal%C3%A1pagos_%2849705969197%29.jpg',
+    ],
   },
   {
     id: 'banos',
@@ -238,9 +246,15 @@ export const ECUADOR_REGIONS: Region[] = [
     circle: { center: [-78.36, -1.395], radiusKm: 9 },
     pin: [-78.4235, -1.397],
     pinAnchor: 'bottom',
-    camera: { center: [-78.36, -1.395], zoom: 12.0, pitch: 55, bearing: -10 },
+    camera: { center: [-78.415, -1.388], zoom: 13.0, pitch: 55, bearing: -10 },
+    // Open on the town and the slopes above it; the waterfall road and Río Verde are further east, off-screen.
+    frameKm: 4,
     photoTitles: ['Baños de Agua Santa', 'Pailón del Diablo', 'Tungurahua'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Tungurahua_above_Ba%C3%B1os.jpg/960px-Tungurahua_above_Ba%C3%B1os.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Pail%C3%B3n_del_Diablo%2C_R%C3%ADo_Verde%2C_Tungurahua.jpg/960px-Pail%C3%B3n_del_Diablo%2C_R%C3%ADo_Verde%2C_Tungurahua.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Swing_at_the_End_of_the_World%2C_Ba%C3%B1os%2C_Ecuador_%289466325427%29.jpg/960px-Swing_at_the_End_of_the_World%2C_Ba%C3%B1os%2C_Ecuador_%289466325427%29.jpg',
+    ],
   },
   {
     id: 'cuenca',
@@ -255,7 +269,11 @@ export const ECUADOR_REGIONS: Region[] = [
     // Open on the centre, El Barranco and Turi; Baños de Cuenca, Cajas, Gualaceo & Chordeleg and Ingapirca are trips.
     frameKm: 5,
     photoTitles: ['Cuenca, Ecuador', 'Ingapirca', 'Cajas National Park'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/C%C3%BApulas_de_la_Catedral_Nueva%2C_Cuenca_-_Ecuador.JPG/960px-C%C3%BApulas_de_la_Catedral_Nueva%2C_Cuenca_-_Ecuador.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Panor%C3%A1mica_desde_Turi_de_Cuenca_%28Ecuador%29_2.jpg/960px-Panor%C3%A1mica_desde_Turi_de_Cuenca_%28Ecuador%29_2.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/R%C3%ADo_Tomebamba_desde_el_Paseo_3_de_Noviembre%2C_Cuenca.jpg/960px-R%C3%ADo_Tomebamba_desde_el_Paseo_3_de_Noviembre%2C_Cuenca.jpg',
+    ],
   },
 ];
 
