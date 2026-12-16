@@ -1,4 +1,4 @@
-// Philippines: Manila, Cebu (with Moalboal, Oslob and Bohol), Palawan (El Nido and Coron) and Boracay.
+// Philippines: Manila, Cebu (with Moalboal, Oslob and Bohol), El Nido and Coron in Palawan, and Boracay.
 // Cities, map regions and big events. Prices are rough guides in Philippine pesos (₱, PHP) per person;
 // check before you go and review every few months.
 // Cannabis and all other drugs: illegal in the Philippines, with some of the most severe drug laws in the world,
@@ -11,7 +11,7 @@ import type { Region } from '../regions';
 import type { SabaiEvent } from '../events';
 import { MANILA_ZONES } from '../cities/manila';
 import { CEBU_ZONES } from '../cities/cebu';
-import { PALAWAN_ZONES } from '../cities/palawan';
+import { CORON_ZONES, ELNIDO_ZONES } from '../cities/palawan';
 import { BORACAY_ZONES } from '../cities/boracay';
 
 const SCOOTER_NOTE = 'You need a licence that covers motorbikes (a home licence in English is accepted for your first 90 days; otherwise bring an International Driving Permit) and a helmet. Insurers often refuse claims from unlicensed riders. Roads outside town can be rough and unlit at night.';
@@ -80,7 +80,7 @@ const CEBU_IDEAS: Idea[] = [
   { id: 'ceb-i-massage', emoji: '💆', name: 'Massage after the beach', what: 'chill', zone: 'ceb-uptown', category: 'activities', price: [400, 1200], note: 'About ₱400–1,200 for an hour. Tip about ₱100 if you liked it.' },
 ];
 
-const PALAWAN_IDEAS: Idea[] = [
+const ELNIDO_IDEAS: Idea[] = [
   { id: 'pal-i-tour-a', emoji: '🛶', name: 'El Nido Tour A: the lagoons', what: 'trips', zone: 'pal-big-lagoon', category: 'activities', price: [1400, 1800], note: `About ₱1,400–1,800 on a shared boat with lunch: Big Lagoon, Small Lagoon, Secret Lagoon, Shimizu Island and 7 Commandos Beach. The lagoons have daily caps and kayak fees: book a day or two ahead in high season. ${ETDF_NOTE}` },
   { id: 'pal-i-tour-b', emoji: '🐍', name: 'El Nido Tour B: caves and Snake Island', what: 'trips', zone: 'pal-snake', category: 'activities', price: [1300, 1800], note: `About ₱1,300–1,800 with lunch: Entalula Beach, Snake Island’s sandbar, Cudugnon Cave, Cathedral Cave and Pinagbuyutan Island. ${ETDF_NOTE}` },
   { id: 'pal-i-tour-c', emoji: '🏝️', name: 'El Nido Tour C: hidden beaches', what: 'trips', zone: 'pal-matinloc', category: 'activities', price: [1400, 2000], note: `About ₱1,400–2,000 with lunch: Hidden Beach, Secret Beach, Matinloc Shrine, Helicopter Island and Talisay Beach. The outer islands get rough seas, so it is the tour most often cancelled. ${ETDF_NOTE}` },
@@ -98,6 +98,15 @@ const PALAWAN_IDEAS: Idea[] = [
   { id: 'pal-i-massage', emoji: '💆', name: 'Massage after island hopping', what: 'chill', zone: 'pal-el-nido', category: 'activities', price: [500, 1000], note: 'About ₱500–1,000 for an hour; aloe after-sun treatments too.' },
   { id: 'pal-i-scooter', emoji: '🛵', name: 'Rent a scooter', what: 'bike', zone: 'pal-el-nido', category: 'rentals', price: [500, 800], per: 'a day', note: SCOOTER_NOTE + ' Fill up in town: petrol stations are few further north.' },
   { id: 'pal-i-ferry', emoji: '⛴️', name: 'Fast ferry from El Nido to Coron', what: 'trips', zone: 'pal-el-nido', category: 'activities', price: [1800, 2800], note: 'About ₱1,800–2,800 one way, roughly 4 hours, usually once or twice a day. Sailings are cancelled in rough weather, especially from June to October: keep a spare day.' },
+  { id: 'pal-i-tour-b-entalula', emoji: '🏖️', name: 'Lunch on Entalula or Shimizu', what: 'beach', zone: 'pal-entalula', category: 'beaches', price: null, note: 'Included in Tours A and B: the boat crews grill fish, pork and vegetables for a beach lunch. Bring water shoes for the coral at the shoreline.' },
+  { id: 'pal-i-caalan', emoji: '🌇', name: 'Quiet sunset at Caalan Beach', what: 'sunsets', zone: 'pal-caalan', category: 'viewpoints', price: [0, 0], note: 'Free. A short walk north of the town centre, with Cadlao Island on the horizon.' },
+  { id: 'pal-i-kayak', emoji: '🛶', name: 'Kayak to Cadlao Island', what: 'trips', zone: 'pal-cadlao', category: 'activities', price: [800, 1200], per: 'a day', note: 'Kayaks rent for about ₱800–1,200 a day near the town beach. Paddle across to Cadlao’s beaches on a calm morning; keep the eco-tourism fee receipt with you, and stay close to shore.' },
+  { id: 'pal-i-dolarog', emoji: '🏝️', name: 'Quiet afternoon at Dolarog Beach', what: 'beach', zone: 'pal-dolarog', category: 'beaches', price: [0, 0], note: 'Free. A calm little beach south of Las Cabanas with views of the islands; a tricycle from town is about ₱200 one way.' },
+  { id: 'pal-i-bucana', emoji: '🌾', name: 'Empty sand at Bucana Beach', what: 'beach', zone: 'pal-bucana', category: 'beaches', price: [0, 0], note: 'Free. Next to Nacpan but much quieter; combine both on a scooter day trip. Bring water and food.' },
+  { id: 'pal-i-cafe', emoji: '🥥', name: 'Smoothie bowls and coffee in town', what: 'food', zone: 'pal-el-nido', category: 'food', price: [150, 450], note: 'About ₱150–450. Cafés along the main streets do fruit shakes, smoothie bowls and good coffee: a fine breakfast before the boats leave at 9:00.' },
+];
+
+const CORON_IDEAS: Idea[] = [
   { id: 'pal-i-coron-tour', emoji: '🛶', name: 'Coron Island lagoon tour', what: 'trips', zone: 'pal-coron-island', category: 'activities', price: [1600, 2500], note: 'About ₱1,600–2,500 with lunch, plus each site’s entrance fee (usually ₱100–400 each, collected for the local Tagbanwa community): Kayangan Lake, Twin Lagoon, Barracuda Lake and a beach stop.' },
   { id: 'pal-i-kayangan', emoji: '🏞️', name: 'Kayangan Lake viewpoint', what: 'hiking', zone: 'pal-kayangan', category: 'viewpoints', price: null, note: 'Included in most Coron Island tours, with its own entrance fee. A steep climb of a few hundred steps to the famous viewpoint, then down to the lake. Go early, before the boats bunch up.' },
   { id: 'pal-i-barracuda', emoji: '🌡️', name: 'Snorkel Barracuda Lake', what: 'trips', zone: 'pal-barracuda', category: 'activities', price: null, note: 'A small entrance fee, usually on the lagoon tour. Dive down a few metres and feel the water turn hot; the limestone walls continue far below.' },
@@ -107,6 +116,18 @@ const PALAWAN_IDEAS: Idea[] = [
   { id: 'pal-i-escapade', emoji: '🏝️', name: 'Island escapade: Malcapuya and Banana Island', what: 'beach', zone: 'pal-malcapuya', category: 'beaches', price: [1800, 2800], note: 'About ₱1,800–2,800 with lunch, plus island fees. A long boat ride south to white sand and clear water; calmer seas from about November to May.' },
   { id: 'pal-i-siete', emoji: '🐟', name: 'Snorkel Siete Pecados', what: 'trips', zone: 'pal-siete', category: 'activities', price: null, note: 'A small marine-park fee; reached by a short boat ride or as a tour stop. Shallow coral and fish right by town; snorkel with a life vest if the current runs.' },
   { id: 'pal-i-coron-food', emoji: '🥥', name: 'Coron market and cashews', what: 'food', zone: 'pal-coron', category: 'food', price: [200, 800], note: 'About ₱200–800. Grilled fish and kinilaw at town eateries, and Palawan cashews from the market to take home.' },
+  { id: 'cor-i-cyc', emoji: '🐢', name: 'Snorkel at CYC Beach', what: 'beach', zone: 'cor-cyc', category: 'beaches', price: null, note: 'A short boat hop from town, often included in shorter tours, or hire a small boat. Easy, shallow snorkelling over seagrass and coral.' },
+  { id: 'cor-i-skeleton', emoji: '⚓', name: 'Snorkel over the Skeleton Wreck', what: 'trips', zone: 'cor-skeleton', category: 'activities', price: null, note: 'Included on many lagoon and reef tours. The wreck lies in a few metres of clear water: you can see it from the surface.' },
+  { id: 'cor-i-lusong', emoji: '🚤', name: 'Snorkel the Lusong Gunboat', what: 'trips', zone: 'cor-lusong', category: 'activities', price: null, note: 'A stop on some reef and wreck snorkelling tours. At low tide part of the wreck sits right at the surface, with corals growing all over it.' },
+  { id: 'cor-i-calauit', emoji: '🦒', name: 'Calauit Safari Park day trip', what: 'trips', zone: 'cor-calauit', category: 'activities', price: null, note: 'A long day: about 2–3 hours each way by road and a short boat crossing, so most people book a tour from Coron town (often with Black Island or a beach). Feed giraffes from a platform and see the endemic Calamian deer. Park fees are paid at the entrance.' },
+  { id: 'cor-i-black-island', emoji: '🏝️', name: 'Black Island', what: 'beach', zone: 'cor-black-island', category: 'beaches', price: null, note: 'Usually combined with Calauit on a long tour from Coron. Dark limestone cliffs, caves and a white beach; bring a torch for the caves.' },
+  { id: 'cor-i-concepcion', emoji: '💦', name: 'Concepcion Falls', what: 'hiking', zone: 'cor-concepcion', category: 'viewpoints', price: [0, 100], note: 'A small fee. A cool freshwater swim on the west side of Busuanga, about 1.5 hours from Coron town by road; a good stop when the sea is too rough for boats.' },
+  { id: 'cor-i-scooter', emoji: '🛵', name: 'Rent a scooter', what: 'bike', zone: 'pal-coron', category: 'rentals', price: [500, 800], per: 'a day', note: SCOOTER_NOTE + ' The road to the airport and the north is paved; side roads are not.' },
+  { id: 'cor-i-massage', emoji: '💆', name: 'Massage after diving', what: 'chill', zone: 'pal-coron', category: 'activities', price: [400, 1000], note: 'About ₱400–1,000 for an hour in the small spas along the main road.' },
+  { id: 'cor-i-reef-tour', emoji: '🐠', name: 'Reef and wreck snorkelling tour', what: 'trips', zone: 'cor-coral-garden', category: 'activities', price: [1500, 2500], note: 'About ₱1,500–2,500 with lunch, plus site fees: usually Coral Garden, the Skeleton Wreck, Siete Pecados and a beach. A good pair with the lagoon tour on another day.' },
+  { id: 'cor-i-ferry', emoji: '⛴️', name: 'Fast ferry from Coron to El Nido', what: 'trips', zone: 'pal-coron', category: 'activities', price: [1800, 2800], note: 'About ₱1,800–2,800 one way, roughly 4 hours. Sailings stop in rough weather, especially from June to October; flights via Manila are the back-up.' },
+  { id: 'cor-i-bars', emoji: '🍻', name: 'Sundowners by the bay in town', what: 'party', zone: 'pal-coron', category: 'nightlife', price: [100, 400], note: 'Beers about ₱80–150. Coron is a quiet, dive-town kind of place: a few bay-view bars and live music, early nights before early boats.' },
+  { id: 'cor-i-atwayan', emoji: '🏖️', name: 'Swim and snorkel at Atwayan Beach', what: 'beach', zone: 'cor-atwayan', category: 'beaches', price: null, note: 'A stop on some Coron Island tours, with its own small fee. Clear water and coral right off the beach.' },
 ];
 
 const BORACAY_IDEAS: Idea[] = [
@@ -128,6 +149,10 @@ const BORACAY_IDEAS: Idea[] = [
   { id: 'bor-i-ariels', emoji: '🤸', name: 'Cliff jumping at Ariel’s Point', what: 'trips', zone: 'bor-ariels', category: 'activities', price: [3500, 4000], note: 'About ₱3,500–4,000 for a day trip with boat, lunch and drinks. Cliffs from about 3 to 15 m, kayaks and snorkelling. Jump only where the staff say it is deep enough.' },
   { id: 'bor-i-massage', emoji: '💆', name: 'Massage by the beach', what: 'chill', zone: 'bor-station-2', category: 'activities', price: [500, 1000], note: 'About ₱500–1,000 for an hour at a licensed spa; beach massages are cheaper. A tip is appreciated.' },
   { id: 'bor-i-tambisaan', emoji: '🐠', name: 'Snorkel at Tambisaan', what: 'beach', zone: 'bor-tambisaan', category: 'beaches', price: [0, 300], note: 'Free; snorkel gear about ₱150–300. A small local beach with coral right off the shore; calm when White Beach is choppy.' },
+  { id: 'bor-i-ilig', emoji: '🪨', name: 'Hidden cove at Ilig-Iligan', what: 'beach', zone: 'bor-ilig-iligan', category: 'beaches', price: [0, 0], note: 'Free. A small, rocky cove on the north-east coast with little caves; quiet in the mornings.' },
+  { id: 'bor-i-bulabog-swim', emoji: '🌊', name: 'Calm swims on Bulabog', what: 'beach', zone: 'bor-kite-beach', category: 'beaches', price: [0, 0], note: 'Free. From about June to October, when the south-west wind makes White Beach choppy, Bulabog is calm and quiet; in the windy months it belongs to the kitesurfers.' },
+  { id: 'bor-i-paddleboard', emoji: '🏄', name: 'Stand-up paddleboard at sunrise', what: 'beach', zone: 'bor-station-1', category: 'activities', price: [500, 1000], per: 'an hour', note: 'Boards rent for about ₱500–1,000 an hour from the beach-front shops. Early morning, before the boats and wind, is calmest.' },
+  { id: 'bor-i-breakfast', emoji: '🍳', name: 'Breakfast on the beach path', what: 'food', zone: 'bor-station-1', category: 'food', price: [250, 600], note: 'About ₱250–600. Tables right on the sand, Filipino silog breakfasts (garlic rice, egg and tapa or longganisa) or pancakes, with the water a few steps away.' },
 ];
 
 export const PHILIPPINES_CITIES: City[] = [
@@ -166,20 +191,36 @@ export const PHILIPPINES_CITIES: City[] = [
     ],
   },
   {
-    id: 'palawan',
-    name: 'El Nido & Coron',
+    id: 'elnido',
+    name: 'El Nido',
     country: 'philippines',
-    zones: PALAWAN_ZONES,
-    ideas: PALAWAN_IDEAS,
+    zones: ELNIDO_ZONES,
+    ideas: ELNIDO_IDEAS,
     moods: [
       { label: '⛵ Island hopping', town: 'pal-bacuit', category: 'activities' },
       { label: '🛶 Lagoons', town: 'pal-bacuit', category: 'viewpoints' },
       { label: '🌅 Sunset bars', town: 'pal-corong', category: 'nightlife' },
       { label: '🏖️ Nacpan Beach', town: 'pal-north', category: 'beaches' },
       { label: '🧗 Taraw Cliff', town: 'pal-el-nido', category: 'viewpoints' },
+      { label: '🦞 Seafood grills', town: 'pal-el-nido', category: 'food' },
+      { label: '🏄 Surf at Duli', town: 'pal-north', category: 'fitness' },
+      { label: '🛵 Rent a scooter', town: 'pal-el-nido', category: 'rentals' },
+    ],
+  },
+  {
+    id: 'coron',
+    name: 'Coron',
+    country: 'philippines',
+    zones: CORON_ZONES,
+    ideas: CORON_IDEAS,
+    moods: [
       { label: '🏞️ Kayangan Lake', town: 'pal-coron-island', category: 'viewpoints' },
-      { label: '🚢 Wreck diving', town: 'pal-coron', category: 'activities' },
+      { label: '🛶 Lagoon tours', town: 'pal-coron-island', category: 'activities' },
+      { label: '🚢 Wreck diving', town: 'cor-wrecks', category: 'activities' },
+      { label: '⛰️ Mount Tapyas', town: 'pal-coron', category: 'viewpoints' },
       { label: '♨️ Hot springs', town: 'pal-coron', category: 'activities' },
+      { label: '🏝️ Island escapade', town: 'cor-south', category: 'beaches' },
+      { label: '🦒 Calauit safari', town: 'cor-busuanga', category: 'activities' },
     ],
   },
   {
@@ -233,16 +274,31 @@ export const PHILIPPINES_REGIONS: Region[] = [
     fallbackPhotos: [],
   },
   {
-    id: 'palawan',
-    name: 'El Nido & Coron',
-    tagline: 'Palawan’s limestone islands: El Nido’s lagoon tours A–D and sunset beaches, Coron’s clear lakes and Second World War wrecks.',
+    id: 'elnido',
+    name: 'El Nido',
+    tagline: 'Limestone islands and hidden lagoons on island-hopping tours A–D, sunset beaches and the long empty sands of Nacpan.',
     status: 'live',
     country: 'philippines',
-    circle: { center: [119.8, 11.6], radiusKm: 68 },
+    circle: { center: [119.39, 11.2], radiusKm: 14 },
     pin: [119.39, 11.18],
     pinAnchor: 'right',
-    camera: { center: [119.8, 11.6], zoom: 8.6, pitch: 45, bearing: 0 },
-    photoTitles: ['El Nido, Palawan', 'Bacuit Bay', 'Coron, Palawan', 'Kayangan Lake', 'Nacpan Beach'],
+    camera: { center: [119.38, 11.2], zoom: 10.6, pitch: 45, bearing: 0 },
+    photoTitles: ['El Nido, Palawan', 'Bacuit Bay', 'Miniloc Island', 'Nacpan Beach'],
+    fallbackPhotos: [],
+  },
+  {
+    id: 'coron',
+    name: 'Coron',
+    tagline: 'Crystal-clear Kayangan Lake and Coron Island’s lagoons, Second World War wreck dives and white-sand islands to the south.',
+    status: 'live',
+    country: 'philippines',
+    circle: { center: [120.1, 11.98], radiusKm: 18 },
+    pin: [120.205, 12.0],
+    pinAnchor: 'left',
+    camera: { center: [120.15, 11.98], zoom: 10.6, pitch: 45, bearing: 0 },
+    // Calauit and the southern islands are long day trips: open on the town, Coron Island and the wrecks.
+    frameKm: 20,
+    photoTitles: ['Coron, Palawan', 'Kayangan Lake', 'Coron Island', 'Barracuda Lake', 'Calauit Safari Park'],
     fallbackPhotos: [],
   },
   {

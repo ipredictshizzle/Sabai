@@ -62,7 +62,7 @@ const CUSCO_IDEAS: Idea[] = [
   { id: 'cus-i-cristo', emoji: '🌄', name: 'Sunset at Cristo Blanco', what: 'sunsets', zone: 'cus-cristo', category: 'viewpoints', price: [0, 0], note: 'Free. A steep walk up from San Blas (about 30 minutes) or a short taxi ride, with the whole city below. Head down before it gets fully dark, or take a taxi back.' },
   { id: 'cus-i-san-pedro', emoji: '🍹', name: 'Breakfast at San Pedro market', what: 'markets', zone: 'cus-san-pedro', category: 'food', price: [5, 20], note: 'About S/5–20. Fresh juice at the juice stalls (agree a price first), a bowl of soup at the counters, chicha morada and tamales. Keep an eye on your bag.' },
   { id: 'cus-i-andean-food', emoji: '🍲', name: 'Andean food: alpaca, quinoa and cuy', what: 'food', zone: 'cus-centro', category: 'food', price: [25, 90], note: 'About S/25–90. Try lomo saltado, quinoa soup, alpaca steak, rocoto relleno and, if you are curious, cuy (roast guinea pig), a festive Andean dish. Cusco also has many vegetarian and novoandino restaurants.' },
-  { id: 'cus-i-coca', emoji: '🍵', name: 'Coca tea and a slow first day', what: 'chill', zone: 'cus-san-blas', category: 'food', price: [0, 10], note: 'Mate de coca is offered free in most hotels and costs a few soles in cafés. ' + ALTITUDE + ' Many visitors sleep their first nights lower down, in the Sacred Valley (about 2,800 m), and see Cusco afterwards. Coca leaves are legal in Peru but not in most other countries: don’t take any home.' },
+  { id: 'cus-i-coca', emoji: '🍵', name: 'Coca tea and a slow first day', what: 'chill', zone: 'cus-centro', category: 'food', price: [0, 10], note: 'Mate de coca is offered free in most hotels and costs a few soles in cafés. ' + ALTITUDE + ' Many visitors sleep their first nights lower down, in the Sacred Valley (about 2,800 m), and see Cusco afterwards. Coca leaves are legal in Peru but not in most other countries: don’t take any home.' },
   { id: 'cus-i-san-blas', emoji: '🎨', name: 'Artisans and cafés of San Blas', what: 'markets', zone: 'cus-san-blas-plaza', category: 'activities', price: [0, 50], note: 'Free to wander. Climb the steep lanes from Hatun Rumiyoq, past the 12-angled stone, to the workshops of San Blas: retablos, ceramics and silver, plus small cafés with views.' },
   { id: 'cus-i-bars', emoji: '🍺', name: 'Craft beer and live music in Cusco', what: 'party', zone: 'cus-plaza', category: 'nightlife', price: [15, 40], note: 'Drinks about S/15–40. Pubs, craft breweries and salsa bars around the Plaza de Armas and Calle Procuradores. At altitude, alcohol hits harder. Agree taxi fares before you get in, or use a taxi app.' },
   { id: 'cus-i-pisac', emoji: '🧺', name: 'Pisac ruins and market', what: 'trips', zone: 'cus-pisac-ruins', category: 'temples', price: [70, 130], note: 'The ruins are on the Boleto Turístico. Take a taxi to the top entrance and walk down through the terraces to the village (about 2 hours), then browse the market, liveliest on Tuesday, Thursday and Sunday.' },
@@ -153,8 +153,8 @@ export const PERU_CITIES: City[] = [
     moods: [
       { label: '🏔️ Machu Picchu', town: 'cus-machu-picchu', category: 'temples' },
       { label: '⛪ Inca Cusco', town: 'cus-centro', category: 'temples' },
-      { label: '🗿 Saqsaywaman', town: 'cus-saqsaywaman', category: 'temples' },
-      { label: '🎨 San Blas', town: 'cus-san-blas', category: 'activities' },
+      { label: '🗿 Saqsaywaman', town: 'cus-centro', category: 'viewpoints' },
+      { label: '🎨 San Blas', town: 'cus-centro', category: 'food' },
       { label: '🧺 Sacred Valley', town: 'cus-pisac', category: 'temples' },
       { label: '🧂 Salt pans', town: 'cus-maras-moray', category: 'viewpoints' },
       { label: '🌈 Rainbow Mountain', town: 'cus-rainbow', category: 'viewpoints' },
@@ -211,7 +211,11 @@ export const PERU_REGIONS: Region[] = [
     // Callao and Pachacamac are half-day trips: open on the centre, Miraflores and Barranco.
     frameKm: 9,
     photoTitles: ['Plaza Mayor, Lima', 'Miraflores District, Lima', 'Huaca Pucllana', 'Barranco District', 'Lima'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Plaza_mayor_lima_panoramica.jpg/960px-Plaza_mayor_lima_panoramica.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Miraflores_Costa_Verde_Skyline_%28Lima%2C_Peru%29.jpg/960px-Miraflores_Costa_Verde_Skyline_%28Lima%2C_Peru%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Huaca_Pucllana-nX-16.jpg/960px-Huaca_Pucllana-nX-16.jpg',
+    ],
   },
   {
     id: 'cusco',
@@ -223,10 +227,15 @@ export const PERU_REGIONS: Region[] = [
     pin: [-71.978, -13.518],
     pinAnchor: 'right',
     camera: { center: [-71.977, -13.514], zoom: 13.2, pitch: 55, bearing: -10 },
-    // The Sacred Valley, Machu Picchu, Humantay and Rainbow Mountain are day trips: open on the city itself.
-    frameKm: 4,
+    // Open on Cusco with Pisac and Chinchero; Maras & Moray, Ollantaytambo, Machu Picchu, Humantay and
+    // Rainbow Mountain are further day trips and stay off-screen until you zoom out.
+    frameKm: 20,
     photoTitles: ['Machu Picchu', 'Cusco', 'Saksaywaman', 'Ollantaytambo', 'Moray (Inca ruin)'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/99_-_Machu_Picchu_-_Juin_2009.edit3.jpg/960px-99_-_Machu_Picchu_-_Juin_2009.edit3.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Iglesia_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs%2C_Plaza_de_Armas%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_74.JPG/960px-Iglesia_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs%2C_Plaza_de_Armas%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_74.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_05.JPG/960px-Sacsayhuam%C3%A1n%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_05.JPG',
+    ],
   },
   {
     id: 'arequipa',
@@ -241,7 +250,11 @@ export const PERU_REGIONS: Region[] = [
     // El Misti and the Colca Canyon (3–4 hours away) are trips: open on the city.
     frameKm: 9,
     photoTitles: ['Arequipa', 'Santa Catalina Monastery', 'Colca Canyon', 'Misti'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/ARE_-_Plaza_de_Armas_in_Arequipa%2C_Peru%2C_2013.jpg/960px-ARE_-_Plaza_de_Armas_in_Arequipa%2C_Peru%2C_2013.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Arequipa%2C_Convento_de_Santa_Catalina%2C_2023_%2810%29.jpg/960px-Arequipa%2C_Convento_de_Santa_Catalina%2C_2023_%2810%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Ca%C3%B1on_del_Colca%2C_Arequipa.jpg/960px-Ca%C3%B1on_del_Colca%2C_Arequipa.jpg',
+    ],
   },
   {
     id: 'puno',
@@ -254,7 +267,11 @@ export const PERU_REGIONS: Region[] = [
     pinAnchor: 'bottom',
     camera: { center: [-69.92, -15.78], zoom: 10.0, pitch: 50, bearing: -10 },
     photoTitles: ['Lake Titicaca', 'Uros', 'Taquile', 'Sillustani', 'Puno'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Vista_de_Puno_y_el_Titicaca%2C_Per%C3%BA%2C_2015-08-01%2C_DD_53-54_PAN.JPG/960px-Vista_de_Puno_y_el_Titicaca%2C_Per%C3%BA%2C_2015-08-01%2C_DD_53-54_PAN.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Islas_flotantes_de_los_Uros%2C_Lago_Titicaca%2C_Per%C3%BA%2C_2015-08-01%2C_DD_19.JPG/960px-Islas_flotantes_de_los_Uros%2C_Lago_Titicaca%2C_Per%C3%BA%2C_2015-08-01%2C_DD_19.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Taquile_island_in_Lake_Titicaca.jpg/960px-Taquile_island_in_Lake_Titicaca.jpg',
+    ],
   },
 ];
 
@@ -315,7 +332,7 @@ export const PERU_EVENTS: SabaiEvent[] = [
     end: '2027-06-24',
     confirmed: true,
     dateText: '24 June every year; Cusco celebrates all through June',
-    town: 'cus-saqsaywaman',
+    town: 'cus-saqsaywaman-site',
     where: 'Qorikancha in the morning, the Plaza de Armas around midday, and the main ceremony at Saqsaywaman in the afternoon',
     at: [-71.9822, -13.5078],
     about: 'The great Inca festival of the sun god Inti, held at the winter solstice, was revived in 1944 and is now a huge Quechua-language pageant with hundreds of performers. It begins at Qorikancha, moves to the Plaza de Armas and ends at Saqsaywaman with the Sapa Inca, offerings and dances. June is Cusco’s month of festivals, with parades and concerts most days.',

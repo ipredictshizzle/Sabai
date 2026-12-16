@@ -195,7 +195,7 @@ export const ARGENTINA_REGIONS: Region[] = [
     circle: { center: [-58.46, -34.54], radiusKm: 20 },
     pin: [-58.38, -34.6],
     pinAnchor: 'right',
-    camera: { center: [-58.405, -34.598], zoom: 11.4, pitch: 50, bearing: -20 },
+    camera: { center: [-58.41, -34.6], zoom: 11.4, pitch: 50, bearing: 0 },
     frameKm: 12,
     photoTitles: ['Buenos Aires', 'Plaza de Mayo', 'Caminito', 'La Recoleta Cemetery', 'Teatro Colón'],
     fallbackPhotos: [],

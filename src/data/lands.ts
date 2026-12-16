@@ -765,7 +765,7 @@ export const LANDS: Land[] = [
     phoneCamera: { center: [-63.0, -33.2], zoom: 3.4 },
     // Buenos Aires time. The whole country is on UTC−3 all year; each city sets its own IANA zone.
     tz: 'America/Argentina/Buenos_Aires',
-    camera: { center: [-63.0, -33.5], zoom: 4.1, pitch: 35, bearing: 0 },
+    camera: { center: [-63.3, -34.8], zoom: 4.0, pitch: 35, bearing: 0 },
     // "AR$", so peso prices are never mistaken for US dollars (local price tags use a plain "$").
     // Inflation moves prices fast: review these bands with the prices in countries/argentina.ts.
     currency: {

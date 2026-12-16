@@ -84,7 +84,11 @@ export const SINGAPORE_REGIONS: Region[] = [
     // Sentosa, Mandai and Changi are trips across the island: open on the centre.
     frameKm: 4,
     photoTitles: ['Marina Bay Sands', 'Gardens by the Bay', 'Singapore', 'Merlion Park', 'Chinatown, Singapore'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore1.jpg/960px-Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore1.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Marina_Bay_Sands_in_the_evening_-_20101120.jpg/960px-Marina_Bay_Sands_in_the_evening_-_20101120.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Skyline_of_the_Central_Business_District_of_Singapore_seen_from_across_Marina_Bay_-_20140129.jpg/960px-Skyline_of_the_Central_Business_District_of_Singapore_seen_from_across_Marina_Bay_-_20140129.jpg',
+    ],
   },
 ];
 

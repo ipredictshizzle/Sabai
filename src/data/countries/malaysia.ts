@@ -172,7 +172,10 @@ export const MALAYSIA_REGIONS: Region[] = [
     // Batu Caves is 10 km north: open on the city itself.
     frameKm: 6,
     photoTitles: ['Petronas Towers', 'Kuala Lumpur', 'Batu Caves', 'Sultan Abdul Samad Building', 'National Mosque of Malaysia'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Petronas_Towers%2C_Kuala_Lumpur.jpg/960px-Petronas_Towers%2C_Kuala_Lumpur.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Sultan_Abdul_Samad_Building_KL_%282022%29_01.jpg/960px-Sultan_Abdul_Samad_Building_KL_%282022%29_01.jpg',
+    ],
   },
   {
     id: 'penang',
@@ -187,7 +190,11 @@ export const MALAYSIA_REGIONS: Region[] = [
     // The beaches and the national park are a 40-minute drive: open on George Town.
     frameKm: 5,
     photoTitles: ['George Town, Penang', 'Kek Lok Si', 'Penang Hill', 'Khoo Kongsi', 'Chew Jetty'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/George_Town%2C_Penang_at_dusk.jpg/960px-George_Town%2C_Penang_at_dusk.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/George_Town%2C_Penang_%282638535926%29.jpg/960px-George_Town%2C_Penang_%282638535926%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Khoo_Kongsi_%28I%29.jpg/960px-Khoo_Kongsi_%28I%29.jpg',
+    ],
   },
   {
     id: 'langkawi',
@@ -200,7 +207,11 @@ export const MALAYSIA_REGIONS: Region[] = [
     pinAnchor: 'left',
     camera: { center: [99.77, 6.34], zoom: 10.8, pitch: 50, bearing: -10 },
     photoTitles: ['Langkawi', 'Langkawi Sky Bridge', 'Pantai Cenang', 'Kilim Karst Geoforest Park', 'Langkawi Cable Car'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Cenang_Beach_view%2C_Langkawi.jpg/960px-Cenang_Beach_view%2C_Langkawi.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Langkawi_Sky_Bridge_%28November_2016%29.jpg/960px-Langkawi_Sky_Bridge_%28November_2016%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Kilim_Geoforest_Park%2C_Langkawi.jpg/960px-Kilim_Geoforest_Park%2C_Langkawi.jpg',
+    ],
   },
 ];
 
