@@ -209,7 +209,10 @@ export const COLOMBIA_REGIONS: Region[] = [
     // Frame the old town and its neighbours; La Boquilla and the day trips stay off-screen at first.
     frameKm: 5,
     photoTitles: ['Cartagena, Colombia', 'Walls of Cartagena', 'Castillo San Felipe de Barajas', 'Getsemaní', 'Islas del Rosario'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Night_in_Cartagena%2C_Colombia.jpg/960px-Night_in_Cartagena%2C_Colombia.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Cartagena%2C_Colombia_skyline.jpg/960px-Cartagena%2C_Colombia_skyline.jpg',
+    ],
   },
   {
     id: 'medellin',
@@ -224,7 +227,10 @@ export const COLOMBIA_REGIONS: Region[] = [
     // Frame the central neighbourhoods; Parque Arví and Guatapé stay off-screen at first.
     frameKm: 6,
     photoTitles: ['Medellín', 'Botero Plaza', 'Comuna 13', 'Metrocable (Medellín)', 'El Peñón de Guatapé'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Vista_de_Plaza_Botero%2C_Palacio_de_la_Cultura%2C_Medellin%2C_Colombia%2C_2017-04-11.jpg/960px-Vista_de_Plaza_Botero%2C_Palacio_de_la_Cultura%2C_Medellin%2C_Colombia%2C_2017-04-11.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Medellin%2C_el_centro_y_el_poblado.jpg/960px-Medellin%2C_el_centro_y_el_poblado.jpg',
+    ],
   },
   {
     id: 'bogota',
@@ -238,7 +244,10 @@ export const COLOMBIA_REGIONS: Region[] = [
     camera: { center: [-74.07, 4.635], zoom: 11.6, pitch: 55, bearing: -10 },
     frameKm: 12,
     photoTitles: ['Bogotá', 'La Candelaria', 'Monserrate', 'Gold Museum, Bogotá', 'Salt Cathedral of Zipaquirá'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/El_cielo_del_atardecer_sobre_Bogot%C3%A1%2C_Colombia%2C_2015%2C_por_Cristian_Baron_%28Unsplash%29.jpg/960px-El_cielo_del_atardecer_sobre_Bogot%C3%A1%2C_Colombia%2C_2015%2C_por_Cristian_Baron_%28Unsplash%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Vista_a%C3%A9rea_Bogot%C3%A1_desde_Plaza_Bol%C3%ADvar_-_7.jpg/960px-Vista_a%C3%A9rea_Bogot%C3%A1_desde_Plaza_Bol%C3%ADvar_-_7.jpg',
+    ],
   },
   {
     id: 'santamarta',
@@ -252,7 +261,10 @@ export const COLOMBIA_REGIONS: Region[] = [
     camera: { center: [-74.1, 11.22], zoom: 10.2, pitch: 45, bearing: 0 },
     frameKm: 28,
     photoTitles: ['Santa Marta', 'Tayrona National Natural Park', 'Minca', 'Taganga', 'Ciudad Perdida'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/El_Rodadero%2C_Santa_Marta%2C_Colombia.jpg/960px-El_Rodadero%2C_Santa_Marta%2C_Colombia.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Bahia_de_Santa_Marta.JPG/960px-Bahia_de_Santa_Marta.JPG',
+    ],
   },
 ];
 

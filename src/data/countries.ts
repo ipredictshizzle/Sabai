@@ -266,7 +266,7 @@ export const COUNTRIES: Country[] = [
     ],
   },
   {
-    id: 'chile', name: 'Chile', flag: '🇨🇱', at: [-71.0, -35.0], tier: 2, pinAnchor: 'left', live: true,
+    id: 'chile', name: 'Chile', flag: '🇨🇱', at: [-71.0, -35.0], tier: 2, pinAnchor: 'right', live: true,
     topPlaces: ['Santiago', 'Valparaíso', 'San Pedro de Atacama', 'Torres del Paine', 'Viña del Mar'],
     mustSee: ['The towers of Torres del Paine', 'Valle de la Luna in the Atacama Desert', 'Valparaíso’s painted hills and funiculars', 'Santiago under the Andes from San Cristóbal Hill', 'A winery in the Maipo or Casablanca valley'],
     bestTime: 'The seasons are the reverse of Europe’s. November – March for Patagonia (long days, but strong wind) and the beaches; September – November and March – May for Santiago and the wine valleys (harvest in March–April); the Atacama all year, with cold nights. June – September for skiing near Santiago.',
