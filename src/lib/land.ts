@@ -1,11 +1,11 @@
 // The country you're currently looking at. Switching it relabels map categories
 // (temples → landmarks in Europe), swaps currency and budget bands in the Filters menu,
-// changes which Mapbox categories are searched, and moves "local time" to that country.
+// changes which kinds of place are searched, and moves "local time" to that country.
 // App calls setActiveLand() whenever the city changes.
 
 import { CATEGORY_ICONS, CATEGORY_LABELS, type Category } from '../data/phuketZones';
 import { BUDGETS, WHATS, type WhatId } from '../data/ideas';
-import { MAPBOX_CATEGORIES } from './places';
+import { PLACE_KINDS } from './places';
 import { landById, type Land } from '../data/lands';
 
 // Thai defaults, copied on first use (not at import time: ideas.ts imports this file).
@@ -35,7 +35,7 @@ export function setActiveLand(id: string | null | undefined) {
   base ??= {
     labels: { ...CATEGORY_LABELS },
     icons: { ...CATEGORY_ICONS },
-    mapbox: { ...MAPBOX_CATEGORIES },
+    mapbox: { ...PLACE_KINDS },
     whats: Object.fromEntries(WHATS.map((w) => [w.id, w.label])) as Record<WhatId, string>,
   };
   const BASE_LABELS = base.labels, BASE_ICONS = base.icons, BASE_MAPBOX = base.mapbox, BASE_WHATS = base.whats;
@@ -43,7 +43,7 @@ export function setActiveLand(id: string | null | undefined) {
     CATEGORY_LABELS[k] = land.categoryLabels?.[k] ?? BASE_LABELS[k];
     CATEGORY_ICONS[k] = land.categoryIcons?.[k] ?? BASE_ICONS[k];
     const mb = land.mapboxCategories?.[k] ?? BASE_MAPBOX[k];
-    if (mb) MAPBOX_CATEGORIES[k] = mb;
+    if (mb) PLACE_KINDS[k] = mb;
   }
   for (const w of WHATS) w.label = land.whatLabels?.[w.id] ?? BASE_WHATS[w.id];
   BUDGETS.splice(0, BUDGETS.length, ...land.currency.budgets);

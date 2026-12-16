@@ -370,7 +370,7 @@ export default {
     "Pick an @username and add where you’re from, so friends can find you.": "设置一个 @用户名并填写你来自哪里，方便好友找到你。",
     "Pick at least one friend.": "请至少选择一位好友。",
     "Pick at least one person.": "请至少选择一个人。",
-    "Place info © Mapbox. Details can change; check before you go.": "地点信息 © Mapbox。信息可能变动，出发前请确认。",
+    "Place info © OpenStreetMap. Details can change; check before you go.": "地点信息 © OpenStreetMap。信息可能变动，出发前请确认。",
     "Places to explore": "值得探索的地方",
     "Plan": "计划",
     "Plans are not available right now.": "计划功能暂时不可用。",

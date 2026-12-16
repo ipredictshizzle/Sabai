@@ -247,7 +247,7 @@ export default function PlaceCard({ place, onBack, onRoute, plans, onOpenPlan, o
           <TelegramCard compact title={t('Been here? Tell us on Telegram')} />
         </div>
         <p className="source-note">
-          {place.source === 'mapbox' ? t('Place info © Mapbox. Details can change; check before you go.') : t('Listed by Sabai.')}
+          {place.source === 'osm' ? t('Place info © OpenStreetMap. Details can change; check before you go.') : t('Listed by Sabai.')}
         </p>
       </div>
     </div>

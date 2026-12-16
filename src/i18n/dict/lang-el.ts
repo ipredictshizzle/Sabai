@@ -370,7 +370,7 @@ export default {
     "Pick an @username and add where you’re from, so friends can find you.": "Διάλεξε ένα @username και πρόσθεσε από πού είσαι, για να σε βρίσκουν οι φίλοι.",
     "Pick at least one friend.": "Διάλεξε τουλάχιστον έναν φίλο.",
     "Pick at least one person.": "Διάλεξε τουλάχιστον ένα άτομο.",
-    "Place info © Mapbox. Details can change; check before you go.": "Πληροφορίες μέρους © Mapbox. Τα στοιχεία μπορεί να αλλάξουν· έλεγξέ τα πριν πας.",
+    "Place info © OpenStreetMap. Details can change; check before you go.": "Πληροφορίες μέρους © OpenStreetMap. Τα στοιχεία μπορεί να αλλάξουν· έλεγξέ τα πριν πας.",
     "Places to explore": "Μέρη για εξερεύνηση",
     "Plan": "Σχέδιο",
     "Plans are not available right now.": "Τα σχέδια δεν είναι διαθέσιμα αυτή τη στιγμή.",

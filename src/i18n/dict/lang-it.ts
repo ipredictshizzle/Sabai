@@ -370,7 +370,7 @@ export default {
     "Pick an @username and add where you’re from, so friends can find you.": "Scegli un @username e aggiungi da dove vieni, così gli amici possono trovarti.",
     "Pick at least one friend.": "Scegli almeno un amico.",
     "Pick at least one person.": "Scegli almeno una persona.",
-    "Place info © Mapbox. Details can change; check before you go.": "Info sui luoghi © Mapbox. I dettagli possono cambiare; controlla prima di andare.",
+    "Place info © OpenStreetMap. Details can change; check before you go.": "Info sui luoghi © OpenStreetMap. I dettagli possono cambiare; controlla prima di andare.",
     "Places to explore": "Posti da esplorare",
     "Plan": "Piano",
     "Plans are not available right now.": "I piani non sono disponibili al momento.",

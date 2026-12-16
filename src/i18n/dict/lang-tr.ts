@@ -370,7 +370,7 @@ export default {
     "Pick an @username and add where you’re from, so friends can find you.": "Bir @kullanıcıadı seç ve nereli olduğunu ekle, arkadaşların seni bulabilsin.",
     "Pick at least one friend.": "En az bir arkadaş seç.",
     "Pick at least one person.": "En az bir kişi seç.",
-    "Place info © Mapbox. Details can change; check before you go.": "Yer bilgisi © Mapbox. Ayrıntılar değişebilir; gitmeden önce kontrol et.",
+    "Place info © OpenStreetMap. Details can change; check before you go.": "Yer bilgisi © OpenStreetMap. Ayrıntılar değişebilir; gitmeden önce kontrol et.",
     "Places to explore": "Keşfedilecek yerler",
     "Plan": "Plan",
     "Plans are not available right now.": "Planlar şu anda kullanılamıyor.",

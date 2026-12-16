@@ -370,7 +370,7 @@ export default {
     "Pick an @username and add where you’re from, so friends can find you.": "친구들이 찾을 수 있도록 @사용자 이름을 정하고 출신지를 추가하세요.",
     "Pick at least one friend.": "친구를 한 명 이상 골라 주세요.",
     "Pick at least one person.": "한 명 이상 골라 주세요.",
-    "Place info © Mapbox. Details can change; check before you go.": "장소 정보 © Mapbox. 정보가 바뀔 수 있으니 가기 전에 확인하세요.",
+    "Place info © OpenStreetMap. Details can change; check before you go.": "장소 정보 © OpenStreetMap. 정보가 바뀔 수 있으니 가기 전에 확인하세요.",
     "Places to explore": "둘러볼 곳",
     "Plan": "계획",
     "Plans are not available right now.": "지금은 계획을 이용할 수 없어요.",

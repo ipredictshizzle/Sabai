@@ -1,8 +1,6 @@
-// Routes from the visitor's location to a place, via the Mapbox Directions API.
+// Routes from the visitor's location to a place, via the free OpenStreetMap routing service (OSRM).
 import { activeLand } from './land';
 import { t } from '../i18n';
-
-const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN as string;
 
 export interface Route {
   geometry: GeoJSON.LineString;
@@ -23,7 +21,7 @@ export function getMyLocation(): Promise<[number, number]> {
 
 export async function getRoute(from: [number, number], to: [number, number]): Promise<Route> {
   const coords = `${from.join(',')};${to.join(',')}`;
-  const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${coords}?geometries=geojson&overview=full&access_token=${TOKEN}`;
+  const url = `https://routing.openstreetmap.de/routed-car/route/v1/driving/${coords}?geometries=geojson&overview=full`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(t('Could not get a route right now.'));
   const data = await res.json();

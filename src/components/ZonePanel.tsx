@@ -218,7 +218,7 @@ function ReadyList({ places, zone, onSelectPlace }: { places: Place[]; zone: Zon
                     )}
                     {p.kind && <span className="place-row__kind">{p.kind}</span>}
                     {st && <span className={st.open ? 'is-open' : 'is-closed'}>{st.open ? t('Open') : t('Closed')}</span>}
-                    {p.source !== 'mapbox' && <span className="tag tag--green">{p.licence ? t('DTAM licensed') : t('Sabai pick')}</span>}
+                    {p.source !== 'osm' && <span className="tag tag--green">{p.licence ? t('DTAM licensed') : t('Sabai pick')}</span>}
                     {zone.level === 'town' && <span>{km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}</span>}
                   </span>
                 </span>

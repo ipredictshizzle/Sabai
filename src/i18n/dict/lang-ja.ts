@@ -370,7 +370,7 @@ export default {
     "Pick an @username and add where you’re from, so friends can find you.": "@ユーザー名を決めて出身地を追加すると、友達が見つけやすくなります。",
     "Pick at least one friend.": "友達を1人以上選んでください。",
     "Pick at least one person.": "1人以上選んでください。",
-    "Place info © Mapbox. Details can change; check before you go.": "スポット情報 © Mapbox。情報は変わる場合があります。お出かけ前にご確認ください。",
+    "Place info © OpenStreetMap. Details can change; check before you go.": "スポット情報 © OpenStreetMap。情報は変わる場合があります。お出かけ前にご確認ください。",
     "Places to explore": "探索スポット",
     "Plan": "プラン",
     "Plans are not available right now.": "現在プランは利用できません。",
