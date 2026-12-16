@@ -143,13 +143,17 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
   const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, onUserCamera });
   callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, onUserCamera };
   const cityZoom = useRef<number | null>(null);
+  /** Bumped by every camera trip, so a late "fit the names" nudge from an old trip does nothing. */
+  const flightId = useRef(0);
 
   useImperativeHandle(ref, () => ({
     showCountry(id) {
+      flightId.current++;
       if (id) countryRef.current = id;
       mapRef.current?.flyTo({ ...countryCamera(countryRef.current), padding: NO_PADDING, duration: 3200, curve: 1.5, essential: true });
     },
     showWorld() {
+      flightId.current++;
       const map = mapRef.current;
       if (!map) return;
       map.setMinZoom(WORLD_MIN_ZOOM);
@@ -188,6 +192,47 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
           const zoom = Math.min(fit.zoom + (small ? 0.1 : 0.45), SPOT_ZOOM - 0.1);
           cityZoom.current = zoom;
           map.flyTo({ center: fit.center, zoom, pitch: cam.pitch, bearing: cam.bearing, padding: NO_PADDING, duration: 3800, curve: 1.6, essential: true });
+          // Long town names near the edge can still spill off-screen: once the flight lands, slide
+          // the map sideways so every name fits, or zoom out a touch if they can't all fit.
+          const ids = new Set(towns.map((tw) => tw.id));
+          const nudge = (triesLeft: number) => {
+            const box = map.getContainer().getBoundingClientRect();
+            let minL = Infinity;
+            let maxR = -Infinity;
+            ALL_ZONES.forEach((z, i) => {
+              if (!ids.has(z.id)) return;
+              const el = zoneMarkers.current[i]?.getElement();
+              if (!el || el.style.display === 'none') return;
+              const q = (el.querySelector('.pin') ?? el).getBoundingClientRect();
+              minL = Math.min(minL, q.left - box.left);
+              maxR = Math.max(maxR, q.right - box.left);
+            });
+            if (!isFinite(minL)) return;
+            const m = 10;
+            const span = maxR - minL;
+            const room = box.width - 2 * m;
+            if (span > room && triesLeft > 0) {
+              map.easeTo({ zoom: map.getZoom() - Math.min(0.6, Math.log2(span / room) + 0.05), duration: 500 });
+              map.once('moveend', () => {
+                cityZoom.current = map.getZoom();
+                window.setTimeout(() => nudge(triesLeft - 1), 80);
+              });
+              return;
+            }
+            // Fits: slide it in. Still too wide: centre the names so both sides spill equally.
+            const dx = span > room ? (m - minL + (box.width - m - maxR)) / 2 : minL < m ? m - minL : maxR > box.width - m ? box.width - m - maxR : 0;
+            if (Math.abs(dx) > 2) map.panBy([-dx, 0], { duration: 450 });
+          };
+          const flight = ++flightId.current;
+          const settle = () => {
+            if (flight !== flightId.current) return; // another flight started
+            if (map.isMoving()) return void map.once('moveend', () => window.setTimeout(settle, 120));
+            nudge(1);
+          };
+          map.once('dragstart', () => {
+            if (flight === flightId.current) flightId.current++;
+          });
+          window.setTimeout(settle, 3950);
           return;
         }
       }

@@ -208,7 +208,7 @@ export const COLOMBIA_REGIONS: Region[] = [
     camera: { center: [-75.545, 10.42], zoom: 12.6, pitch: 50, bearing: -10 },
     // Frame the old town and its neighbours; La Boquilla and the day trips stay off-screen at first.
     frameKm: 5,
-    photoTitles: ['Cartagena, Colombia', 'Walls of Cartagena', 'Castillo San Felipe de Barajas', 'Getsemaní', 'Islas del Rosario'],
+    photoTitles: ['Cartagena, Colombia', 'Bocagrande', 'Castillo San Felipe de Barajas', 'Islas del Rosario'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Night_in_Cartagena%2C_Colombia.jpg/960px-Night_in_Cartagena%2C_Colombia.jpg',
       'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Cartagena%2C_Colombia_skyline.jpg/960px-Cartagena%2C_Colombia_skyline.jpg',

@@ -198,7 +198,10 @@ export const ARGENTINA_REGIONS: Region[] = [
     camera: { center: [-58.41, -34.6], zoom: 11.4, pitch: 50, bearing: 0 },
     frameKm: 12,
     photoTitles: ['Buenos Aires', 'Plaza de Mayo', 'Caminito', 'La Recoleta Cemetery', 'Teatro Colón'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Avenida_9_de_Julio_-_Obelisco_-_Buenos_Aires.jpg/1280px-Avenida_9_de_Julio_-_Obelisco_-_Buenos_Aires.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Teatro_Col%C3%B3n_al_atardecer.jpg/1280px-Teatro_Col%C3%B3n_al_atardecer.jpg',
+    ],
   },
   {
     id: 'mendoza',
@@ -212,7 +215,10 @@ export const ARGENTINA_REGIONS: Region[] = [
     camera: { center: [-68.87, -32.97], zoom: 10.2, pitch: 50, bearing: -10 },
     frameKm: 20,
     photoTitles: ['Mendoza, Argentina', 'Aconcagua', 'Mendoza wine', 'Puente del Inca', 'Uco Valley'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Vineyard_in_Mendoza%2C_Argentina.jpg/1280px-Vineyard_in_Mendoza%2C_Argentina.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/El_Valle_de_Uco_y_los_Andes_%284775311449%29.jpg/1280px-El_Valle_de_Uco_y_los_Andes_%284775311449%29.jpg',
+    ],
   },
   {
     id: 'bariloche',
@@ -226,7 +232,10 @@ export const ARGENTINA_REGIONS: Region[] = [
     camera: { center: [-71.44, -41.11], zoom: 10.4, pitch: 55, bearing: -10 },
     frameKm: 18,
     photoTitles: ['San Carlos de Bariloche', 'Nahuel Huapi Lake', 'Llao Llao Hotel', 'Cerro Catedral', 'Cerro Campanario'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Llao_Llao_Peninsula.jpg/1280px-Llao_Llao_Peninsula.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Argentina_-_View_from_Cerro_Campanario.jpg/1280px-Argentina_-_View_from_Cerro_Campanario.jpg',
+    ],
   },
   {
     id: 'iguazu',
@@ -239,7 +248,11 @@ export const ARGENTINA_REGIONS: Region[] = [
     pinAnchor: 'bottom',
     camera: { center: [-54.51, -25.645], zoom: 11.3, pitch: 50, bearing: 0 },
     photoTitles: ['Iguazu Falls', 'Iguazú National Park', 'Puerto Iguazú', 'Devil\'s Throat', 'Iguaçu National Park'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Iguazu_Falls_Panorama_2009.jpg/1280px-Iguazu_Falls_Panorama_2009.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/1_iguaz_falls_aerial_panorama_rainbow_2014.jpg/1280px-1_iguaz_falls_aerial_panorama_rainbow_2014.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Garganta_del_Diablo_en_Iguaz%C3%BA.jpg/1280px-Garganta_del_Diablo_en_Iguaz%C3%BA.jpg',
+    ],
   },
 ];
 
