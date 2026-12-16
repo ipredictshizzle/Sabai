@@ -720,6 +720,41 @@ export const LANDS: Land[] = [
     },
     whatLabels: { temples: '⛪ Churches & heritage', party: '🍹 Bars & nights out', beach: '🏖️ Beaches & snorkelling', bike: '🛵 Rent a scooter or car', trips: '🏝️ Island hopping & tours', sunsets: '🌅 Sunsets & views', hiking: '🧗 Hikes, falls & climbs' },
   },
+  {
+    id: 'india',
+    name: 'India',
+    iso: 'IN',
+    flag: '🇮🇳',
+    // Live cities run from Goa and Mumbai in the west up to Delhi and Agra, so the camera stays over
+    // the north and west of the country.
+    bounds: [[68.0, 12.0], [85.0, 31.5]],
+    phoneCamera: { center: [76.0, 21.8], zoom: 3.7 },
+    tz: 'Asia/Kolkata',
+    camera: { center: [76.3, 22.2], zoom: 4.4, pitch: 35, bearing: 0 },
+    // Indian digit grouping (₹1,00,000) only matters above ₹99,999, which no idea reaches.
+    currency: {
+      format: (n) => `₹${n.toLocaleString('en-IN')}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under ₹500', range: [1, 500] },
+        { id: 'mid', label: '₹500 – 1,500', range: [500, 1500] },
+        { id: 'high', label: '₹1,500 – 4,000', range: [1500, 4000] },
+        { id: 'top', label: '₹4,000+', range: [4000, Infinity] },
+      ],
+    },
+    categoryLabels: { food: '🍛 Food', nightlife: '🍸 Bars & nightlife', temples: '🛕 Temples, forts & landmarks', viewpoints: '🌄 Views & gardens', fitness: '🧘 Yoga & fitness', rentals: '🛺 Taxis & scooter hire', activities: '🎟️ Things to do' },
+    categoryIcons: { food: '🍛', viewpoints: '🌄', fitness: '🧘', rentals: '🛺', activities: '🎟️' },
+    mapboxCategories: {
+      nightlife: ['bar', 'pub', 'nightclub'],
+      temples: ['temple', 'place_of_worship', 'historic_site', 'monument', 'museum', 'mosque', 'church'],
+      viewpoints: ['viewpoint', 'park', 'garden'],
+      fitness: ['fitness_center', 'yoga_studio'],
+      rentals: ['car_rental', 'bike_rental'],
+      activities: ['tourist_attraction', 'museum', 'market', 'theatre', 'tours'],
+    },
+    whatLabels: { temples: '🛕 Temples, forts & palaces', food: '🍛 Food', party: '🍸 Bars & nights out', bike: '🛺 Taxis, metro & scooters', trips: '🚂 Day trips & tours', sunsets: '🌅 Sunsets & views', chill: '🧘 Yoga, Ayurveda & chill', football: '🏏 Cricket' },
+  },
 ];
 
 /** The country a region/city belongs to (default Thailand). */
