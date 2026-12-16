@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { flagHtml } from '../lib/flags';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
@@ -11,7 +11,7 @@ import { EVENT_ICON, eventTiming, type SabaiEvent } from '../data/events';
 import { COUNTRIES } from '../data/countries';
 import { LANDS, landById, landOf } from '../data/lands';
 import { activeTz } from '../lib/land';
-import { t } from '../i18n';
+import { t, useLang } from '../i18n';
 
 export type LightPreset = 'dawn' | 'day' | 'dusk' | 'night';
 
@@ -143,6 +143,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
   const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, onUserCamera });
   callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, onUserCamera };
   const cityZoom = useRef<number | null>(null);
+  const [mapDown, setMapDown] = useState<'service' | 'webgl' | null>(null);
   /** Bumped by every camera trip, so a late "fit the names" nudge from an old trip does nothing. */
   const flightId = useRef(0);
 
@@ -372,7 +373,9 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
   // Create the map once.
   useEffect(() => {
     if (!container.current) return;
-    const map = new mapboxgl.Map({
+    let map: mapboxgl.Map;
+    try {
+      map = new mapboxgl.Map({
       container: container.current,
       style: 'mapbox://styles/mapbox/standard',
       // 3D globe: start on the whole world, fly smoothly into Thailand.
@@ -381,8 +384,18 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       minZoom: viewRef.current === 'world' ? WORLD_MIN_ZOOM : countryMinZoom(countryRef.current),
       antialias: true,
       attributionControl: true,
-    });
+      });
+    } catch {
+      // No WebGL (very old phone, or graphics switched off): explain instead of a blank screen.
+      setMapDown('webgl');
+      return;
+    }
     mapRef.current = map;
+    // If the map service turns us away (bad or blocked key), say so instead of showing nothing.
+    map.on('error', (e) => {
+      const err = (e as { error?: { status?: number; message?: string } }).error;
+      if (err?.status === 401 || err?.status === 403 || /access token|unauthori[sz]ed/i.test(err?.message ?? '')) setMapDown('service');
+    });
     map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), 'bottom-right');
 
     let hoveredRegion: string | null = null;
@@ -1006,7 +1019,37 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     }
   }
 
-  return <div ref={container} className="map" />;
+  return (
+    <>
+      <div ref={container} className="map" />
+      {mapDown && <MapDown reason={mapDown} />}
+    </>
+  );
 });
+
+/** Shown over the empty map when it can't load, so people know the rest of Sabai still works. */
+function MapDown({ reason }: { reason: 'service' | 'webgl' }) {
+  useLang();
+  return (
+    <div className="map-down" role="status">
+      <div className="map-down__card">
+        <span className="map-down__globe" aria-hidden>
+          🌍
+        </span>
+        <strong>{reason === 'webgl' ? t('Your browser can’t show the 3D map') : t('The map is taking a short break')}</strong>
+        <p>
+          {reason === 'webgl'
+            ? t('Try another browser, or turn on hardware acceleration. You can still browse countries, plans and chats.')
+            : t('We’re on it and it’ll be back soon. You can still browse countries, plans and chats.')}
+        </p>
+        {reason === 'service' && (
+          <button className="map-down__retry" onClick={() => window.location.reload()}>
+            {t('Try again')}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default SabaiMap;

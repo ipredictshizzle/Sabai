@@ -4945,3 +4945,57 @@ a.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
 .mapboxgl-marker.country-pin-wrap--live:not(.country-pin-wrap--mini) {
   z-index: 6;
 }
+
+/* Shown when the map can't load (blocked key, no WebGL) */
+.map-down {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 120px 20px 200px;
+  background: radial-gradient(ellipse at 50% 40%, #1d2440 0%, #0b0e1c 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+.map-down__card {
+  pointer-events: auto;
+  max-width: 340px;
+  text-align: center;
+  color: #fff;
+  background: rgba(20, 23, 43, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 22px 20px 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+.map-down__globe {
+  display: block;
+  font-size: 44px;
+  margin-bottom: 8px;
+  animation: map-down-spin 6s ease-in-out infinite;
+}
+@keyframes map-down-spin {
+  50% { transform: rotate(-12deg) scale(1.05); }
+}
+.map-down__card strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.map-down__card p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+.map-down__retry {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--sunset, linear-gradient(135deg, #ff7a59, #ff3d8b));
+  cursor: pointer;
+}
