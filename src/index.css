@@ -534,7 +534,7 @@ body,
   .logo {
     font-size: 19px;
   }
-  .mapboxgl-ctrl-bottom-right {
+  .maplibregl-ctrl-bottom-right {
     display: none;
   }
 }
@@ -2820,7 +2820,7 @@ span.hero__crumb {
 .country-tile--live small {
   color: #16a34a;
 }
-.mapboxgl-marker.country-pin-wrap--live {
+.maplibregl-marker.country-pin-wrap--live {
   z-index: 5;
 }
 
@@ -4936,13 +4936,13 @@ a.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
   right: 10px;
 }
 /* Flag-only pins sit under the named ones, so a neighbour's flag never hides a name. */
-.mapboxgl-marker.country-pin-wrap--mini {
+.maplibregl-marker.country-pin-wrap--mini {
   z-index: 1;
 }
-.mapboxgl-marker.country-pin-wrap:not(.country-pin-wrap--mini) {
+.maplibregl-marker.country-pin-wrap:not(.country-pin-wrap--mini) {
   z-index: 4;
 }
-.mapboxgl-marker.country-pin-wrap--live:not(.country-pin-wrap--mini) {
+.maplibregl-marker.country-pin-wrap--live:not(.country-pin-wrap--mini) {
   z-index: 6;
 }
 
@@ -4999,3 +4999,10 @@ a.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
   background: var(--sunset, linear-gradient(135deg, #ff7a59, #ff3d8b));
   cursor: pointer;
 }
+
+/* Light presets as a colour grade on the map canvas (pins and cards stay crisp). */
+.map canvas { transition: filter 1.2s ease; }
+.map[data-light='dawn'] canvas { filter: sepia(0.1) saturate(1.1) brightness(0.97); }
+.map[data-light='dusk'] canvas { filter: sepia(0.2) saturate(1.2) brightness(0.86); }
+.map[data-light='night'] canvas { filter: brightness(0.62) contrast(1.1) saturate(0.95); }
+.map { background: #070a18; }

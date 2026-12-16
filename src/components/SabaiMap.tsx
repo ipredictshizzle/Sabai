@@ -1,7 +1,8 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { flagHtml } from '../lib/flags';
-import mapboxgl from 'mapbox-gl';
-import 'mapbox-gl/dist/mapbox-gl.css';
+// MapLibre (open source) with free OpenFreeMap tiles: no key and no usage limits.
+import mapboxgl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { REGIONS, circlePolygon, type Region } from '../data/regions';
 import { CATEGORY_COLORS, CATEGORY_ICONS, SPOT_ZOOM, type Zone } from '../data/phuketZones';
 import { ALL_ZONES, LIVE_LANDS, cityOfZone } from '../data/cities';
@@ -33,7 +34,22 @@ export interface MapPoi {
   hints: string[];
 }
 
-mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN as string;
+const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
+/** Free elevation tiles (AWS Terrain Tiles, Terrarium format) for the 3D hills. */
+const TERRAIN_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+/** Basemap label groups we switch on and off (OpenMapTiles source layers). */
+function setBasemapLabels(map: mapboxgl.Map, show: { poi: boolean; roads: boolean; places: boolean }) {
+  for (const layer of map.getStyle()?.layers ?? []) {
+    if (layer.type !== 'symbol' || !('source-layer' in layer)) continue;
+    const sl = layer['source-layer'];
+    const on = sl === 'poi' ? show.poi : sl === 'transportation_name' ? show.roads : sl === 'place' || sl === 'water_name' ? show.places : null;
+    if (on !== null) map.setLayoutProperty(layer.id, 'visibility', on && !layer.id.includes('shield') ? 'visible' : 'none');
+  }
+}
+/** The basemap's own POI layers (shops, cafés, sights) for tap-to-open. */
+function poiLayers(map: mapboxgl.Map) {
+  return (map.getStyle()?.layers ?? []).filter((l) => 'source-layer' in l && l['source-layer'] === 'poi').map((l) => l.id);
+}
 
 export type View = 'world' | 'country' | 'city';
 
@@ -279,12 +295,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       lightRef.current = preset;
       const map = mapRef.current;
       if (!map) return;
-      // isStyleLoaded() is false while tiles load (e.g. mid-flight), but the light can still change.
-      try {
-        map.setConfigProperty('basemap', 'lightPreset', preset);
-      } catch {
-        map.once('style.load', () => map.setConfigProperty('basemap', 'lightPreset', lightRef.current));
-      }
+      // Dawn, dusk and night are a colour grade on the map canvas (the pins stay crisp).
+      map.getContainer().dataset.light = preset;
     },
     showPlans(plans) {
       const map = mapRef.current;
@@ -377,13 +389,12 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     try {
       map = new mapboxgl.Map({
       container: container.current,
-      style: 'mapbox://styles/mapbox/standard',
+      style: STYLE_URL,
       // 3D globe: start on the whole world, fly smoothly into Thailand.
-      projection: 'globe',
       ...(viewRef.current === 'world' ? worldCamera() : countryCamera(countryRef.current)),
       minZoom: viewRef.current === 'world' ? WORLD_MIN_ZOOM : countryMinZoom(countryRef.current),
-      antialias: true,
-      attributionControl: true,
+      canvasContextAttributes: { antialias: true },
+      attributionControl: { compact: true },
       });
     } catch {
       // No WebGL (very old phone, or graphics switched off): explain instead of a blank screen.
@@ -402,12 +413,35 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     let hoveredZone: string | null = null;
 
     map.on('style.load', async () => {
-      map.setConfigProperty('basemap', 'lightPreset', lightRef.current);
-      map.setConfigProperty('basemap', 'showPointOfInterestLabels', false);
+      map.getContainer().dataset.light = lightRef.current;
+      // Globe from space, flattening to a normal map as you come down to a country (like before).
+      map.setProjection({ type: ['interpolate', ['linear'], ['zoom'], 5, 'vertical-perspective', 6, 'mercator'] } as unknown as mapboxgl.ProjectionSpecification);
+      // Soft blue atmosphere around the globe, fading out as you zoom in.
+      map.setSky({
+        'sky-color': '#0b1026',
+        'horizon-color': '#3a5a9e',
+        'fog-color': '#c9d8f0',
+        'sky-horizon-blend': 0.6,
+        'horizon-fog-blend': 0.5,
+        'fog-ground-blend': 0.6,
+        'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0],
+      });
+      setBasemapLabels(map, { poi: false, roads: false, places: false });
+      // From space: shaded-relief earth and deep blue seas; the normal street map takes over as you zoom in.
+      if (map.getLayer('natural_earth')) map.setPaintProperty('natural_earth', 'raster-opacity', ['interpolate', ['linear'], ['zoom'], 0, 1, 4, 0.85, 6, 0.3, 7.5, 0]);
+      if (map.getLayer('water')) map.setPaintProperty('water', 'fill-color', ['interpolate', ['linear'], ['zoom'], 0, '#16437e', 4, '#245ca3', 7, '#6f9be0', 10, 'rgb(158,189,255)']);
+      if (map.getLayer('background')) map.setPaintProperty('background', 'background-color', ['interpolate', ['linear'], ['zoom'], 0, '#7d9a6a', 6, '#e9ece2', 9, '#f8f4f0']);
 
       // 3D terrain
-      map.addSource('dem', { type: 'raster-dem', url: 'mapbox://mapbox.mapbox-terrain-dem-v1', tileSize: 512, maxzoom: 14 });
-      map.setTerrain({ source: 'dem', exaggeration: 1.4 });
+      map.addSource('dem', { type: 'raster-dem', tiles: [TERRAIN_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
+      // Hills only once you're near the ground: on the whole globe they cost a lot and show nothing.
+      const syncTerrain = () => {
+        const want = map.getZoom() >= 5.5;
+        if (want && !map.getTerrain()) map.setTerrain({ source: 'dem', exaggeration: 1.3 });
+        else if (!want && map.getTerrain()) map.setTerrain(null);
+      };
+      syncTerrain();
+      map.on('zoomend', syncTerrain);
 
       // Province outlines + featured region shapes
       const provinces = (await fetch(`${import.meta.env.BASE_URL}data/thailand-provinces.geojson`).then((r) => r.json())) as GeoJSON.FeatureCollection;
@@ -456,48 +490,39 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
           (map.getSource('world-mask') as mapboxgl.GeoJSONSource).setData({ type: 'FeatureCollection', features });
         })
         .catch(() => {});
-      // Other live countries: Mapbox's own country boundaries do the mask, outline and globe glow.
-      map.addSource('countries', { type: 'vector', url: 'mapbox://mapbox.country-boundaries-v1' });
-      const worldview: mapboxgl.FilterSpecification = ['any', ['==', ['get', 'worldview'], 'all'], ['in', 'US', ['get', 'worldview']]];
+      // Other live countries: Natural Earth country shapes (bundled) do the mask, outline and globe glow.
+      map.addSource('countries', { type: 'geojson', data: `${base}data/countries.geojson` });
       const otherLive = LANDS.filter((l) => l.id !== 'thailand' && LIVE_LANDS.has(l.id)).map((l) => l.iso);
       map.addLayer({
         id: 'land-mask',
         type: 'fill',
         source: 'countries',
-        'source-layer': 'country_boundaries',
-        slot: 'top',
         layout: { visibility: 'none' },
-        filter: ['all', worldview, ['!=', ['get', 'iso_3166_1'], 'GB']],
+        filter: ['!=', ['get', 'iso_3166_1'], 'GB'],
         paint: {
           'fill-color': '#0d1630',
           'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.6, 8.5, 0.35, 10.5, 0],
-          'fill-emissive-strength': 1,
         },
       });
       map.addLayer({
         id: 'land-outline',
         type: 'line',
         source: 'countries',
-        'source-layer': 'country_boundaries',
-        slot: 'top',
         layout: { visibility: 'none' },
-        filter: ['all', worldview, ['==', ['get', 'iso_3166_1'], 'GB']],
+        filter: ['==', ['get', 'iso_3166_1'], 'GB'],
         paint: {
           'line-color': '#ffffff',
           'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.6, 9, 2.5],
           'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.9, 11, 0],
-          'line-emissive-strength': 1,
         },
       });
       map.addLayer({
         id: 'live-glow',
         type: 'fill',
         source: 'countries',
-        'source-layer': 'country_boundaries',
-        slot: 'top',
         layout: { visibility: 'none' },
-        filter: ['all', worldview, ['in', ['get', 'iso_3166_1'], ['literal', otherLive]]],
-        paint: { 'fill-color': '#ff6b4a', 'fill-opacity': 0.4, 'fill-emissive-strength': 1 },
+        filter: ['in', ['get', 'iso_3166_1'], ['literal', otherLive]],
+        paint: { 'fill-color': '#ff6b4a', 'fill-opacity': 0.4 },
       });
       map.on('click', 'live-glow', (e) => {
         const iso = e.features?.[0]?.properties?.iso_3166_1 as string | undefined;
@@ -510,40 +535,34 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         id: 'outside-mask',
         type: 'fill',
         source: 'outside',
-        slot: 'top',
         paint: {
           'fill-color': '#0d1630',
           'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.78, 8.5, 0.45, 10.5, 0],
-          'fill-emissive-strength': 1,
         },
       });
       map.addLayer({
         id: 'world-mask',
         type: 'fill',
         source: 'world-mask',
-        slot: 'top',
         layout: { visibility: viewRef.current === 'world' ? 'visible' : 'none' },
-        paint: { 'fill-color': '#3d4356', 'fill-opacity': 0.55, 'fill-emissive-strength': 1 },
+        paint: { 'fill-color': '#0d1630', 'fill-opacity': 0.3 },
       });
       map.addLayer({
         id: 'thailand-outline',
         type: 'line',
         source: 'thailand',
-        slot: 'top',
         paint: {
           'line-color': '#ffffff',
           'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.6, 9, 2.5],
           'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.9, 11, 0],
-          'line-emissive-strength': 1,
         },
       });
       map.addLayer({
         id: 'thailand-glow',
         type: 'fill',
         source: 'thailand',
-        slot: 'top',
         layout: { visibility: 'none' },
-        paint: { 'fill-color': '#ff6b4a', 'fill-opacity': 0.45, 'fill-emissive-strength': 1 },
+        paint: { 'fill-color': '#ff6b4a', 'fill-opacity': 0.45 },
       });
       map.on('click', 'thailand-glow', () => {
         if (viewRef.current === 'world') callbacks.current.onCountryClick('thailand');
@@ -564,36 +583,31 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
           callbacks.current.onCountryClick(c.id);
         });
         el.style.display = 'none';
-        return { marker: new mapboxgl.Marker({ element: el, anchor: c.pinAnchor ?? 'center', occludedOpacity: 1 }).setLngLat(at).addTo(map), tier: c.tier, at, id: c.id, live: !!c.live };
+        return { marker: new mapboxgl.Marker({ element: el, anchor: c.pinAnchor ?? 'center' }).setLngLat(at).addTo(map), tier: c.tier, at, id: c.id, live: !!c.live };
       });
 
       map.addLayer({
         id: 'province-lines',
         type: 'line',
         source: 'provinces',
-        slot: 'top',
         paint: { 'line-color': '#ffffff', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0.55, 9, 0.15], 'line-width': 0.7 },
       });
       map.addLayer({
         id: 'regions-fill',
         type: 'fill',
         source: 'regions',
-        slot: 'top',
         paint: {
           'fill-color': ['match', ['get', 'status'], 'live', LIVE, SOON],
           'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.6, 0.28],
-          'fill-emissive-strength': 1,
         },
       });
       map.addLayer({
         id: 'regions-line',
         type: 'line',
         source: 'regions',
-        slot: 'top',
         paint: {
           'line-color': ['match', ['get', 'status'], 'live', LIVE, SOON],
           'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 3, 1.5],
-          'line-emissive-strength': 1,
         },
       });
       // Towns show from the city view; spots take over once you zoom in (or tap a town).
@@ -602,17 +616,15 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         id: 'towns-fill',
         type: 'fill',
         source: 'zones',
-        slot: 'top',
         maxzoom: SPOT_ZOOM,
         filter: ['==', ['get', 'level'], 'town'],
         layout: { visibility: 'none' },
-        paint: { 'fill-color': ZONE, 'fill-opacity': hoverOpacity(0.5, 0.22) as mapboxgl.ExpressionSpecification, 'fill-emissive-strength': 1 },
+        paint: { 'fill-color': ZONE, 'fill-opacity': hoverOpacity(0.5, 0.22) as mapboxgl.ExpressionSpecification },
       });
       map.addLayer({
         id: 'towns-line',
         type: 'line',
         source: 'zones',
-        slot: 'top',
         filter: ['==', ['get', 'level'], 'town'],
         layout: { visibility: 'none' },
         paint: {
@@ -620,28 +632,25 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
           'line-width': hoverOpacity(3, 1.5) as mapboxgl.ExpressionSpecification,
           'line-opacity': ['interpolate', ['linear'], ['zoom'], SPOT_ZOOM - 0.3, 1, SPOT_ZOOM + 0.3, 0.35],
           'line-dasharray': [2, 1.5],
-          'line-emissive-strength': 1,
         },
       });
       map.addLayer({
         id: 'spots-fill',
         type: 'fill',
         source: 'zones',
-        slot: 'top',
         minzoom: SPOT_ZOOM,
         filter: ['==', ['get', 'level'], 'spot'],
         layout: { visibility: 'none' },
-        paint: { 'fill-color': SPOT, 'fill-opacity': hoverOpacity(0.45, 0.2) as mapboxgl.ExpressionSpecification, 'fill-emissive-strength': 1 },
+        paint: { 'fill-color': SPOT, 'fill-opacity': hoverOpacity(0.45, 0.2) as mapboxgl.ExpressionSpecification },
       });
       map.addLayer({
         id: 'spots-line',
         type: 'line',
         source: 'zones',
-        slot: 'top',
         minzoom: SPOT_ZOOM,
         filter: ['==', ['get', 'level'], 'spot'],
         layout: { visibility: 'none' },
-        paint: { 'line-color': SPOT, 'line-width': hoverOpacity(3, 1.5) as mapboxgl.ExpressionSpecification, 'line-emissive-strength': 1 },
+        paint: { 'line-color': SPOT, 'line-width': hoverOpacity(3, 1.5) as mapboxgl.ExpressionSpecification },
       });
 
       // Live places + route
@@ -651,21 +660,18 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         id: 'route-line',
         type: 'line',
         source: 'route',
-        slot: 'top',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#2f7cf6', 'line-width': 6, 'line-opacity': 0.9, 'line-emissive-strength': 1 },
+        paint: { 'line-color': '#2f7cf6', 'line-width': 6, 'line-opacity': 0.9 },
       });
       map.addLayer({
         id: 'places-dot',
         type: 'circle',
         source: 'places',
-        slot: 'top',
         paint: {
           'circle-radius': ['case', ['get', 'selected'], 11, 7],
-          'circle-color': ['match', ['get', 'category'], ...Object.entries(CATEGORY_COLORS).flat(), '#555b6e'] as mapboxgl.ExpressionSpecification,
+          'circle-color': ['match', ['get', 'category'], ...Object.entries(CATEGORY_COLORS).flat(), '#555b6e'] as unknown as mapboxgl.ExpressionSpecification,
           'circle-stroke-color': '#ffffff',
           'circle-stroke-width': ['case', ['get', 'selected'], 3, 2],
-          'circle-emissive-strength': 1,
           'circle-pitch-alignment': 'viewport',
         },
       });
@@ -673,7 +679,6 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         id: 'places-label',
         type: 'symbol',
         source: 'places',
-        slot: 'top',
         minzoom: 15,
         layout: {
           'text-field': ['get', 'name'],
@@ -681,8 +686,9 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
           'text-offset': [0, 1.2],
           'text-anchor': 'top',
           'text-optional': true,
+          'text-font': ['Noto Sans Regular'],
         },
-        paint: { 'text-color': '#15161c', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6, 'text-emissive-strength': 1 },
+        paint: { 'text-color': '#15161c', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 },
       });
 
       // Region pins
@@ -765,26 +771,24 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       map.on('click', layer, (e) => {
         if (viewRef.current !== 'city') return;
         if (map.queryRenderedFeatures(e.point, { layers: ['places-dot'] }).length) return;
-        if (map.queryRenderedFeatures(e.point, { target: { featuresetId: 'poi', importId: 'basemap' } }).length) return;
+        if (map.queryRenderedFeatures(e.point, { layers: poiLayers(map) }).length) return;
         const id = e.features?.[0]?.id as string | undefined;
         callbacks.current.onZoneFocus(ALL_ZONES.find((z) => z.id === id) ?? null, true);
       });
     }
 
     // Shops, restaurants, gyms… drawn by the basemap itself: tap one to open it in Sabai.
-    map.addInteraction('sabai-poi-click', {
-      type: 'click',
-      target: { featuresetId: 'poi', importId: 'basemap' },
-      handler: (e) => {
-        if (viewRef.current !== 'city' || !e.feature) return false;
-        if (map.queryRenderedFeatures(e.point, { layers: ['places-dot'] }).length) return false;
-        const props = e.feature.properties as { name?: string; group?: string; class?: string; maki?: string };
-        if (import.meta.env.DEV || (window as unknown as { __sabaiDebug?: boolean }).__sabaiDebug) console.info('poi', JSON.stringify(props));
-        if (!props.name || /cannabis|dispensary|ganja|weed|kush|420/i.test(`${props.name} ${props.class} ${props.maki}`)) return false;
-        const geom = e.feature.geometry as GeoJSON.Point;
-        callbacks.current.onPoiClick({ name: props.name, lng: geom.coordinates[0], lat: geom.coordinates[1], hints: [props.group, props.class, props.maki].filter(Boolean) as string[] });
-        return true;
-      },
+    map.on('click', (e) => {
+      if (viewRef.current !== 'city' || !map.getStyle()) return;
+      if (map.queryRenderedFeatures(e.point, { layers: ['places-dot'] }).length) return;
+      const feature = map.queryRenderedFeatures(e.point, { layers: poiLayers(map) })[0];
+      if (!feature) return;
+      const props = feature.properties as { name?: string; name_en?: string; class?: string; subclass?: string };
+      const name = props.name_en || props.name;
+      if (import.meta.env.DEV || (window as unknown as { __sabaiDebug?: boolean }).__sabaiDebug) console.info('poi', JSON.stringify(props));
+      if (!name || /cannabis|dispensary|ganja|weed|kush|420/i.test(`${name} ${props.class} ${props.subclass}`)) return;
+      const geom = feature.geometry as GeoJSON.Point;
+      callbacks.current.onPoiClick({ name, lng: geom.coordinates[0], lat: geom.coordinates[1], hints: [props.class, props.subclass].filter(Boolean) as string[] });
     });
 
     map.on('zoom', () => updateZoneLabels(map));
@@ -913,8 +917,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     show('land-mask', !inWorld && !thai);
     show('land-outline', !inWorld && !thai);
     if (!thai) {
-      map.setFilter('land-mask', ['all', ['any', ['==', ['get', 'worldview'], 'all'], ['in', 'US', ['get', 'worldview']]], ['!=', ['get', 'iso_3166_1'], land.iso]]);
-      map.setFilter('land-outline', ['all', ['any', ['==', ['get', 'worldview'], 'all'], ['in', 'US', ['get', 'worldview']]], ['==', ['get', 'iso_3166_1'], land.iso]]);
+      map.setFilter('land-mask', ['!=', ['get', 'iso_3166_1'], land.iso]);
+      map.setFilter('land-outline', ['==', ['get', 'iso_3166_1'], land.iso]);
     }
     updateCountryPins(map);
     if (!inWorld) lockToCountry(map);
@@ -924,10 +928,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     map.setFilter('regions-fill', inLand);
     map.setFilter('regions-line', inCity ? ['==', ['get', 'id'], cityRef.current] : inLand);
     for (const id of ['towns-fill', 'towns-line', 'spots-fill', 'spots-line']) map.setLayoutProperty(id, 'visibility', inCity ? 'visible' : 'none');
-    map.setConfigProperty('basemap', 'showPointOfInterestLabels', inCity);
     // Sabai's own pins replace the basemap's place names (and hide neighbouring countries' cities).
-    map.setConfigProperty('basemap', 'showPlaceLabels', false);
-    map.setConfigProperty('basemap', 'showRoadLabels', inCity);
+    setBasemapLabels(map, { poi: inCity, roads: inCity, places: false });
     for (const id of ['places-dot', 'places-label', 'route-line']) map.setLayoutProperty(id, 'visibility', inCity ? 'visible' : 'none');
     regionMarkers.current.forEach((m, i) => (m.getElement().style.display = v === 'country' && landOf(REGIONS[i]) === land.id ? '' : 'none'));
     planMarkers.current.forEach((m) => (m.getElement().style.display = inCity ? '' : 'none'));
