@@ -138,7 +138,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
   const eventMarkers = useRef<{ marker: mapboxgl.Marker; at: [number, number]; always: boolean; shown: boolean }[]>([]);
   const cursor = useRef<{ x: number; y: number } | null>(null);
   const passing = useRef(false);
-  const countryMarkers = useRef<{ marker: mapboxgl.Marker; tier: number; at: [number, number] }[]>([]);
+  const countryMarkers = useRef<{ marker: mapboxgl.Marker; tier: number; at: [number, number]; id: string; live: boolean }[]>([]);
   const spinning = useRef(true);
   const callbacks = useRef({ onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, onUserCamera });
   callbacks.current = { onRegionFocus, onZoneFocus, onPlaceClick, onPoiClick, onPlanClick, onEventClick, onCountryClick, onUserCamera };
@@ -491,20 +491,20 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       map.on('mouseenter', 'thailand-glow', () => viewRef.current === 'world' && (map.getCanvas().style.cursor = 'pointer'));
       map.on('mouseleave', 'thailand-glow', () => (map.getCanvas().style.cursor = ''));
 
-      // Country pins on the globe: flag + name (more appear as you zoom in).
+      // Country pins on the globe: every country's flag always shows; the name joins it as you zoom in.
       countryMarkers.current = COUNTRIES.map((c) => {
         const at = c.at;
         const el = document.createElement('div');
         el.className = `country-pin-wrap${c.live ? ' country-pin-wrap--live' : ''}`;
         el.innerHTML = c.live
-          ? `<button class="country-pin country-pin--live" aria-label="${t(c.name)}: ${t('live now')}">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${t(c.name)}</span><span class="country-pin__tag">● ${t('Live')}</span></button>`
-          : `<button class="country-pin" aria-label="${t(c.name)}: ${t('coming soon')}">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${t(c.name)}</span></button>`;
+          ? `<button class="country-pin country-pin--live" aria-label="${t(c.name)}: ${t('live now')}" title="${t(c.name)}">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${t(c.name)}</span><span class="country-pin__tag" aria-hidden="true"></span></button>`
+          : `<button class="country-pin" aria-label="${t(c.name)}: ${t('coming soon')}" title="${t(c.name)}">${flagHtml(c.flag, 'country-pin__flag')}<span class="country-pin__name">${t(c.name)}</span></button>`;
         el.addEventListener('click', (e) => {
           e.stopPropagation();
           callbacks.current.onCountryClick(c.id);
         });
         el.style.display = 'none';
-        return { marker: new mapboxgl.Marker({ element: el, anchor: c.pinAnchor ?? (c.live ? 'bottom' : 'center'), occludedOpacity: 1 }).setLngLat(at).addTo(map), tier: c.tier, at };
+        return { marker: new mapboxgl.Marker({ element: el, anchor: c.pinAnchor ?? 'center', occludedOpacity: 1 }).setLngLat(at).addTo(map), tier: c.tier, at, id: c.id, live: !!c.live };
       });
 
       map.addLayer({
@@ -877,17 +877,22 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
 
   function updateCountryPins(map: mapboxgl.Map) {
     const inWorld = viewRef.current === 'world';
+    const inCountry = viewRef.current === 'country';
     const z = map.getZoom();
-    const maxTier = z >= 3 ? 3 : z >= 2.2 ? 2 : 1;
+    // Names join the flags as you zoom in; flags alone (every country) show from the start.
+    const maxTier = z >= 2.6 ? 3 : z >= 1.8 ? 2 : 1;
     // Only pins on the side of the globe facing you (Mapbox's own terrain check dims pins at random angles).
     const { lng, lat } = map.getCenter();
     const rad = Math.PI / 180;
     for (const c of countryMarkers.current) {
       const cos = Math.sin(lat * rad) * Math.sin(c.at[1] * rad) + Math.cos(lat * rad) * Math.cos(c.at[1] * rad) * Math.cos((c.at[0] - lng) * rad);
       const facing = z > 4 || cos > 0.2;
-      const show = inWorld && c.tier <= maxTier && facing;
+      // In a country, the other live countries' flags stay on the map so you can hop across.
+      const show = (inWorld && facing) || (inCountry && c.live && c.id !== countryRef.current);
+      const mini = !inWorld || c.tier > maxTier;
       const el = c.marker.getElement();
       if (el.style.display !== (show ? '' : 'none')) el.style.display = show ? '' : 'none';
+      if (el.classList.contains('country-pin-wrap--mini') !== mini) el.classList.toggle('country-pin-wrap--mini', mini);
     }
   }
 

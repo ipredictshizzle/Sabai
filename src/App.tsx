@@ -557,7 +557,10 @@ export default function App() {
         onPlanClick={onPlanClick}
         onCountryClick={(id) => {
           const c = countryById(id);
-          if (c) openCountry(c);
+          if (!c) return;
+          // From inside a country, a neighbour's flag takes you straight there.
+          if (view !== 'world' && c.live) enterCountry(c.id);
+          else openCountry(c);
         }}
         onEventClick={(id) => {
           // '' = several events at one spot: open the list.

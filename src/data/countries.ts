@@ -23,7 +23,7 @@ export interface Country {
 
 export const COUNTRIES: Country[] = [
   {
-    id: 'thailand', name: 'Thailand', flag: '🇹🇭', at: [100.9, 15.2], tier: 1, live: true,
+    id: 'thailand', name: 'Thailand', flag: '🇹🇭', at: [100.9, 15.2], tier: 1, pinAnchor: 'right', live: true,
     topPlaces: ['Bangkok', 'Phuket', 'Chiang Mai', 'Pattaya', 'Krabi'],
     mustSee: ['Grand Palace & Wat Pho', 'Phi Phi Islands', 'Big Buddha, Phuket', 'Chiang Mai’s old-city temples'],
     bestTime: 'November – February (cool and dry)',
@@ -45,7 +45,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Big cities, national parks, theme parks and road trips',
   },
   {
-    id: 'japan', name: 'Japan', flag: '🇯🇵', at: [138.5, 36.5], tier: 1, live: true,
+    id: 'japan', name: 'Japan', flag: '🇯🇵', at: [138.5, 36.5], tier: 1, pinAnchor: 'left', live: true,
     topPlaces: ['Tokyo', 'Kyoto', 'Osaka', 'Nara', 'Hiroshima'],
     mustSee: ['Mount Fuji', 'Fushimi Inari shrine', 'Shibuya Crossing', 'Nara’s deer park'],
     bestTime: 'Late March – May (cherry blossom), October – November',
@@ -216,7 +216,7 @@ export const COUNTRIES: Country[] = [
     ],
   },
   {
-    id: 'vietnam', name: 'Vietnam', flag: '🇻🇳', at: [107.8, 14.0], tier: 2, live: true,
+    id: 'vietnam', name: 'Vietnam', flag: '🇻🇳', at: [107.8, 14.0], tier: 2, pinAnchor: 'left', live: true,
     topPlaces: ['Hanoi', 'Ho Chi Minh City', 'Hoi An', 'Da Nang', 'Ha Long Bay'],
     mustSee: ['Ha Long Bay', 'Hoi An’s lantern-lit old town', 'Trang An & Tam Coc, Ninh Binh', 'Cu Chi Tunnels'],
     bestTime: 'February – April for the whole country. The north is cool and grey in winter; the south is dry from December to April; the centre (Hoi An, Da Nang) is best from February to August, with typhoon rains from September to December.',
@@ -241,7 +241,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Islands, ancient ruins and Mediterranean food',
   },
   {
-    id: 'portugal', name: 'Portugal', flag: '🇵🇹', at: [-8.2, 39.6], tier: 2, pinAnchor: 'left', live: true,
+    id: 'portugal', name: 'Portugal', flag: '🇵🇹', at: [-8.2, 39.6], tier: 2, pinAnchor: 'right', live: true,
     topPlaces: ['Lisbon', 'Porto', 'Algarve', 'Sintra', 'Madeira'],
     mustSee: ['Belém Tower & Jerónimos', 'Sintra palaces', 'Benagil cave & the Algarve cliffs', 'Porto’s Ribeira & port cellars'],
     bestTime: 'March – June, September – October (July and August are hot and busy)',
@@ -258,7 +258,7 @@ export const COUNTRIES: Country[] = [
     ],
   },
   {
-    id: 'germany', name: 'Germany', flag: '🇩🇪', at: [10.4, 51.0], tier: 2, live: true,
+    id: 'germany', name: 'Germany', flag: '🇩🇪', at: [10.4, 51.0], tier: 2, pinAnchor: 'top', live: true,
     topPlaces: ['Berlin', 'Munich', 'Hamburg', 'Cologne', 'Frankfurt'],
     mustSee: ['Brandenburg Gate', 'Neuschwanstein Castle', 'Oktoberfest', 'Cologne Cathedral'],
     bestTime: 'May – September', money: 'Euro (€)', language: 'German',
@@ -273,7 +273,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Pierogi, vodka, old towns, Baltic beaches and great-value nightlife',
   },
   {
-    id: 'netherlands', name: 'Netherlands', flag: '🇳🇱', at: [5.3, 52.2], tier: 2, live: true,
+    id: 'netherlands', name: 'Netherlands', flag: '🇳🇱', at: [5.3, 52.2], tier: 2, pinAnchor: 'bottom', live: true,
     topPlaces: ['Amsterdam', 'Rotterdam', 'Utrecht', 'The Hague'],
     mustSee: ['Amsterdam canals', 'Rijksmuseum', 'Keukenhof tulips', 'Windmills of Kinderdijk'],
     bestTime: 'April – May (tulips), June – August', money: 'Euro (€)', language: 'Dutch',
@@ -287,7 +287,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Souks, riads, tagines and the Sahara',
   },
   {
-    id: 'south-korea', name: 'South Korea', flag: '🇰🇷', at: [127.8, 36.4], tier: 3, live: true,
+    id: 'south-korea', name: 'South Korea', flag: '🇰🇷', at: [127.8, 36.4], tier: 3, pinAnchor: 'right', live: true,
     topPlaces: ['Seoul', 'Busan', 'Jeju Island', 'Gyeongju'],
     mustSee: ['Gyeongbokgung Palace', 'Bukchon Hanok Village', 'Haeundae & Gamcheon in Busan', 'Hallasan & Sunrise Peak on Jeju'],
     bestTime: 'April – June (cherry blossom in early April), September – November',
@@ -304,14 +304,14 @@ export const COUNTRIES: Country[] = [
     ],
   },
   {
-    id: 'malaysia', name: 'Malaysia', flag: '🇲🇾', at: [101.9, 4.3], tier: 3,
+    id: 'malaysia', name: 'Malaysia', flag: '🇲🇾', at: [101.9, 4.3], tier: 3, pinAnchor: 'bottom',
     topPlaces: ['Kuala Lumpur', 'Penang', 'Langkawi', 'Malacca'],
     mustSee: ['Petronas Towers', 'Batu Caves', 'George Town street art', 'Langkawi Sky Bridge'],
     bestTime: 'All year (each coast has its own rainy season)', money: 'Malaysian ringgit (RM)', language: 'Malay (English widely spoken)',
     knownFor: 'Street food, rainforest and islands',
   },
   {
-    id: 'singapore', name: 'Singapore', flag: '🇸🇬', at: [103.82, 1.35], tier: 3,
+    id: 'singapore', name: 'Singapore', flag: '🇸🇬', at: [103.82, 1.35], tier: 3, pinAnchor: 'top',
     topPlaces: ['Marina Bay', 'Sentosa', 'Chinatown', 'Little India'],
     mustSee: ['Gardens by the Bay', 'Marina Bay Sands', 'Hawker centres', 'Universal Studios'],
     bestTime: 'All year (February – April is driest)', money: 'Singapore dollar (S$)', language: 'English, Malay, Mandarin, Tamil',
@@ -325,7 +325,7 @@ export const COUNTRIES: Country[] = [
     knownFor: 'Island hopping, diving and friendly people',
   },
   {
-    id: 'cambodia', name: 'Cambodia', flag: '🇰🇭', at: [104.9, 12.6], tier: 3,
+    id: 'cambodia', name: 'Cambodia', flag: '🇰🇭', at: [104.9, 12.6], tier: 3, pinAnchor: 'top',
     topPlaces: ['Siem Reap', 'Phnom Penh', 'Kampot', 'Koh Rong'],
     mustSee: ['Angkor Wat', 'Royal Palace, Phnom Penh', 'Koh Rong beaches', 'Tonlé Sap floating villages'],
     bestTime: 'November – March', money: 'Cambodian riel (US dollars widely used)', language: 'Khmer',

@@ -2610,52 +2610,66 @@ span.hero__crumb {
   display: flex;
   align-items: center;
   gap: 5px;
-  border: 0;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
-  padding: 4px 10px 4px 5px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  padding: 0 9px 0 4px;
+  background: rgba(20, 23, 43, 0.66);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
   font: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  color: #4b5163;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.86);
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.15s;
+  transition: transform 0.15s, background 0.15s, padding 0.2s;
 }
 .country-pin:hover {
-  transform: scale(1.08);
-  background: #fff;
-  color: var(--ink);
+  transform: scale(1.06);
+  background: rgba(20, 23, 43, 0.86);
+  color: #fff;
 }
 .country-pin__flag {
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1;
 }
 .country-pin--live {
-  padding: 6px 12px 6px 7px;
-  background: var(--sunset);
+  height: 27px;
+  padding: 0 10px 0 4px;
+  border: 1.5px solid transparent;
+  background: linear-gradient(rgba(20, 23, 43, 0.82), rgba(20, 23, 43, 0.82)) padding-box, var(--sunset) border-box;
   color: #fff;
-  font-size: 15px;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 10px 26px rgba(255, 79, 120, 0.55);
-  animation: live-bob 2.4s ease-in-out infinite;
+  font-size: 12.5px;
+  box-shadow: 0 4px 14px rgba(255, 79, 120, 0.35);
 }
 .country-pin--live .country-pin__flag {
-  font-size: 22px;
+  font-size: 17px;
 }
 .country-pin__tag {
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: #fff;
-  color: #12a866;
-  font-size: 10.5px;
-  font-weight: 900;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+  animation: live-dot 2.4s ease-in-out infinite;
 }
-@keyframes live-bob {
+@keyframes live-dot {
   50% {
-    transform: translateY(-3px);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
   }
+}
+/* Zoomed out (or seen from inside another country): just the flag. */
+.country-pin-wrap--mini .country-pin {
+  height: auto;
+  gap: 0;
+  padding: 3px;
+}
+.country-pin-wrap--mini .country-pin__name,
+.country-pin-wrap--mini .country-pin__tag {
+  display: none;
 }
 .country-pin-wrap--live {
   z-index: 3;
@@ -4348,12 +4362,19 @@ img.flag {
   object-fit: cover;
 }
 .country-pin__flag.flag {
-  width: 22px;
-  height: 16px;
+  width: 19px;
+  height: 14px;
+  border-radius: 3px;
+  object-fit: cover;
 }
 .country-pin--live .country-pin__flag.flag {
-  width: 28px;
-  height: 21px;
+  width: 21px;
+  height: 15px;
+}
+.country-pin-wrap--mini .country-pin__flag.flag {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
 }
 
 .story-btn {
@@ -4913,4 +4934,14 @@ a.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
 [dir='rtl'] .card__close--back {
   left: auto;
   right: 10px;
+}
+/* Flag-only pins sit under the named ones, so a neighbour's flag never hides a name. */
+.mapboxgl-marker.country-pin-wrap--mini {
+  z-index: 1;
+}
+.mapboxgl-marker.country-pin-wrap:not(.country-pin-wrap--mini) {
+  z-index: 4;
+}
+.mapboxgl-marker.country-pin-wrap--live:not(.country-pin-wrap--mini) {
+  z-index: 6;
 }
