@@ -355,11 +355,15 @@ export default function App() {
     } catch {
       /* private mode */
     }
-    const next = announceable().find((e) => !seenEvents().includes(e.id));
+    // Only events in the country you're looking at.
+    const next = announceable().find((e) => cityById(eventCityId(e))?.country === landId && !seenEvents().includes(e.id));
     if (!next) return;
     const timer = window.setTimeout(() => setToast(next), 2500);
-    return () => window.clearTimeout(timer);
-  }, [showWelcome, inThailand]);
+    return () => {
+      window.clearTimeout(timer);
+      setToast(null);
+    };
+  }, [showWelcome, inThailand, landId]);
 
   const dismissToast = useCallback(() => {
     setToast((cur) => {

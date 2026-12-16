@@ -189,7 +189,8 @@ export const MEXICO_REGIONS: Region[] = [
     circle: { center: [-87.55, 20.72], radiusKm: 112 },
     pin: [-87.07, 20.63],
     pinAnchor: 'top',
-    camera: { center: [-87.5, 20.55], zoom: 7.45, pitch: 40, bearing: 0 },
+    camera: { center: [-87.0, 20.7], zoom: 8.2, pitch: 40, bearing: 0 },
+    frameKm: 90,
     photoTitles: ['Cancún', 'Tulum', 'Chichen Itza', 'Playa del Carmen', 'Isla Mujeres'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Cancun-beach-Mexico-2016-Luka-Peternel.jpg/960px-Cancun-beach-Mexico-2016-Luka-Peternel.jpg',

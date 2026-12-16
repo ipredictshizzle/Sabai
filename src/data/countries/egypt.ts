@@ -190,6 +190,7 @@ export const EGYPT_REGIONS: Region[] = [
     pin: [32.64, 25.7],
     pinAnchor: 'right',
     camera: { center: [32.7, 24.95], zoom: 7.4, pitch: 45, bearing: 0 },
+    frameKm: 130,
     photoTitles: ['Karnak', 'Luxor Temple', 'Valley of the Kings', 'Philae', 'Abu Simbel temples'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Karnak_Temples.jpg/960px-Karnak_Temples.jpg',
