@@ -27,6 +27,10 @@ import { VIETNAM_CITIES, VIETNAM_EVENTS, VIETNAM_REGIONS } from './vietnam';
 import { AUSTRALIA_CITIES, AUSTRALIA_EVENTS, AUSTRALIA_REGIONS } from './australia';
 import { MEXICO_CITIES, MEXICO_EVENTS, MEXICO_REGIONS } from './mexico';
 import { EGYPT_CITIES, EGYPT_EVENTS, EGYPT_REGIONS } from './egypt';
+import { CAMBODIA_CITIES, CAMBODIA_EVENTS, CAMBODIA_REGIONS } from './cambodia';
+import { MALAYSIA_CITIES, MALAYSIA_EVENTS, MALAYSIA_REGIONS } from './malaysia';
+import { SINGAPORE_CITIES, SINGAPORE_EVENTS, SINGAPORE_REGIONS } from './singapore';
+import { PHILIPPINES_CITIES, PHILIPPINES_EVENTS, PHILIPPINES_REGIONS } from './philippines';
 
 const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
   { cities: ENGLAND_CITIES, regions: ENGLAND_REGIONS, events: ENGLAND_EVENTS },
@@ -51,6 +55,10 @@ const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
   { cities: VIETNAM_CITIES, regions: VIETNAM_REGIONS, events: VIETNAM_EVENTS },
   { cities: AUSTRALIA_CITIES, regions: AUSTRALIA_REGIONS, events: AUSTRALIA_EVENTS },
   { cities: EGYPT_CITIES, regions: EGYPT_REGIONS, events: EGYPT_EVENTS },
+  { cities: CAMBODIA_CITIES, regions: CAMBODIA_REGIONS, events: CAMBODIA_EVENTS },
+  { cities: MALAYSIA_CITIES, regions: MALAYSIA_REGIONS, events: MALAYSIA_EVENTS },
+  { cities: SINGAPORE_CITIES, regions: SINGAPORE_REGIONS, events: SINGAPORE_EVENTS },
+  { cities: PHILIPPINES_CITIES, regions: PHILIPPINES_REGIONS, events: PHILIPPINES_EVENTS },
 ];
 
 export const ABROAD_CITIES: City[] = MODULES.flatMap((m) => m.cities);
