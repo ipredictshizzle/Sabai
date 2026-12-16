@@ -35,6 +35,8 @@ import { INDIA_CITIES, INDIA_EVENTS, INDIA_REGIONS } from './india';
 import { PERU_CITIES, PERU_EVENTS, PERU_REGIONS } from './peru';
 import { ARGENTINA_CITIES, ARGENTINA_EVENTS, ARGENTINA_REGIONS } from './argentina';
 import { BRAZIL_CITIES, BRAZIL_EVENTS, BRAZIL_REGIONS } from './brazil';
+import { COLOMBIA_CITIES, COLOMBIA_EVENTS, COLOMBIA_REGIONS } from './colombia';
+import { CHILE_CITIES, CHILE_EVENTS, CHILE_REGIONS } from './chile';
 
 const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
   { cities: ENGLAND_CITIES, regions: ENGLAND_REGIONS, events: ENGLAND_EVENTS },
@@ -67,6 +69,8 @@ const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
   { cities: PERU_CITIES, regions: PERU_REGIONS, events: PERU_EVENTS },
   { cities: ARGENTINA_CITIES, regions: ARGENTINA_REGIONS, events: ARGENTINA_EVENTS },
   { cities: BRAZIL_CITIES, regions: BRAZIL_REGIONS, events: BRAZIL_EVENTS },
+  { cities: COLOMBIA_CITIES, regions: COLOMBIA_REGIONS, events: COLOMBIA_EVENTS },
+  { cities: CHILE_CITIES, regions: CHILE_REGIONS, events: CHILE_EVENTS },
 ];
 
 export const ABROAD_CITIES: City[] = MODULES.flatMap((m) => m.cities);

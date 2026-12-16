@@ -256,7 +256,12 @@ export const PHILIPPINES_REGIONS: Region[] = [
     // Tagaytay and Taal are a day trip: open on the city itself.
     frameKm: 15,
     photoTitles: ['Intramuros', 'San Agustin Church (Manila)', 'Binondo', 'Makati', 'Taal Volcano'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/San_Agustin_Church_facade.jpg/960px-San_Agustin_Church_facade.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Intramuros_Walls.jpg/960px-Intramuros_Walls.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Binondo_Church_in_front_of_Plaza_San_Lorenzo_Ruiz%2C_Binondo%2C_Manila.jpg/960px-Binondo_Church_in_front_of_Plaza_San_Lorenzo_Ruiz%2C_Binondo%2C_Manila.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Makati_Skyline_as_of_June_2015.jpg/960px-Makati_Skyline_as_of_June_2015.jpg',
+    ],
   },
   {
     id: 'cebu',
@@ -271,7 +276,12 @@ export const PHILIPPINES_REGIONS: Region[] = [
     // Moalboal, Oslob and Bohol are day trips: open on the city and Mactan.
     frameKm: 20,
     photoTitles: ['Cebu City', 'Basilica Minore del Santo Niño', 'Moalboal', 'Chocolate Hills', 'Kawasan Falls'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Cebu_City_Osme%C3%B1a-Carbon_skyline_Mactan_Channel_%28Cebu_City%3B_01-17-2025%29.jpg/960px-Cebu_City_Osme%C3%B1a-Carbon_skyline_Mactan_Channel_%28Cebu_City%3B_01-17-2025%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Kawasan_Falls_Cebu.jpg/960px-Kawasan_Falls_Cebu.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/The_Chocolate_Hills_in_Bohol.jpg/960px-The_Chocolate_Hills_in_Bohol.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Badian_Kawasan_Falls_Cebu.jpg/960px-Badian_Kawasan_Falls_Cebu.jpg',
+    ],
   },
   {
     id: 'elnido',
@@ -284,7 +294,12 @@ export const PHILIPPINES_REGIONS: Region[] = [
     pinAnchor: 'right',
     camera: { center: [119.38, 11.2], zoom: 10.6, pitch: 45, bearing: 0 },
     photoTitles: ['El Nido, Palawan', 'Bacuit Bay', 'Miniloc Island', 'Nacpan Beach'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/El_Nido_bay.jpg/960px-El_Nido_bay.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Big_Lagoon%2C_El_Nido%2C_Philippines_%2836929026792%29.jpg/960px-Big_Lagoon%2C_El_Nido%2C_Philippines_%2836929026792%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Remote_islands_in_Bacuit_Bay%2C_Palawan%2C_Philippines.jpg/960px-Remote_islands_in_Bacuit_Bay%2C_Palawan%2C_Philippines.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Nacpan_Beach%2C_El_Nido%2C_Philippines_%2837099953655%29.jpg/960px-Nacpan_Beach%2C_El_Nido%2C_Philippines_%2837099953655%29.jpg',
+    ],
   },
   {
     id: 'coron',
@@ -292,14 +307,17 @@ export const PHILIPPINES_REGIONS: Region[] = [
     tagline: 'Crystal-clear Kayangan Lake and Coron Island’s lagoons, Second World War wreck dives and white-sand islands to the south.',
     status: 'live',
     country: 'philippines',
-    circle: { center: [120.1, 11.98], radiusKm: 18 },
+    circle: { center: [120.07, 11.97], radiusKm: 24 },
     pin: [120.205, 12.0],
     pinAnchor: 'left',
-    camera: { center: [120.15, 11.98], zoom: 10.6, pitch: 45, bearing: 0 },
-    // Calauit and the southern islands are long day trips: open on the town, Coron Island and the wrecks.
-    frameKm: 20,
+    camera: { center: [120.07, 11.97], zoom: 9.8, pitch: 45, bearing: 0 },
     photoTitles: ['Coron, Palawan', 'Kayangan Lake', 'Coron Island', 'Barracuda Lake', 'Calauit Safari Park'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kayangan_Lake_in_Coron%2C_Palawan.jpg/960px-Kayangan_Lake_in_Coron%2C_Palawan.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Barracuda_Lake_%28Coron%2C_Palawan%3B_03-17-2024%29.jpg/960px-Barracuda_Lake_%28Coron%2C_Palawan%3B_03-17-2024%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Coron_island_coast.jpg/960px-Coron_island_coast.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Siete_Pecados_%28Coron%2C_Palawan%3B_03-16-2024%29.jpg/960px-Siete_Pecados_%28Coron%2C_Palawan%3B_03-16-2024%29.jpg',
+    ],
   },
   {
     id: 'boracay',
@@ -312,7 +330,12 @@ export const PHILIPPINES_REGIONS: Region[] = [
     pinAnchor: 'left',
     camera: { center: [121.932, 11.962], zoom: 12.6, pitch: 50, bearing: 0 },
     photoTitles: ['Boracay', 'White Beach (Boracay)', 'Puka Shell Beach', 'Willy’s Rock'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Boracay_White_Beach_in_day_%28985286231%29.jpg/960px-Boracay_White_Beach_in_day_%28985286231%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/A_Golden_Dance_%28Paraw_boats%2C_Boracay%29.jpg/960px-A_Golden_Dance_%28Paraw_boats%2C_Boracay%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Boracay_White_Beach_Station_1_3_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg/960px-Boracay_White_Beach_Station_1_3_%28Malay%2C_Aklan%3B_04-06-2024%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Puka_beach_Boracay.jpg/960px-Puka_beach_Boracay.jpg',
+    ],
   },
 ];
 

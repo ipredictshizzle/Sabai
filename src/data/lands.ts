@@ -841,6 +841,63 @@ export const LANDS: Land[] = [
     mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'] },
     whatLabels: { ...EUROPE_WHATS, temples: '⛪ Landmarks & churches', party: '🍹 Samba, bars & nights out', beach: '🏖️ Beaches & surf', trips: '⛵ Boat trips & day trips', sunsets: '🌅 Sunsets & views', muaythai: '🤸 Capoeira' },
   },
+  {
+    id: 'colombia',
+    name: 'Colombia',
+    iso: 'CO',
+    flag: '🇨🇴',
+    // Live cities run from Bogotá and Medellín in the Andes to Cartagena and Santa Marta on the Caribbean.
+    bounds: [[-78.5, 2.5], [-71.0, 12.5]],
+    phoneCamera: { center: [-74.8, 8.0], zoom: 4.6 },
+    tz: 'America/Bogota',
+    camera: { center: [-74.8, 7.8], zoom: 5.4, pitch: 35, bearing: 0 },
+    // "COP$", so peso prices are never mistaken for US dollars (local price tags use a plain "$").
+    currency: {
+      format: (n) => `COP$${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under COP$30,000', range: [1, 30000] },
+        { id: 'mid', label: 'COP$30,000 – 100,000', range: [30000, 100000] },
+        { id: 'high', label: 'COP$100,000 – 300,000', range: [100000, 300000] },
+        { id: 'top', label: 'COP$300,000+', range: [300000, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, food: '🫓 Food', nightlife: '💃 Bars & salsa', temples: '⛪ Landmarks & museums', viewpoints: '⛰️ Views & nature', rentals: '🚲 Bike & car hire' },
+    categoryIcons: { ...EUROPE.categoryIcons, food: '🫓', nightlife: '💃', temples: '⛪', viewpoints: '⛰️' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '⛪ Landmarks & street art', food: '🫓 Food & coffee', party: '🍹 Bars, rooftops & nights out', bike: '🚲 Bikes, boards & Ciclovía', trips: '🏝️ Islands, tours & day trips', sunsets: '🌅 Sunsets & views', beach: '🏖️ Beaches & kitesurf', hiking: '🥾 Hikes & treks', muaythai: '💃 Salsa' },
+  },
+  {
+    id: 'chile',
+    name: 'Chile',
+    iso: 'CL',
+    flag: '🇨🇱',
+    // Live cities run from San Pedro de Atacama in the north to Torres del Paine in Patagonia.
+    bounds: [[-76.0, -53.5], [-66.0, -17.5]],
+    phoneCamera: { center: [-70.5, -37.0], zoom: 3.3 },
+    // Santiago time (summer time from September to April). Patagonia sets America/Punta_Arenas, which stays on UTC−3 all year.
+    tz: 'America/Santiago',
+    camera: { center: [-70.5, -37.0], zoom: 3.9, pitch: 35, bearing: 0 },
+    // "CLP$ 5.000": local price tags use a plain "$", which means pesos, never US dollars.
+    currency: {
+      format: (n) => `CLP$ ${num(n).replace(/,/g, '.')}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under CLP$ 10.000', range: [1, 10000] },
+        { id: 'mid', label: 'CLP$ 10.000 – 30.000', range: [10000, 30000] },
+        { id: 'high', label: 'CLP$ 30.000 – 80.000', range: [30000, 80000] },
+        { id: 'top', label: 'CLP$ 80.000+', range: [80000, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍷 Bars & wine', temples: '🏛️ Landmarks & museums', viewpoints: '🏔️ Views & nature', rentals: '🚲 Bike & car hire', activities: '🎟️ Things to do & tours' },
+    categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍷', temples: '🏛️', viewpoints: '🏔️' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub', 'winery'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'], activities: ['tourist_attraction', 'museum', 'market', 'tours'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Landmarks & street art', food: '🦐 Seafood, empanadas & food', party: '🍷 Wine, pisco & nights out', bike: '🚲 Hire a bike, car or gear', trips: '🍇 Wineries, tours & day trips', sunsets: '🌄 Views, sunsets & stars', hiking: '🥾 Treks & hikes', beach: '🏖️ Beaches & surf' },
+  },
 ];
 
 /** The country a region/city belongs to (default Thailand). */

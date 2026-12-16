@@ -206,7 +206,7 @@ export const PERU_REGIONS: Region[] = [
     country: 'peru',
     circle: { center: [-77.04, -12.1], radiusKm: 12 },
     pin: [-77.04, -12.1],
-    pinAnchor: 'left',
+    pinAnchor: 'right',
     camera: { center: [-77.035, -12.1], zoom: 11.6, pitch: 55, bearing: -10 },
     // Callao and Pachacamac are half-day trips: open on the centre, Miraflores and Barranco.
     frameKm: 9,
@@ -225,7 +225,7 @@ export const PERU_REGIONS: Region[] = [
     country: 'peru',
     circle: { center: [-72.15, -13.38], radiusKm: 35 },
     pin: [-71.978, -13.518],
-    pinAnchor: 'right',
+    pinAnchor: 'left',
     camera: { center: [-71.977, -13.514], zoom: 13.2, pitch: 55, bearing: -10 },
     // Open on Cusco with Pisac and Chinchero; Maras & Moray, Ollantaytambo, Machu Picchu, Humantay and
     // Rainbow Mountain are further day trips and stay off-screen until you zoom out.
@@ -245,10 +245,10 @@ export const PERU_REGIONS: Region[] = [
     country: 'peru',
     circle: { center: [-71.537, -16.4], radiusKm: 14 },
     pin: [-71.537, -16.398],
-    pinAnchor: 'left',
+    pinAnchor: 'right',
     camera: { center: [-71.535, -16.41], zoom: 12.4, pitch: 55, bearing: -10 },
-    // El Misti and the Colca Canyon (3–4 hours away) are trips: open on the city.
-    frameKm: 9,
+    // Sabandía, El Misti and the Colca Canyon (3–4 hours away) are trips: open on the city and Yanahuara.
+    frameKm: 5,
     photoTitles: ['Arequipa', 'Santa Catalina Monastery', 'Colca Canyon', 'Misti'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/ARE_-_Plaza_de_Armas_in_Arequipa%2C_Peru%2C_2013.jpg/960px-ARE_-_Plaza_de_Armas_in_Arequipa%2C_Peru%2C_2013.jpg',
@@ -264,7 +264,7 @@ export const PERU_REGIONS: Region[] = [
     country: 'peru',
     circle: { center: [-69.9, -15.78], radiusKm: 22 },
     pin: [-70.026, -15.839],
-    pinAnchor: 'bottom',
+    pinAnchor: 'left',
     camera: { center: [-69.92, -15.78], zoom: 10.0, pitch: 50, bearing: -10 },
     photoTitles: ['Lake Titicaca', 'Uros', 'Taquile', 'Sillustani', 'Puno'],
     fallbackPhotos: [

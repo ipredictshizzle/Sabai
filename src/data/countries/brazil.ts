@@ -207,7 +207,10 @@ export const BRAZIL_REGIONS: Region[] = [
     pinAnchor: 'right',
     camera: { center: [-43.205, -22.95], zoom: 11.4, pitch: 55, bearing: -10 },
     photoTitles: ['Rio de Janeiro', 'Christ the Redeemer (statue)', 'Sugarloaf Mountain', 'Copacabana Beach', 'Ipanema'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Rio_de_Janeiro_skyline_and_Sugarloaf_Mountain_at_sunset%2C_Brazil_2.jpg/960px-Rio_de_Janeiro_skyline_and_Sugarloaf_Mountain_at_sunset%2C_Brazil_2.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Botafogo_Bay_and_Corcovado_viewed_from_Sugarloaf_Mountain%2C_Rio_de_Janeiro%2C_Brazil.jpg/960px-Botafogo_Bay_and_Corcovado_viewed_from_Sugarloaf_Mountain%2C_Rio_de_Janeiro%2C_Brazil.jpg',
+    ],
   },
   {
     id: 'saopaulo',
@@ -220,7 +223,10 @@ export const BRAZIL_REGIONS: Region[] = [
     pinAnchor: 'left',
     camera: { center: [-46.665, -23.6], zoom: 10.9, pitch: 50, bearing: -10 },
     photoTitles: ['São Paulo', 'Avenida Paulista', 'São Paulo Museum of Art', 'Ibirapuera Park', 'Municipal Market of São Paulo'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Avenue_and_the_downtown_skyline_of_Sao_Paulo.jpg/960px-Avenue_and_the_downtown_skyline_of_Sao_Paulo.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Skyline_de_S%C3%A3o_Paulo_%2834595764541%29.jpg/960px-Skyline_de_S%C3%A3o_Paulo_%2834595764541%29.jpg',
+    ],
   },
   {
     id: 'salvador',
@@ -233,7 +239,10 @@ export const BRAZIL_REGIONS: Region[] = [
     pinAnchor: 'right',
     camera: { center: [-38.44, -12.965], zoom: 11.0, pitch: 50, bearing: -10 },
     photoTitles: ['Salvador, Bahia', 'Pelourinho', 'Lacerda Elevator', 'Barra Lighthouse', 'Church of Nosso Senhor do Bonfim, Salvador'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Largo_do_Pelourinho_Salvador_2018-0910.jpg/960px-Largo_do_Pelourinho_Salvador_2018-0910.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Elevador_Lacerda_Salvador_Bahia_2021-6018.jpg/960px-Elevador_Lacerda_Salvador_Bahia_2021-6018.jpg',
+    ],
   },
   {
     id: 'floripa',
@@ -246,7 +255,10 @@ export const BRAZIL_REGIONS: Region[] = [
     pinAnchor: 'bottom',
     camera: { center: [-48.49, -27.6], zoom: 9.9, pitch: 45, bearing: 0 },
     photoTitles: ['Florianópolis', 'Hercílio Luz Bridge', 'Lagoa da Conceição', 'Santa Catarina Island', 'Campeche Island'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Florian%C3%B3polis%2C_Santa_Catarina.jpg/960px-Florian%C3%B3polis%2C_Santa_Catarina.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Ponte_Herc%C3%ADlio_Luz_%283420627625%29.jpg/960px-Ponte_Herc%C3%ADlio_Luz_%283420627625%29.jpg',
+    ],
   },
 ];
 
