@@ -220,7 +220,7 @@ export const BOLIVIA_REGIONS: Region[] = [
     // Open on the city with La Recoleta, Cal Orck'o, La Glorieta and the Seven Waterfalls. Chataquila,
     // Tarabuco and Potosí (about 3 hours away) are trips.
     frameKm: 9,
-    photoTitles: ['Sucre', 'Casa de la Libertad', 'Cal Orcko', 'Potosí'],
+    photoTitles: ['Sucre', 'Sucre Cathedral', 'Cal Orcko', 'Potosí'],
     fallbackPhotos: [
       'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Bolivia_-Sucre_-_La_Recoleta.jpg/960px-Bolivia_-Sucre_-_La_Recoleta.jpg',
       'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Plaza_25_de_Mayo_%28Sucre%29_1.jpg/960px-Plaza_25_de_Mayo_%28Sucre%29_1.jpg',
