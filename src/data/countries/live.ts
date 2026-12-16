@@ -34,13 +34,17 @@ import { SINGAPORE_CITIES, SINGAPORE_EVENTS, SINGAPORE_REGIONS } from './singapo
 import { PHILIPPINES_CITIES, PHILIPPINES_EVENTS, PHILIPPINES_REGIONS } from './philippines';
 import { INDIA_CITIES, INDIA_EVENTS, INDIA_REGIONS } from './india';
 import { PERU_CITIES, PERU_EVENTS, PERU_REGIONS } from './peru';
+import { BOLIVIA_CITIES, BOLIVIA_EVENTS, BOLIVIA_REGIONS } from './bolivia';
 import { ARGENTINA_CITIES, ARGENTINA_EVENTS, ARGENTINA_REGIONS } from './argentina';
 import { BRAZIL_CITIES, BRAZIL_EVENTS, BRAZIL_REGIONS } from './brazil';
 import { COLOMBIA_CITIES, COLOMBIA_EVENTS, COLOMBIA_REGIONS } from './colombia';
 import { CHILE_CITIES, CHILE_EVENTS, CHILE_REGIONS } from './chile';
 import { ECUADOR_CITIES, ECUADOR_EVENTS, ECUADOR_REGIONS } from './ecuador';
+import { COSTA_RICA_CITIES, COSTA_RICA_EVENTS, COSTA_RICA_REGIONS } from './costarica';
 import { SRI_LANKA_CITIES, SRI_LANKA_EVENTS, SRI_LANKA_REGIONS } from './srilanka';
 import { NEPAL_CITIES, NEPAL_EVENTS, NEPAL_REGIONS } from './nepal';
+import { MALDIVES_CITIES, MALDIVES_EVENTS, MALDIVES_REGIONS } from './maldives';
+import { URUGUAY_CITIES, URUGUAY_EVENTS, URUGUAY_REGIONS } from './uruguay';
 
 const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
   { cities: ENGLAND_CITIES, regions: ENGLAND_REGIONS, events: ENGLAND_EVENTS },
@@ -72,13 +76,17 @@ const MODULES: { cities: City[]; regions: Region[]; events: SabaiEvent[] }[] = [
   { cities: PHILIPPINES_CITIES, regions: PHILIPPINES_REGIONS, events: PHILIPPINES_EVENTS },
   { cities: INDIA_CITIES, regions: INDIA_REGIONS, events: INDIA_EVENTS },
   { cities: PERU_CITIES, regions: PERU_REGIONS, events: PERU_EVENTS },
+  { cities: BOLIVIA_CITIES, regions: BOLIVIA_REGIONS, events: BOLIVIA_EVENTS },
   { cities: ARGENTINA_CITIES, regions: ARGENTINA_REGIONS, events: ARGENTINA_EVENTS },
   { cities: BRAZIL_CITIES, regions: BRAZIL_REGIONS, events: BRAZIL_EVENTS },
   { cities: COLOMBIA_CITIES, regions: COLOMBIA_REGIONS, events: COLOMBIA_EVENTS },
   { cities: CHILE_CITIES, regions: CHILE_REGIONS, events: CHILE_EVENTS },
   { cities: ECUADOR_CITIES, regions: ECUADOR_REGIONS, events: ECUADOR_EVENTS },
+  { cities: COSTA_RICA_CITIES, regions: COSTA_RICA_REGIONS, events: COSTA_RICA_EVENTS },
   { cities: SRI_LANKA_CITIES, regions: SRI_LANKA_REGIONS, events: SRI_LANKA_EVENTS },
   { cities: NEPAL_CITIES, regions: NEPAL_REGIONS, events: NEPAL_EVENTS },
+  { cities: MALDIVES_CITIES, regions: MALDIVES_REGIONS, events: MALDIVES_EVENTS },
+  { cities: URUGUAY_CITIES, regions: URUGUAY_REGIONS, events: URUGUAY_EVENTS },
 ];
 
 export const ABROAD_CITIES: City[] = MODULES.flatMap((m) => m.cities);

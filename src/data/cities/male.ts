@@ -1,0 +1,43 @@
+// Malé & the airport: the capital island of Malé, Velana International Airport on Hulhulé, the newer city of
+// Hulhumalé next door (linked by the Sinamalé Bridge) and the small ferry island of Villimalé.
+// Coordinates checked against Mapbox (search and map data) and the Wikipedia articles of each site (WGS84).
+// Cannabis: drugs, cannabis and CBD included, are strictly illegal in the Maldives, so nothing of the kind is
+// listed here.
+
+import { NO_CANNABIS, type Zone } from '../phuketZones';
+
+export const MALE_TOWNS: Zone[] = [
+  { id: 'mle-male', level: 'town', name: 'Malé', emoji: '🕌', vibes: ['Coral-stone mosque', 'Fish market', 'Island capital'], blurb: 'One of the most crowded small capitals in the world: a square-mile island of busy lanes, scooters, tea shops, a 17th-century coral-stone mosque, the fish market and a seafront you can walk round in an hour or so.', center: [73.5089, 4.1753], radiusKm: 0.9, wiki: ['Malé'], categories: NO_CANNABIS, pinAnchor: 'left' },
+  { id: 'mle-airport', level: 'town', name: 'Velana Airport (Hulhulé)', emoji: '✈️', vibes: ['Arrivals', 'Seaplanes', 'Resort boats'], blurb: 'The airport island, where almost every trip starts: resort speedboats wait at the arrivals jetties, seaplanes leave from their own terminal, and ferries, buses and taxis link it to Malé and Hulhumalé.', center: [73.5291, 4.1918], radiusKm: 1.2, wiki: ['Velana International Airport'], categories: NO_CANNABIS, pinAnchor: 'right' },
+  { id: 'mle-hulhumale', level: 'town', name: 'Hulhumalé', emoji: '🏖️', vibes: ['City beach', 'Cafés', 'Easy first night'], blurb: 'A planned city built on reclaimed land next to the airport, with a long beach on its eastern shore lined with guesthouses and cafés. A calm, easy place to spend your first or last night.', center: [73.54, 4.2125], radiusKm: 1.4, wiki: ['Hulhumalé'], categories: NO_CANNABIS, pinAnchor: 'right' },
+  { id: 'mle-villimale', level: 'town', name: 'Villimalé', emoji: '🌴', vibes: ['Quiet island', 'Sunsets', 'Short ferry'], blurb: 'A small, leafy island a few minutes by ferry from Malé, with almost no cars, shady paths, small beaches and a sunset viewpoint: the capital’s breathing space.', center: [73.4847, 4.1736], radiusKm: 0.5, wiki: ['Villingili (Villimalé)'], categories: NO_CANNABIS, pinAnchor: 'left' },
+];
+
+export const MALE_SPOTS: Zone[] = [
+  // Malé
+  { id: 'mle-friday-mosque', level: 'spot', townId: 'mle-male', name: 'Malé Friday Mosque (Hukuru Miskiy)', blurb: 'The oldest and most ornate mosque in the country, finished in 1658 from carved coral-stone blocks, with a cemetery of carved headstones and a round minaret.', center: [73.5124, 4.178], radiusKm: 0.04, wiki: ['Malé Friday Mosque'], categories: ['temples'] },
+  { id: 'mle-medhu-ziyaaraiy', level: 'spot', townId: 'mle-male', name: 'Medhu Ziyaaraiy', blurb: 'The shrine of Abu al-Barakat, the North African scholar who brought Islam to the Maldives in 1153, opposite the Friday Mosque.', center: [73.5126, 4.1776], radiusKm: 0.03, wiki: ['Medhu Ziyaaraiy'], categories: ['temples'] },
+  { id: 'mle-islamic-centre', level: 'spot', townId: 'mle-male', name: 'Islamic Centre', blurb: 'The golden-domed Grand Friday Mosque of 1984, the landmark of Malé’s skyline, by Republic Square.', center: [73.5106, 4.1785], radiusKm: 0.05, wiki: ['Islamic Centre (Maldives)'], categories: ['temples'] },
+  { id: 'mle-republic-square', level: 'spot', townId: 'mle-male', name: 'Republic Square', blurb: 'The open square on the northern waterfront with the giant national flag, where the city gathers on national days.', center: [73.5111, 4.1791], radiusKm: 0.06, categories: ['temples', 'viewpoints'] },
+  { id: 'mle-national-museum', level: 'spot', townId: 'mle-male', name: 'National Museum & Sultan Park', blurb: 'The country’s history, from Buddhist-era coral carvings to sultans’ thrones and lacquerwork, in a museum in the garden that was once the royal palace.', center: [73.5102, 4.1773], radiusKm: 0.06, wiki: ['National Museum (Maldives)'], categories: ['temples', 'viewpoints'] },
+  { id: 'mle-art-gallery', level: 'spot', townId: 'mle-male', name: 'National Art Gallery', blurb: 'Changing exhibitions of Maldivian painting, photography and crafts, a few steps from the museum.', center: [73.5112, 4.1777], radiusKm: 0.03, categories: ['temples'] },
+  { id: 'mle-fish-market', level: 'spot', townId: 'mle-male', name: 'Fish Market', blurb: 'Where the dhonis unload the day’s tuna and reef fish on the northern harbour, and men gut and sell them on tiled floors.', center: [73.5096, 4.1799], radiusKm: 0.04, categories: ['food', 'activities'] },
+  { id: 'mle-local-market', level: 'spot', townId: 'mle-male', name: 'Local Market', blurb: 'Stalls of coconuts, bananas, chillies, betel leaves, smoked and dried tuna and sweets brought in from the islands.', center: [73.5099, 4.1804], radiusKm: 0.04, categories: ['food', 'activities'] },
+  { id: 'mle-artificial-beach', level: 'spot', townId: 'mle-male', name: 'Artificial Beach & Raalhugandu', blurb: 'Malé’s small city beach at the east end of the island, with evening strollers and kiosks, and the Raalhugandu surf break around the corner.', center: [73.5183, 4.1742], radiusKm: 0.15, categories: ['beaches', 'viewpoints', 'food'] },
+  { id: 'mle-king-salman', level: 'spot', townId: 'mle-male', name: 'King Salman Mosque', blurb: 'A huge new mosque by the Artificial Beach, with five minarets and a roof shaped like a tent.', center: [73.5185, 4.1757], radiusKm: 0.05, wiki: ['King Salman Mosque'], categories: ['temples'] },
+  { id: 'mle-tsunami-monument', level: 'spot', townId: 'mle-male', name: 'Tsunami Monument', blurb: 'A memorial to the victims of the 2004 tsunami on the south-west seafront, where locals walk and sit out in the cooler evenings.', center: [73.5011, 4.1716], radiusKm: 0.05, categories: ['viewpoints', 'temples'] },
+  { id: 'mle-villingili-ferry', level: 'spot', townId: 'mle-male', name: 'Villingili Ferry Terminal', blurb: 'The busy ferry terminal on Malé’s south-west corner: boats every few minutes to Villimalé.', center: [73.5016, 4.172], radiusKm: 0.05, categories: ['rentals'] },
+  { id: 'mle-airport-ferry', level: 'spot', townId: 'mle-male', name: 'Airport ferry jetty', blurb: 'The jetty on the north-east seafront where the round-the-clock ferry to the airport docks.', center: [73.5164, 4.1781], radiusKm: 0.04, categories: ['rentals'] },
+  // Velana Airport (Hulhulé)
+  { id: 'mle-velana', level: 'spot', townId: 'mle-airport', name: 'Velana International Airport', blurb: 'The country’s main airport, with resort reception desks, speedboat jetties outside arrivals, and the seaplane terminal on the far side of the island.', center: [73.5291, 4.1918], radiusKm: 0.5, wiki: ['Velana International Airport'], categories: ['rentals', 'food'] },
+  { id: 'mle-hulhule-hotel', level: 'spot', townId: 'mle-airport', name: 'Hulhulé Island Hotel', blurb: 'The airport hotel, a handy stop between flights; as an airport-island hotel it can serve alcohol to visitors.', center: [73.5262, 4.1946], radiusKm: 0.08, categories: ['food', 'nightlife'] },
+  { id: 'mle-victory-wreck', level: 'spot', townId: 'mle-airport', name: 'Maldive Victory wreck', blurb: 'A cargo ship that sank off the airport island in 1981, now a coral-covered wreck dive for experienced divers.', center: [73.5254, 4.1799], radiusKm: 0.1, categories: ['activities'] },
+  // Hulhumalé
+  { id: 'mle-hulhumale-beach', level: 'spot', townId: 'mle-hulhumale', name: 'Hulhumalé Beach', blurb: 'The long sandy beach on the eastern shore, with a shady promenade, guesthouses, cafés and sunrise over the reef.', center: [73.5441, 4.211], radiusKm: 0.6, categories: ['beaches', 'food', 'viewpoints'] },
+  { id: 'mle-hulhumale-ferry', level: 'spot', townId: 'mle-hulhumale', name: 'Hulhumalé Ferry Terminal', blurb: 'Ferries to Malé leave from here on the west side of Hulhumalé; buses also run across the bridge.', center: [73.5373, 4.217], radiusKm: 0.05, categories: ['rentals'] },
+  // Villimalé
+  { id: 'mle-villimale-beach', level: 'spot', townId: 'mle-villimale', name: 'Villimalé south-west beach', blurb: 'A small beach where families from Malé swim at weekends (cover up: this is a local island).', center: [73.4839, 4.1715], radiusKm: 0.1, categories: ['beaches'] },
+  { id: 'mle-villimale-sunset', level: 'spot', townId: 'mle-villimale', name: 'Villimalé sunset viewpoint', blurb: 'A quiet corner of the island to watch the sun set over the atoll, with Malé’s skyline behind you.', center: [73.4838, 4.1758], radiusKm: 0.05, categories: ['viewpoints'] },
+];
+
+export const MALE_ZONES: Zone[] = [...MALE_TOWNS, ...MALE_SPOTS];

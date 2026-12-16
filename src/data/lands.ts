@@ -819,6 +819,35 @@ export const LANDS: Land[] = [
     whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Landmarks', food: '🥩 Food & steak', party: '🍷 Wine, tango & nights out', bike: '🚲 Hire a bike, car or skis', trips: '🍇 Wineries, boats & day trips', sunsets: '🌄 Views & waterfalls', hiking: '🥾 Hiking', beach: '🏖️ Lake beaches' },
   },
   {
+    id: 'uruguay',
+    name: 'Uruguay',
+    iso: 'UY',
+    flag: '🇺🇾',
+    // Live cities (Colonia, Montevideo, Punta del Este) all sit on the south coast, so the camera leans south.
+    bounds: [[-58.6, -35.1], [-53.0, -30.0]],
+    phoneCamera: { center: [-56.0, -33.4], zoom: 5.9 },
+    // UTC−3 all year (no summer time since 2015).
+    tz: 'America/Montevideo',
+    camera: { center: [-56.0, -33.3], zoom: 6.6, pitch: 35, bearing: 0 },
+    // "UY$ 500", so peso prices are never mistaken for US dollars (local price tags use a plain "$"; dollars are "U$S").
+    currency: {
+      format: (n) => `UY$ ${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under UY$ 500', range: [1, 500] },
+        { id: 'mid', label: 'UY$ 500 – 1,500', range: [500, 1500] },
+        { id: 'high', label: 'UY$ 1,500 – 4,000', range: [1500, 4000] },
+        { id: 'top', label: 'UY$ 4,000+', range: [4000, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, food: '🥩 Food', nightlife: '🍷 Bars & nightlife', temples: '🏛️ Landmarks & museums', viewpoints: '🌅 Views & parks', rentals: '🚲 Bike & car hire', beaches: '🏖️ Beaches' },
+    categoryIcons: { ...EUROPE.categoryIcons, food: '🥩', nightlife: '🍷', temples: '🏛️', viewpoints: '🌅' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub', 'winery'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Landmarks', food: '🥩 Asado & food', party: '🍷 Bars, carnival & nights out', bike: '🚲 Hire a bike, car or cart', trips: '⛴️ Boats, wineries & day trips', sunsets: '🌅 Sunsets & views', beach: '🏖️ Beaches & surf', chill: '🧉 Mate & chill' },
+  },
+  {
     id: 'peru',
     name: 'Peru',
     iso: 'PE',
@@ -846,6 +875,36 @@ export const LANDS: Land[] = [
     categoryIcons: { ...EUROPE.categoryIcons, food: '🐟', nightlife: '🍸', temples: '🏛️', viewpoints: '🏔️' },
     mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'], activities: ['tourist_attraction', 'museum', 'market', 'tours'] },
     whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Inca sites & churches', food: '🐟 Ceviche & Peruvian food', party: '🍸 Pisco, peñas & nights out', bike: '🚲 Hire a bike', trips: '🚆 Trains, tours & day trips', sunsets: '🏔️ Views & sunsets', hiking: '🥾 Treks & hikes', beach: '🏄 Surf & beaches' },
+  },
+  {
+    id: 'bolivia',
+    name: 'Bolivia',
+    iso: 'BO',
+    flag: '🇧🇴',
+    // Live cities are La Paz, Uyuni (with the lagoons route down to the Chilean border) and Sucre/Potosí, so the
+    // camera stays over the Andean west and south-west of the country.
+    bounds: [[-70.0, -23.2], [-63.0, -14.5]],
+    phoneCamera: { center: [-66.9, -18.7], zoom: 4.9 },
+    // UTC−4 all year (no summer time).
+    tz: 'America/La_Paz',
+    camera: { center: [-66.8, -18.6], zoom: 5.5, pitch: 35, bearing: 0 },
+    // "Bs" is how bolivianos are written on Bolivian price tags (also "Bs." or "BOB").
+    currency: {
+      format: (n) => `Bs ${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under Bs 50', range: [1, 50] },
+        { id: 'mid', label: 'Bs 50 – 200', range: [50, 200] },
+        { id: 'high', label: 'Bs 200 – 700', range: [200, 700] },
+        { id: 'top', label: 'Bs 700+', range: [700, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, food: '🍲 Food', nightlife: '🍻 Bars & peñas', temples: '⛪ Churches, ruins & museums', viewpoints: '🏔️ Views & nature', rentals: '🚲 Bike & car hire', activities: '🎟️ Things to do & tours' },
+    categoryIcons: { ...EUROPE.categoryIcons, food: '🍲', nightlife: '🍻', temples: '⛪', viewpoints: '🏔️' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'], activities: ['tourist_attraction', 'museum', 'market', 'tours'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '⛪ Churches & landmarks', food: '🥟 Salteñas & Bolivian food', party: '🍻 Peñas, bars & nights out', bike: '🚲 Hire a bike', trips: '🚙 Salt-flat tours & day trips', sunsets: '🏔️ Views & sunsets', hiking: '🥾 Treks & hikes', chill: '♨️ Hot springs & chill' },
   },
   {
     id: 'brazil',
@@ -963,6 +1022,34 @@ export const LANDS: Land[] = [
     whatLabels: { ...EUROPE_WHATS, temples: '⛪ Churches & landmarks', food: '🍲 Food, markets & chocolate', party: '🍹 Canelazo, bars & nights out', bike: '🚲 Hire a bike or buggy', trips: '🐢 Tours, boats & day trips', sunsets: '🌋 Views & volcanoes', hiking: '🥾 Hikes & treks', beach: '🤿 Beaches & snorkelling', chill: '♨️ Hot springs & chill' },
   },
   {
+    id: 'costarica',
+    name: 'Costa Rica',
+    iso: 'CR',
+    flag: '🇨🇷',
+    bounds: [[-86.2, 8.0], [-82.5, 11.3]],
+    phoneCamera: { center: [-84.4, 9.9], zoom: 6.4 },
+    // UTC−6 all year (no summer time).
+    tz: 'America/Costa_Rica',
+    camera: { center: [-84.4, 9.85], zoom: 7.1, pitch: 35, bearing: 0 },
+    // Colón (₡). US dollars are widely accepted for tours, hotels and parks, with change usually given in colones.
+    currency: {
+      format: (n) => `₡${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under ₡5,000', range: [1, 5000] },
+        { id: 'mid', label: '₡5,000 – 15,000', range: [5000, 15000] },
+        { id: 'high', label: '₡15,000 – 50,000', range: [15000, 50000] },
+        { id: 'top', label: '₡50,000+', range: [50000, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, food: '🍲 Food', nightlife: '🍹 Bars & nightlife', temples: '⛪ Churches, museums & landmarks', viewpoints: '🌋 Volcanoes, views & nature', fitness: '♨️ Hot springs, yoga & fitness', rentals: '🚙 Car & 4x4 hire', activities: '🎟️ Things to do & tours' },
+    categoryIcons: { ...EUROPE.categoryIcons, food: '🍲', nightlife: '🍹', temples: '⛪', viewpoints: '🌋', fitness: '♨️', rentals: '🚙' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], viewpoints: ['viewpoint', 'park', 'trailhead', 'waterfall'], fitness: ['fitness_center', 'yoga_studio', 'spa'], rentals: ['car_rental', 'bike_rental'], activities: ['tourist_attraction', 'museum', 'market', 'tours', 'scuba_diving_shop'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '⛪ Churches & landmarks', food: '🍲 Casados, sodas & seafood', party: '🍹 Bars & beach nights', bike: '🚙 Car hire, shuttles & buses', trips: '🦥 Wildlife, zip lines & rafting', sunsets: '🌅 Sunsets & views', hiking: '🥾 Hikes & treks', beach: '🏄 Beaches, surf & snorkelling', chill: '♨️ Hot springs & chill' },
+  },
+  {
     id: 'nepal',
     name: 'Nepal',
     iso: 'NP',
@@ -1029,6 +1116,42 @@ export const LANDS: Land[] = [
       activities: ['tourist_attraction', 'museum', 'market', 'tours', 'scuba_diving_shop'],
     },
     whatLabels: { temples: '🛕 Temples & ancient cities', food: '🍛 Rice & curry, hoppers & seafood', party: '🍹 Bars & beach nights', bike: '🛺 Tuk-tuks, drivers & scooters', trips: '🐋 Safaris, whales, trains & tours', sunsets: '🌅 Sunsets & views', chill: '🧘 Yoga, Ayurveda & chill', beach: '🏄 Beaches, surf & snorkelling', hiking: '🥾 Hikes & climbs', football: '🏏 Cricket' },
+  },
+  {
+    id: 'maldives',
+    name: 'Maldives',
+    iso: 'MV',
+    flag: '🇲🇻',
+    // The live areas (Ari Atoll, Malé and the Kaafu islands) sit in the middle of the chain, so the box stays there.
+    bounds: [[72.3, 2.9], [74.2, 5.0]],
+    phoneCamera: { center: [73.2, 3.95], zoom: 7.6 },
+    // UTC+5 all year (no summer time).
+    tz: 'Indian/Maldives',
+    camera: { center: [73.2, 3.95], zoom: 8.4, pitch: 35, bearing: 0 },
+    // The rufiyaa is written "Rf" (or MVR). Resorts, dive centres and speedboats quote in US dollars (about
+    // Rf 15.4 to the dollar); ideas give both, and the bands are wide because resorts cost many times a guesthouse.
+    currency: {
+      format: (n) => `Rf ${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under Rf 150', range: [1, 150] },
+        { id: 'mid', label: 'Rf 150 – 750', range: [150, 750] },
+        { id: 'high', label: 'Rf 750 – 2,500', range: [750, 2500] },
+        { id: 'top', label: 'Rf 2,500+', range: [2500, Infinity] },
+      ],
+    },
+    categoryLabels: { food: '🐟 Food', nightlife: '🍹 Resort & boat bars', temples: '🕌 Mosques, museums & landmarks', viewpoints: '🌅 Views & sunsets', beaches: '🏝️ Beaches & bikini beaches', fitness: '💆 Spa & fitness', rentals: '🚤 Ferries, speedboats & seaplanes', activities: '🤿 Diving, snorkelling & trips' },
+    categoryIcons: { food: '🐟', nightlife: '🍹', temples: '🕌', viewpoints: '🌅', beaches: '🏝️', fitness: '💆', rentals: '🚤', activities: '🤿' },
+    mapboxCategories: {
+      nightlife: ['bar'],
+      temples: ['mosque', 'historic_site', 'monument', 'museum'],
+      viewpoints: ['viewpoint', 'park'],
+      fitness: ['fitness_center', 'spa'],
+      rentals: ['boat_rental'],
+      activities: ['tourist_attraction', 'museum', 'market', 'tours', 'scuba_diving_shop'],
+    },
+    whatLabels: { temples: '🕌 Mosques & history', museums: '🏺 Museums & galleries', food: '🐟 Mas huni, short eats & seafood', party: '🍹 Resort & floating bars', bike: '🚤 Ferries, speedboats & seaplanes', trips: '🦈 Whale sharks, mantas, diving & boat trips', sunsets: '🌅 Sunsets & dolphins', chill: '💆 Resort days, spas & chill', beach: '🏝️ Beaches, sandbanks & surf', markets: '🛍️ Markets & souvenirs' },
   },
 ];
 
