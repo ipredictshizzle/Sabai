@@ -205,8 +205,9 @@ export const COLOMBIA_REGIONS: Region[] = [
     circle: { center: [-75.53, 10.43], radiusKm: 8 },
     pin: [-75.55, 10.424],
     pinAnchor: 'left',
-    camera: { center: [-75.535, 10.43], zoom: 12.2, pitch: 50, bearing: -10 },
-    frameKm: 10,
+    camera: { center: [-75.545, 10.42], zoom: 12.6, pitch: 50, bearing: -10 },
+    // Frame the old town and its neighbours; La Boquilla and the day trips stay off-screen at first.
+    frameKm: 5,
     photoTitles: ['Cartagena, Colombia', 'Walls of Cartagena', 'Castillo San Felipe de Barajas', 'Getsemaní', 'Islas del Rosario'],
     fallbackPhotos: [],
   },
@@ -219,8 +220,9 @@ export const COLOMBIA_REGIONS: Region[] = [
     circle: { center: [-75.575, 6.245], radiusKm: 10 },
     pin: [-75.568, 6.244],
     pinAnchor: 'left',
-    camera: { center: [-75.575, 6.245], zoom: 11.8, pitch: 55, bearing: -10 },
-    frameKm: 12,
+    camera: { center: [-75.578, 6.24], zoom: 12, pitch: 55, bearing: -10 },
+    // Frame the central neighbourhoods; Parque Arví and Guatapé stay off-screen at first.
+    frameKm: 6,
     photoTitles: ['Medellín', 'Botero Plaza', 'Comuna 13', 'Metrocable (Medellín)', 'El Peñón de Guatapé'],
     fallbackPhotos: [],
   },
