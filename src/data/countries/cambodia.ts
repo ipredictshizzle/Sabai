@@ -202,7 +202,11 @@ export const CAMBODIA_REGIONS: Region[] = [
     // Kulen, Beng Mealea, Kbal Spean and the lake villages are day trips: open on the town and the main temples.
     frameKm: 10,
     photoTitles: ['Angkor Wat', 'Bayon', 'Ta Prohm', 'Banteay Srei', 'Siem Reap'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Angkor_Wat_with_its_reflection_%28cropped%29.jpg/960px-Angkor_Wat_with_its_reflection_%28cropped%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Bayon_Temple_Exterior_View.jpg/960px-Bayon_Temple_Exterior_View.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Ta_Prohm_-_TaProhm1265.jpg/960px-Ta_Prohm_-_TaProhm1265.jpg',
+    ],
   },
   {
     id: 'phnompenh',
@@ -217,7 +221,11 @@ export const CAMBODIA_REGIONS: Region[] = [
     // Choeung Ek, Koh Dach, Oudong and Phnom Tamao are half-day trips: open on the centre.
     frameKm: 6,
     photoTitles: ['Royal Palace of Cambodia', 'Silver Pagoda', 'Wat Phnom', 'Independence Monument (Cambodia)', 'Phnom Penh'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Throne_Hall_of_Royal_Palace_in_Phnom_Penh_%283%29.jpg/960px-Throne_Hall_of_Royal_Palace_in_Phnom_Penh_%283%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Srebrna_Pagoda_%2802%29.jpg/960px-2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Srebrna_Pagoda_%2802%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Wat_Phnom_%281%29.jpg/960px-Wat_Phnom_%281%29.jpg',
+    ],
   },
   {
     id: 'kampot',
@@ -230,7 +238,11 @@ export const CAMBODIA_REGIONS: Region[] = [
     pinAnchor: 'left',
     camera: { center: [104.19, 10.56], zoom: 10.4, pitch: 50, bearing: -10 },
     photoTitles: ['Kampot (city)', 'Bokor Hill Station', 'Kep, Cambodia', 'Koh Tonsay'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Sunset_Boat_along_Kampot_River_-_Kampot_-_Cambodia_%2848528860111%29.jpg/960px-Sunset_Boat_along_Kampot_River_-_Kampot_-_Cambodia_%2848528860111%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Kampot_%28Cambodia%29_-_Old_bridge_DSC_7587_b.jpg/960px-Kampot_%28Cambodia%29_-_Old_bridge_DSC_7587_b.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Panoramic_View_from_Bokor_Hill_Station_-_Near_Kampot_-_Cambodia_%2848529020882%29.jpg/960px-Panoramic_View_from_Bokor_Hill_Station_-_Near_Kampot_-_Cambodia_%2848529020882%29.jpg',
+    ],
   },
   {
     id: 'kohrong',
@@ -243,7 +255,10 @@ export const CAMBODIA_REGIONS: Region[] = [
     pinAnchor: 'right',
     camera: { center: [103.36, 10.65], zoom: 10.0, pitch: 50, bearing: -10 },
     photoTitles: ['Koh Rong', 'Koh Rong Sanloem', 'Sihanoukville', 'Ream National Park'],
-    fallbackPhotos: [],
+    fallbackPhotos: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/View_to_the_south_of_Saracen_Bay%2C_Koh_Rong_Sanloem.jpg/960px-View_to_the_south_of_Saracen_Bay%2C_Koh_Rong_Sanloem.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Lazy_Beach%2C_Koh_Rong_Sanloem.jpg/960px-Lazy_Beach%2C_Koh_Rong_Sanloem.jpg',
+    ],
   },
 ];
 
