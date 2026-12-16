@@ -755,6 +755,92 @@ export const LANDS: Land[] = [
     },
     whatLabels: { temples: '🛕 Temples, forts & palaces', food: '🍛 Food', party: '🍸 Bars & nights out', bike: '🛺 Taxis, metro & scooters', trips: '🚂 Day trips & tours', sunsets: '🌅 Sunsets & views', chill: '🧘 Yoga, Ayurveda & chill', football: '🏏 Cricket' },
   },
+  {
+    id: 'argentina',
+    name: 'Argentina',
+    iso: 'AR',
+    flag: '🇦🇷',
+    // Live cities run from Iguazú in the north-east to Bariloche in Patagonia, so the camera skips the far south.
+    bounds: [[-73.6, -45.0], [-53.6, -22.0]],
+    phoneCamera: { center: [-63.0, -33.2], zoom: 3.4 },
+    // Buenos Aires time. The whole country is on UTC−3 all year; each city sets its own IANA zone.
+    tz: 'America/Argentina/Buenos_Aires',
+    camera: { center: [-63.0, -33.5], zoom: 4.1, pitch: 35, bearing: 0 },
+    // "AR$", so peso prices are never mistaken for US dollars (local price tags use a plain "$").
+    // Inflation moves prices fast: review these bands with the prices in countries/argentina.ts.
+    currency: {
+      format: (n) => `AR$${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under AR$15,000', range: [1, 15000] },
+        { id: 'mid', label: 'AR$15,000 – 50,000', range: [15000, 50000] },
+        { id: 'high', label: 'AR$50,000 – 150,000', range: [50000, 150000] },
+        { id: 'top', label: 'AR$150,000+', range: [150000, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, food: '🥩 Food', nightlife: '🍷 Bars & wine', temples: '🏛️ Landmarks & museums', rentals: '🚲 Bike & car hire', beaches: '🏖️ Lake beaches' },
+    categoryIcons: { ...EUROPE.categoryIcons, food: '🥩', nightlife: '🍷', temples: '🏛️' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub', 'winery'], rentals: ['bike_rental', 'car_rental'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Landmarks', food: '🥩 Food & steak', party: '🍷 Wine, tango & nights out', bike: '🚲 Hire a bike, car or skis', trips: '🍇 Wineries, boats & day trips', sunsets: '🌄 Views & waterfalls', hiking: '🥾 Hiking', beach: '🏖️ Lake beaches' },
+  },
+  {
+    id: 'peru',
+    name: 'Peru',
+    iso: 'PE',
+    flag: '🇵🇪',
+    // Live cities run from Lima on the coast to Cusco, Arequipa and Lake Titicaca in the south, so the
+    // camera stays over the central and southern half of the country.
+    bounds: [[-80.0, -18.5], [-68.5, -8.0]],
+    phoneCamera: { center: [-73.8, -13.0], zoom: 4.4 },
+    tz: 'America/Lima',
+    camera: { center: [-74.0, -12.6], zoom: 5.1, pitch: 35, bearing: 0 },
+    // "S/" is how soles are written on every Peruvian price tag.
+    currency: {
+      format: (n) => `S/${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under S/30', range: [1, 30] },
+        { id: 'mid', label: 'S/30 – 100', range: [30, 100] },
+        { id: 'high', label: 'S/100 – 300', range: [100, 300] },
+        { id: 'top', label: 'S/300+', range: [300, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, food: '🐟 Food', nightlife: '🍸 Bars & peñas', temples: '🏛️ Inca sites, churches & museums', viewpoints: '🏔️ Views & nature', rentals: '🚲 Bike & car hire', activities: '🎟️ Things to do & tours' },
+    categoryIcons: { ...EUROPE.categoryIcons, food: '🐟', nightlife: '🍸', temples: '🏛️', viewpoints: '🏔️' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'], activities: ['tourist_attraction', 'museum', 'market', 'tours'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '🏛️ Inca sites & churches', food: '🐟 Ceviche & Peruvian food', party: '🍸 Pisco, peñas & nights out', bike: '🚲 Hire a bike', trips: '🚆 Trains, tours & day trips', sunsets: '🏔️ Views & sunsets', hiking: '🥾 Treks & hikes', beach: '🏄 Surf & beaches' },
+  },
+  {
+    id: 'brazil',
+    name: 'Brazil',
+    iso: 'BR',
+    flag: '🇧🇷',
+    bounds: [[-74.0, -34.0], [-34.5, 5.5]],
+    phoneCamera: { center: [-44.0, -20.5], zoom: 4.3 },
+    // Brasília time, which Rio, São Paulo and Florianópolis use. Salvador sets America/Bahia (same offset).
+    tz: 'America/Sao_Paulo',
+    camera: { center: [-44.0, -20.5], zoom: 5.0, pitch: 35, bearing: 0 },
+    currency: {
+      format: (n) => `R$${num(n)}`,
+      budgets: [
+        { id: 'any', label: 'Any budget', range: [0, Infinity] },
+        { id: 'free', label: 'Free', range: [0, 0] },
+        { id: 'low', label: 'Under R$50', range: [1, 50] },
+        { id: 'mid', label: 'R$50 – 150', range: [50, 150] },
+        { id: 'high', label: 'R$150 – 400', range: [150, 400] },
+        { id: 'top', label: 'R$400+', range: [400, Infinity] },
+      ],
+    },
+    ...EUROPE,
+    categoryLabels: { ...EUROPE.categoryLabels, nightlife: '🍹 Bars & samba', temples: '⛪ Landmarks & museums', rentals: '🚲 Bike & car hire' },
+    categoryIcons: { ...EUROPE.categoryIcons, nightlife: '🍹', temples: '⛪' },
+    mapboxCategories: { ...EUROPE.mapboxCategories, nightlife: ['bar', 'nightclub', 'pub'], temples: ['historic_site', 'monument', 'museum', 'church', 'place_of_worship'], rentals: ['bike_rental', 'car_rental'] },
+    whatLabels: { ...EUROPE_WHATS, temples: '⛪ Landmarks & churches', party: '🍹 Samba, bars & nights out', beach: '🏖️ Beaches & surf', trips: '⛵ Boat trips & day trips', sunsets: '🌅 Sunsets & views', muaythai: '🤸 Capoeira' },
+  },
 ];
 
 /** The country a region/city belongs to (default Thailand). */

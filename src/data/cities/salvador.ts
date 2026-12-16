@@ -1,0 +1,53 @@
+// Salvador: neighbourhoods (level 1) and spots (level 2). Coordinates checked against Mapbox search.
+// Cannabis: not legal to buy in Brazil, so nothing is listed here.
+
+import { CITY_NO_BEACH, type Category, type Zone } from '../phuketZones';
+
+const BEACH_TOWN: Category[] = ['beaches', 'food', 'nightlife', 'activities', 'fitness', 'viewpoints', 'temples', 'rentals'];
+
+export const SALVADOR_TOWNS: Zone[] = [
+  { id: 'ssa-pelourinho', level: 'town', name: 'Pelourinho', emoji: '⛪', vibes: ['Colonial', 'Drums', 'Golden church'], blurb: 'The UNESCO-listed old upper town: pastel mansions on cobbled slopes, baroque churches, capoeira and drum bands.', center: [-38.5095, -12.973], radiusKm: 0.5, wiki: ['Historic Center of Salvador'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
+  { id: 'ssa-santo-antonio', level: 'town', name: 'Santo Antônio Além do Carmo', emoji: '☕', vibes: ['Quiet', 'Bay views', 'Guesthouses'], blurb: 'The calmer street beyond the Pelourinho, with small guesthouses, restaurants and sunset views over the bay.', center: [-38.5045, -12.9655], radiusKm: 0.5, categories: CITY_NO_BEACH, pinAnchor: 'top' },
+  { id: 'ssa-comercio', level: 'town', name: 'Comércio & the bay', emoji: '🛗', vibes: ['Lacerda Elevator', 'Crafts', 'Boats'], blurb: 'The lower town on the water: the Lacerda Elevator, the Mercado Modelo craft market and boats to the islands.', center: [-38.514, -12.9745], radiusKm: 0.7, wiki: ['Lacerda Elevator', 'Mercado Modelo'], categories: CITY_NO_BEACH, pinAnchor: 'left' },
+  { id: 'ssa-dique', level: 'town', name: 'Dique do Tororó & Fonte Nova', emoji: '⚽', vibes: ['Football', 'Orixá statues', 'Lake'], blurb: 'The Arena Fonte Nova football stadium beside a lake with giant statues of the orixás, the gods of Candomblé.', center: [-38.505, -12.981], radiusKm: 0.6, wiki: ['Arena Fonte Nova'], categories: CITY_NO_BEACH, pinAnchor: 'right' },
+  { id: 'ssa-barra', level: 'town', name: 'Barra', emoji: '🌅', vibes: ['Lighthouse', 'Calm beach', 'Carnival'], blurb: 'The lighthouse at the tip of the peninsula, the calm swimming bay of Porto da Barra and the start of the Carnival circuit.', center: [-38.53, -13.006], radiusKm: 0.9, wiki: ['Barra (neighborhood)', 'Barra Lighthouse'], categories: BEACH_TOWN, pinAnchor: 'left' },
+  { id: 'ssa-rio-vermelho', level: 'town', name: 'Rio Vermelho', emoji: '🍤', vibes: ['Acarajé', 'Bars', 'Iemanjá'], blurb: 'The bohemian seaside district: the best acarajé stalls, bars that stay busy late and the shrine to the sea goddess Iemanjá.', center: [-38.491, -13.011], radiusKm: 0.8, wiki: ['Rio Vermelho (neighborhood)'], categories: BEACH_TOWN, pinAnchor: 'bottom' },
+  { id: 'ssa-bonfim', level: 'town', name: 'Bonfim & Ribeira', emoji: '🎗️', vibes: ['Pilgrim church', 'Ribbons', 'Ice cream'], blurb: 'The Bonfim church with its famous wish ribbons, an old fort on the point and the city’s favourite ice-cream shop.', center: [-38.507, -12.922], radiusKm: 1.2, wiki: ['Church of Nosso Senhor do Bonfim, Salvador'], categories: BEACH_TOWN, pinAnchor: 'top' },
+  { id: 'ssa-itapua', level: 'town', name: 'Itapuã & the northern beaches', emoji: '🏖️', vibes: ['Long beaches', 'Dune lake', 'Beach bars'], blurb: 'Wide, palm-lined beaches to the north-east: the Itapuã lighthouse, the dark Abaeté lagoon and the barracas of Stella Maris and Flamengo.', center: [-38.34, -12.945], radiusKm: 2.6, categories: BEACH_TOWN, pinAnchor: 'right' },
+];
+
+export const SALVADOR_SPOTS: Zone[] = [
+  // Pelourinho
+  { id: 'ssa-sao-francisco', level: 'spot', townId: 'ssa-pelourinho', name: 'São Francisco Church', blurb: 'A baroque church covered almost entirely in gold leaf, with blue-and-white tiled cloisters next door.', center: [-38.5091, -12.9746], radiusKm: 0.1, wiki: ['Church and Convent of São Francisco, Salvador'], categories: ['temples'] },
+  { id: 'ssa-largo-pelourinho', level: 'spot', townId: 'ssa-pelourinho', name: 'Largo do Pelourinho', blurb: 'The sloping square of pastel houses and the blue Rosário dos Pretos church. Music stages most evenings in summer.', center: [-38.5084, -12.9715], radiusKm: 0.1, wiki: ['Largo do Pelourinho'], categories: ['temples', 'nightlife'] },
+  { id: 'ssa-terreiro-jesus', level: 'spot', townId: 'ssa-pelourinho', name: 'Terreiro de Jesus', blurb: 'The main square of the old town, with the cathedral and the Afro-Brazilian Museum. Capoeira groups play here.', center: [-38.5097, -12.9729], radiusKm: 0.1, wiki: ['Cathedral Basilica of Salvador'], categories: ['temples', 'activities'] },
+  { id: 'ssa-casa-carnaval', level: 'spot', townId: 'ssa-pelourinho', name: 'Casa do Carnaval', blurb: 'A lively museum of Salvador’s Carnival: the drum groups, the trios elétricos and the music.', center: [-38.5108, -12.9725], radiusKm: 0.05, categories: ['activities'] },
+  // Santo Antônio
+  { id: 'ssa-forte-capoeira', level: 'spot', townId: 'ssa-santo-antonio', name: 'Forte da Capoeira', blurb: 'An old fort that is now home to capoeira schools. Watch a class or join one.', center: [-38.5032, -12.9626], radiusKm: 0.1, wiki: ['Forte de Santo Antônio Além do Carmo'], categories: ['fitness', 'activities', 'viewpoints'] },
+  { id: 'ssa-largo-santo-antonio', level: 'spot', townId: 'ssa-santo-antonio', name: 'Largo de Santo Antônio', blurb: 'A little square with a church and a lookout over the Bay of All Saints. Lovely at sunset.', center: [-38.5036, -12.9633], radiusKm: 0.1, categories: ['viewpoints', 'food'] },
+  // Comércio
+  { id: 'ssa-lacerda', level: 'spot', townId: 'ssa-comercio', name: 'Lacerda Elevator', blurb: 'The 1873 art-deco lift between the upper and lower towns. Costs a few cents and the view from the top is superb.', center: [-38.5131, -12.9744], radiusKm: 0.1, wiki: ['Lacerda Elevator'], categories: ['viewpoints', 'temples'] },
+  { id: 'ssa-mercado-modelo', level: 'spot', townId: 'ssa-comercio', name: 'Mercado Modelo', blurb: 'The old customs house, full of craft stalls: berimbaus, lace, Bonfim ribbons and Bahian sweets.', center: [-38.5138, -12.9732], radiusKm: 0.1, wiki: ['Mercado Modelo'], categories: ['activities', 'food'] },
+  { id: 'ssa-terminal-nautico', level: 'spot', townId: 'ssa-comercio', name: 'Terminal Náutico', blurb: 'The boat terminal behind the Mercado Modelo: catamarans to Morro de São Paulo and schooner tours of the bay islands.', center: [-38.5153, -12.9719], radiusKm: 0.1, categories: ['activities'] },
+  { id: 'ssa-mam', level: 'spot', townId: 'ssa-comercio', name: 'Solar do Unhão (MAM)', blurb: 'The Museum of Modern Art in a colonial sugar mill on the water, with a sculpture garden and one of the best sunsets in town.', center: [-38.5206, -12.9825], radiusKm: 0.15, categories: ['temples', 'viewpoints'] },
+  { id: 'ssa-sao-joaquim', level: 'spot', townId: 'ssa-comercio', name: 'Feira de São Joaquim', blurb: 'The huge, chaotic local market for fruit, spices, pottery and Candomblé offerings. Real Salvador; go in the morning.', center: [-38.5016, -12.9511], radiusKm: 0.2, categories: ['food', 'activities'] },
+  // Dique & Fonte Nova
+  { id: 'ssa-fonte-nova', level: 'spot', townId: 'ssa-dique', name: 'Arena Fonte Nova', blurb: 'Home of Esporte Clube Bahia and a 2014 World Cup venue.', center: [-38.5044, -12.9788], radiusKm: 0.2, wiki: ['Arena Fonte Nova'], categories: ['activities'] },
+  { id: 'ssa-dique-orixas', level: 'spot', townId: 'ssa-dique', name: 'Orixás of the Dique', blurb: 'Eight giant statues of Candomblé gods standing in the lake. A walking path circles the water.', center: [-38.5063, -12.9845], radiusKm: 0.3, categories: ['temples', 'fitness', 'viewpoints'] },
+  // Barra
+  { id: 'ssa-farol-barra', level: 'spot', townId: 'ssa-barra', name: 'Farol da Barra', blurb: 'The lighthouse inside a 17th-century fort, with a nautical museum. Crowds gather on the lawn and rocks for sunset.', center: [-38.5285, -13.0099], radiusKm: 0.15, wiki: ['Barra Lighthouse'], categories: ['viewpoints', 'temples'] },
+  { id: 'ssa-porto-barra', level: 'spot', townId: 'ssa-barra', name: 'Porto da Barra', blurb: 'A small bay of calm, clear water, among the best city beaches in Brazil. Busy and social at weekends.', center: [-38.5329, -13.0033], radiusKm: 0.25, wiki: ['Porto da Barra Beach'], categories: ['beaches', 'food'] },
+  // Rio Vermelho
+  { id: 'ssa-largo-santana', level: 'spot', townId: 'ssa-rio-vermelho', name: 'Largo de Santana', blurb: 'The square for acarajé, with famous stalls like Acarajé da Dinha, surrounded by bars.', center: [-38.4921, -13.0115], radiusKm: 0.1, categories: ['food', 'nightlife'] },
+  { id: 'ssa-casa-iemanja', level: 'spot', townId: 'ssa-rio-vermelho', name: 'Casa de Iemanjá', blurb: 'The fishermen’s shrine to Iemanjá, goddess of the sea, at the centre of the huge festival every 2 February.', center: [-38.4919, -13.0127], radiusKm: 0.1, categories: ['temples', 'viewpoints'] },
+  // Bonfim & Ribeira
+  { id: 'ssa-bonfim-church', level: 'spot', townId: 'ssa-bonfim', name: 'Bonfim Church', blurb: 'Salvador’s most loved church. Tie a coloured fita ribbon to the railings and make three wishes.', center: [-38.5081, -12.9237], radiusKm: 0.15, wiki: ['Church of Nosso Senhor do Bonfim, Salvador'], categories: ['temples'] },
+  { id: 'ssa-monte-serrat', level: 'spot', townId: 'ssa-bonfim', name: 'Monte Serrat Fort', blurb: 'A small 16th-century fort on the point, with the whole bay and the old town across the water.', center: [-38.5177, -12.9299], radiusKm: 0.15, categories: ['viewpoints', 'temples'] },
+  { id: 'ssa-ribeira', level: 'spot', townId: 'ssa-bonfim', name: 'Sorveteria da Ribeira', blurb: 'An ice-cream parlour open since 1931, with dozens of tropical fruit flavours. Locals queue on Sunday afternoons.', center: [-38.4943, -12.9126], radiusKm: 0.1, categories: ['food'] },
+  // Itapuã
+  { id: 'ssa-farol-itapua', level: 'spot', townId: 'ssa-itapua', name: 'Itapuã lighthouse', blurb: 'The striped lighthouse made famous in song, with rock pools and beach bars around it.', center: [-38.3537, -12.957], radiusKm: 0.25, categories: ['beaches', 'viewpoints', 'food'] },
+  { id: 'ssa-abaete', level: 'spot', townId: 'ssa-itapua', name: 'Lagoa do Abaeté', blurb: 'A dark freshwater lagoon among white sand dunes, a short ride inland from Itapuã. Visit by day.', center: [-38.3572, -12.9451], radiusKm: 0.4, categories: ['viewpoints', 'activities'] },
+  { id: 'ssa-stella-maris', level: 'spot', townId: 'ssa-itapua', name: 'Stella Maris & Flamengo', blurb: 'Long, wavy beaches with big barracas (beach bars) serving fried fish and cold beer under the palms.', center: [-38.323, -12.934], radiusKm: 0.9, categories: ['beaches', 'food'] },
+];
+
+export const SALVADOR_ZONES: Zone[] = [...SALVADOR_TOWNS, ...SALVADOR_SPOTS];

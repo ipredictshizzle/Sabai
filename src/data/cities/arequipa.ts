@@ -1,0 +1,39 @@
+// Arequipa, the White City: its centre and neighbourhoods (level 1 towns and level 2 spots), the
+// countryside mills and manors, El Misti, and the Colca Canyon as a far (overnight) trip.
+// Coordinates checked against Mapbox search (WGS84).
+// Cannabis: there is no legal way for tourists to buy cannabis in Peru, so nothing of the kind is listed here.
+
+import { CITY_NO_BEACH, type Zone } from '../phuketZones';
+
+export const AREQUIPA_TOWNS: Zone[] = [
+  { id: 'aqp-centro', level: 'town', name: 'Historic Centre', emoji: '⛪', vibes: ['White stone', 'Monastery', 'Picanterías'], blurb: 'The UNESCO-listed old town built of white volcanic sillar stone, with the Plaza de Armas, the Santa Catalina monastery, baroque churches and the mummy “Juanita”, under the snow-capped Misti.', center: [-71.537, -16.398], radiusKm: 0.8, wiki: ['Arequipa', 'Historic Centre of Arequipa'], categories: CITY_NO_BEACH, pinAnchor: 'bottom' },
+  { id: 'aqp-yanahuara', level: 'town', name: 'Yanahuara & Carmen Alto', emoji: '🌋', vibes: ['Volcano views', 'Arches', 'Picanterías'], blurb: 'A quiet district across the river with the famous sillar arches framing El Misti, a pretty church and traditional picanterías, and the countryside viewpoint of Carmen Alto above.', center: [-71.541, -16.381], radiusKm: 0.9, wiki: ['Yanahuara District'], categories: CITY_NO_BEACH, pinAnchor: 'left' },
+  { id: 'aqp-campina', level: 'town', name: 'Sabandía & the countryside', emoji: '🌾', vibes: ['Old mill', 'Manor house', 'Terraced fields'], blurb: 'The green Arequipa campiña south of the city: a working 17th-century stone mill at Sabandía and the Founder’s Mansion above the river.', center: [-71.528, -16.46], radiusKm: 2.5, categories: ['temples', 'viewpoints', 'food'], pinAnchor: 'right' },
+  { id: 'aqp-misti', level: 'town', name: 'El Misti', emoji: '🗻', vibes: ['Volcano', 'Summit climb', '5,822 m'], blurb: 'The near-perfect volcanic cone that watches over the city, 5,822 m high. Climbing it is a two-day trek with a guide and good acclimatisation.', center: [-71.4106, -16.2964], radiusKm: 2.5, wiki: ['Misti'], categories: ['viewpoints', 'activities'], pinAnchor: 'top' },
+  { id: 'aqp-colca', level: 'town', name: 'Colca Canyon', emoji: '🦅', vibes: ['Condors', 'Terraces', 'Hot springs'], blurb: 'One of the deepest canyons in the world, lined with pre-Inca terraces and villages, where Andean condors ride the morning thermals. About 3–4 hours from Arequipa over a 4,900 m pass: stay at least a night.', center: [-71.78, -15.625], radiusKm: 12, wiki: ['Colca Canyon'], categories: ['viewpoints', 'activities', 'temples', 'food'], pinAnchor: 'top' },
+];
+
+export const AREQUIPA_SPOTS: Zone[] = [
+  // Historic Centre
+  { id: 'aqp-plaza', level: 'spot', townId: 'aqp-centro', name: 'Plaza de Armas', blurb: 'One of Peru’s most beautiful squares: two-storey white arcades on three sides and the long façade of the cathedral on the fourth, with the volcanoes behind.', center: [-71.5369, -16.3988], radiusKm: 0.12, wiki: ['Basilica Cathedral of Arequipa'], categories: ['temples', 'food', 'nightlife'] },
+  { id: 'aqp-santa-catalina', level: 'spot', townId: 'aqp-centro', name: 'Santa Catalina Monastery', blurb: 'A walled city within the city: a 16th-century convent of lanes, cloisters and cells painted in deep blue and terracotta, still home to a small community of nuns.', center: [-71.5367, -16.3957], radiusKm: 0.12, wiki: ['Santa Catalina Monastery'], categories: ['temples'] },
+  { id: 'aqp-juanita', level: 'spot', townId: 'aqp-centro', name: 'Museo Santuarios Andinos', blurb: 'Home of “Juanita”, the frozen Inca girl found on the summit of Ampato volcano, shown with the offerings found with her. Guided visits only.', center: [-71.5375, -16.3997], radiusKm: 0.06, wiki: ['Mummy Juanita'], categories: ['temples'] },
+  { id: 'aqp-compania', level: 'spot', townId: 'aqp-centro', name: 'Iglesia de la Compañía', blurb: 'A Jesuit church with a richly carved façade and a chapel painted with jungle birds and flowers, beside two quiet cloisters full of shops.', center: [-71.5364, -16.3998], radiusKm: 0.06, categories: ['temples'] },
+  { id: 'aqp-san-camilo', level: 'spot', townId: 'aqp-centro', name: 'San Camilo Market', blurb: 'The busy central market under an iron roof: juice stalls, cheeses, potatoes in dozens of colours and queso helado.', center: [-71.5351, -16.403], radiusKm: 0.08, categories: ['food', 'activities'] },
+  { id: 'aqp-mundo-alpaca', level: 'spot', townId: 'aqp-centro', name: 'Mundo Alpaca', blurb: 'Free visit to a garden with alpacas and llamas, where you can watch wool sorted, spun and woven by hand, next to the shop of an alpaca-wool company.', center: [-71.5354, -16.3929], radiusKm: 0.06, categories: ['activities'] },
+  { id: 'aqp-recoleta', level: 'spot', townId: 'aqp-centro', name: 'La Recoleta', blurb: 'A Franciscan monastery across the river with cloisters, an old library and a museum of Amazon objects collected by missionaries.', center: [-71.5415, -16.3939], radiusKm: 0.08, categories: ['temples'] },
+  // Yanahuara & Carmen Alto
+  { id: 'aqp-yanahuara-mirador', level: 'spot', townId: 'aqp-yanahuara', name: 'Yanahuara viewpoint', blurb: 'A row of white sillar arches carved with poems, framing El Misti: the classic photo of Arequipa, best early in the morning.', center: [-71.5421, -16.3874], radiusKm: 0.1, categories: ['viewpoints', 'temples', 'food'] },
+  { id: 'aqp-carmen-alto', level: 'spot', townId: 'aqp-yanahuara', name: 'Carmen Alto viewpoint', blurb: 'A viewpoint over terraced fields, the Chili valley and the three volcanoes, with llamas and country restaurants nearby.', center: [-71.5365, -16.3701], radiusKm: 0.15, categories: ['viewpoints'] },
+  // Sabandía & the countryside
+  { id: 'aqp-sabandia', level: 'spot', townId: 'aqp-campina', name: 'Sabandía Mill', blurb: 'A stone water mill from 1621, still grinding, in green fields with llamas and alpacas grazing round it.', center: [-71.4996, -16.4566], radiusKm: 0.15, categories: ['temples', 'viewpoints'] },
+  { id: 'aqp-fundador', level: 'spot', townId: 'aqp-campina', name: 'Founder’s Mansion', blurb: 'La Mansión del Fundador, a restored 16th-century country house of sillar with period furniture, above the Socabaya river.', center: [-71.5573, -16.4642], radiusKm: 0.12, categories: ['temples'] },
+  // Colca Canyon
+  { id: 'aqp-chivay', level: 'spot', townId: 'aqp-colca', name: 'Chivay', blurb: 'The canyon’s main town at 3,600 m, with a market, simple restaurants and the La Calera hot springs nearby.', center: [-71.6028, -15.6364], radiusKm: 0.6, wiki: ['Chivay'], categories: ['food', 'activities'] },
+  { id: 'aqp-la-calera', level: 'spot', townId: 'aqp-colca', name: 'La Calera hot springs', blurb: 'Open-air thermal pools beside the river just outside Chivay: perfect after a long drive.', center: [-71.5869, -15.6147], radiusKm: 0.15, categories: ['activities'] },
+  { id: 'aqp-yanque', level: 'spot', townId: 'aqp-colca', name: 'Yanque', blurb: 'A village with a white baroque church, where locals dance the Wititi in the square in the mornings, and with paths to pre-Inca tombs and terraces.', center: [-71.6584, -15.6497], radiusKm: 0.4, categories: ['temples', 'viewpoints'] },
+  { id: 'aqp-cruz-del-condor', level: 'spot', townId: 'aqp-colca', name: 'Cruz del Cóndor', blurb: 'The viewpoint on the canyon rim where condors glide past at eye level, usually between about 08:00 and 10:00.', center: [-71.9061, -15.6113], radiusKm: 0.2, categories: ['viewpoints'] },
+  { id: 'aqp-cabanaconde', level: 'spot', townId: 'aqp-colca', name: 'Cabanaconde', blurb: 'The village at the end of the road, starting point for hikes down to the canyon floor and the palm-fringed pools of the Sangalle oasis.', center: [-71.9805, -15.6218], radiusKm: 0.5, categories: ['viewpoints', 'activities', 'food'] },
+];
+
+export const AREQUIPA_ZONES: Zone[] = [...AREQUIPA_TOWNS, ...AREQUIPA_SPOTS];
