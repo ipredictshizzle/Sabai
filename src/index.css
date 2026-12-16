@@ -5000,9 +5000,9 @@ a.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
   cursor: pointer;
 }
 
-/* Light presets as a colour grade on the map canvas (pins and cards stay crisp). */
-.map canvas { transition: filter 1.2s ease; }
-.map[data-light='dawn'] canvas { filter: sepia(0.1) saturate(1.1) brightness(0.97); }
-.map[data-light='dusk'] canvas { filter: sepia(0.2) saturate(1.2) brightness(0.86); }
-.map[data-light='night'] canvas { filter: brightness(0.62) contrast(1.1) saturate(0.95); }
+/* Light presets: a plain tint between the map and the pins (a CSS filter on the map canvas is slow on phones). */
+.map-shade { position: absolute; inset: 0; pointer-events: none; transition: background-color 1.2s ease; background-color: transparent; }
+.map[data-light='dawn'] .map-shade { background-color: rgba(255, 170, 120, 0.08); }
+.map[data-light='dusk'] .map-shade { background-color: rgba(140, 60, 30, 0.16); }
+.map[data-light='night'] .map-shade { background-color: rgba(6, 10, 34, 0.42); }
 .map { background: #070a18; }

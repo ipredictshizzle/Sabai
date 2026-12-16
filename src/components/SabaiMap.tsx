@@ -53,6 +53,24 @@ function poiLayers(map: mapboxgl.Map) {
 
 export type View = 'world' | 'country' | 'city';
 
+/**
+ * Show or hide a pin. Hidden pins are taken off the map entirely: the map repositions every
+ * pin it holds on every frame, and with thousands of towns and spots that made dragging laggy.
+ */
+const onMap = new WeakSet<mapboxgl.Marker>();
+function showPin(map: mapboxgl.Map, m: mapboxgl.Marker, show: boolean) {
+  const el = m.getElement();
+  const want = show ? '' : 'none';
+  if (el.style.display !== want) el.style.display = want;
+  if (show && !onMap.has(m)) {
+    m.addTo(map);
+    onMap.add(m);
+  } else if (!show && onMap.has(m)) {
+    m.remove();
+    onMap.delete(m);
+  }
+}
+
 export interface SabaiMapHandle {
   showCountry: (countryId?: string) => void;
   showWorld: () => void;
@@ -300,7 +318,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     },
     showPlans(plans) {
       const map = mapRef.current;
-      planMarkers.current.forEach((m) => m.remove());
+      planMarkers.current.forEach((m) => (m.remove(), onMap.delete(m)));
       planMarkers.current = [];
       if (!map) return;
       // One bubble per meeting point (plans at the same spot share it).
@@ -321,14 +339,15 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
           e.stopPropagation();
           callbacks.current.onPlanClick(list[0].id);
         });
-        el.style.display = viewRef.current === 'city' ? '' : 'none';
         const [lng, lat] = key.split(',').map(Number);
-        planMarkers.current.push(new mapboxgl.Marker({ element: el, anchor: 'bottom', offset: [0, -2] }).setLngLat([lng, lat]).addTo(map));
+        const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom', offset: [0, -2] }).setLngLat([lng, lat]);
+        showPin(map, marker, viewRef.current === 'city');
+        planMarkers.current.push(marker);
       }
     },
     showEvents(events) {
       const map = mapRef.current;
-      eventMarkers.current.forEach((m) => m.marker.remove());
+      eventMarkers.current.forEach((m) => (m.marker.remove(), onMap.delete(m.marker)));
       eventMarkers.current = [];
       if (!map) return;
       // One pin per spot; several events there share it with a number.
@@ -362,7 +381,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
           callbacks.current.onEventClick(list.length > 1 ? '' : first.id);
         });
         const off: [number, number] = side === 'top' ? [0, 6] : side === 'bottom' ? [0, -6] : side === 'left' ? [8, 0] : side === 'right' ? [-8, 0] : [0, 0];
-        const marker = new mapboxgl.Marker({ element: el, anchor: side, offset: off }).setLngLat(at).addTo(map);
+        const marker = new mapboxgl.Marker({ element: el, anchor: side, offset: off }).setLngLat(at);
         eventMarkers.current.push({ marker, at, always: big, shown: false });
       }
       updateEventPins(map);
@@ -394,6 +413,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       ...(viewRef.current === 'world' ? worldCamera() : countryCamera(countryRef.current)),
       minZoom: viewRef.current === 'world' ? WORLD_MIN_ZOOM : countryMinZoom(countryRef.current),
       canvasContextAttributes: { antialias: true },
+      // iPhones are 3x: drawing the 3D map at 2x looks the same and is about half the work.
+      pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       attributionControl: { compact: true },
       });
     } catch {
@@ -402,6 +423,10 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       return;
     }
     mapRef.current = map;
+    // Dawn / dusk / night tint, under the pins (they're added to the same layer later).
+    const shade = document.createElement('div');
+    shade.className = 'map-shade';
+    map.getCanvasContainer().appendChild(shade);
     // If the map service turns us away (bad or blocked key), say so instead of showing nothing.
     map.on('error', (e) => {
       const err = (e as { error?: { status?: number; message?: string } }).error;
@@ -583,7 +608,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
           callbacks.current.onCountryClick(c.id);
         });
         el.style.display = 'none';
-        return { marker: new mapboxgl.Marker({ element: el, anchor: c.pinAnchor ?? 'center' }).setLngLat(at).addTo(map), tier: c.tier, at, id: c.id, live: !!c.live };
+        return { marker: new mapboxgl.Marker({ element: el, anchor: c.pinAnchor ?? 'center' }).setLngLat(at), tier: c.tier, at, id: c.id, live: !!c.live };
       });
 
       map.addLayer({
@@ -705,7 +730,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         });
         const anchor = r.pinAnchor ?? 'bottom';
         const offset: [number, number] = anchor === 'left' ? [6, 0] : anchor === 'right' ? [-6, 0] : anchor === 'top' ? [0, 6] : [0, -4];
-        return new mapboxgl.Marker({ element: el, anchor, offset }).setLngLat(r.pin).addTo(map);
+        el.style.display = 'none';
+        return new mapboxgl.Marker({ element: el, anchor, offset }).setLngLat(r.pin);
       });
 
       // Zone pins (hidden until you are in a city)
@@ -723,7 +749,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
         });
         const anchor = z.pinAnchor ?? 'bottom';
         const offset: [number, number] = anchor === 'left' ? [8, 0] : anchor === 'right' ? [-8, 0] : [0, 0];
-        return new mapboxgl.Marker({ element: el, anchor, offset }).setLngLat(z.center).addTo(map);
+        return new mapboxgl.Marker({ element: el, anchor, offset }).setLngLat(z.center);
       });
 
       applyView(map, viewRef.current);
@@ -931,8 +957,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     // Sabai's own pins replace the basemap's place names (and hide neighbouring countries' cities).
     setBasemapLabels(map, { poi: inCity, roads: inCity, places: false });
     for (const id of ['places-dot', 'places-label', 'route-line']) map.setLayoutProperty(id, 'visibility', inCity ? 'visible' : 'none');
-    regionMarkers.current.forEach((m, i) => (m.getElement().style.display = v === 'country' && landOf(REGIONS[i]) === land.id ? '' : 'none'));
-    planMarkers.current.forEach((m) => (m.getElement().style.display = inCity ? '' : 'none'));
+    regionMarkers.current.forEach((m, i) => showPin(map, m, v === 'country' && landOf(REGIONS[i]) === land.id));
+    planMarkers.current.forEach((m) => showPin(map, m, inCity));
     updateEventPins(map);
     updateZoneLabels(map);
   }
@@ -952,8 +978,8 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
       // In a country, the other live countries' flags stay on the map so you can hop across.
       const show = (inWorld && facing) || (inCountry && c.live && c.id !== countryRef.current);
       const mini = !inWorld || c.tier > maxTier;
+      showPin(map, c.marker, show);
       const el = c.marker.getElement();
-      if (el.style.display !== (show ? '' : 'none')) el.style.display = show ? '' : 'none';
       if (el.classList.contains('country-pin-wrap--mini') !== mini) el.classList.toggle('country-pin-wrap--mini', mini);
     }
   }
@@ -980,6 +1006,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     const canvas = map.getCanvas();
     const mid = { x: canvas.clientWidth / 2, y: canvas.clientHeight * (isSmallScreen() ? 0.4 : 0.5) };
     for (const m of eventMarkers.current) {
+      showPin(map, m.marker, inCity);
       let show = inCity && (m.always || zoomedIn);
       if (inCity && !show) {
         const p = map.project(m.at);
@@ -1000,7 +1027,7 @@ const SabaiMap = forwardRef<SabaiMapHandle, Props>(function SabaiMap({ view, cit
     zoneMarkers.current.forEach((m, i) => {
       const z = ALL_ZONES[i];
       const show = inCity && cityOfZone(z.id)?.id === cityRef.current && (z.level === 'spot' ? spots : !spots);
-      m.getElement().style.display = show ? '' : 'none';
+      showPin(map, m, show);
     });
     declutterLabels();
   }
